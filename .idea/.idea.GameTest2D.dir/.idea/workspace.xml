@@ -11,10 +11,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/L_ThomasMap.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_ThomasMap.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/CPP_ClickAbleMapArea.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/CPP_ClickAbleMapArea.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/C_PortBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/C_PortBase.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Item.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Item.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Maps.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Maps.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ClickAbleMapArea.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ClickAbleMapArea.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/C_PortBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/C_PortBase.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Item.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Item.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Maps.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Maps.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +31,8 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="2374" />
+    <option name="cachedIndexableFilesCount" value="21413" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -36,16 +43,17 @@
     &quot;assignee&quot;: &quot;tommy2004&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/JarlMathias/ExamFall2026.git",
-    "accountId": "e526a96d-a0c0-49c8-8fe2-458b805fe5ca"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/JarlMathias/ExamFall2026.git&quot;,
+    &quot;accountId&quot;: &quot;e526a96d-a0c0-49c8-8fe2-458b805fe5ca&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/CPP_ClickAbleMapArea.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ClickAbleMapArea.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://D:/Epic Games/UE_5.8/Engine/Source/Runtime/CoreUObject/Public/UObject/Class.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://D:/Epic Games/UE_5.8/Engine/Source/Runtime/SkeletalMeshDescription/Public/SkinWeightsAttributesRef.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -134,6 +142,7 @@
     "Uproject.Unnamed.executor": "Run",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
+    "do_not_show_solution_notification": "true",
     "git-widget-placeholder": "Thomas",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
@@ -230,6 +239,7 @@
       <workItem from="1790763112034" duration="69000" />
       <workItem from="1790767632944" duration="4064000" />
       <workItem from="1790773871946" duration="4777000" />
+      <workItem from="1790778981914" duration="2690000" />
     </task>
     <servers />
   </component>

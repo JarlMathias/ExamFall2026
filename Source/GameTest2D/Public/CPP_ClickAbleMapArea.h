@@ -10,12 +10,14 @@
 class UBoxComponent;
 class UPrimitiveComponent;
 
+// A big invisible box over the map.
+// Clicking anywhere on the map (outside a port) closes the open port widget
 UCLASS()
 class GAMETEST2D_API ACPP_ClickAbleMapArea : public AActor
 {
 	GENERATED_BODY()
-	
-public:	
+
+public:
 	// Sets default values for this actor's properties
 	ACPP_ClickAbleMapArea();
 
@@ -23,10 +25,13 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
+public:
+	// The box that receives the clicks, this is the root component
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Map Click")
 	UBoxComponent* ClickArea;
 
+	// Runs when the map is clicked, bound in BeginPlay
+	// Must be a UFUNCTION so AddDynamic can bind to it
 	UFUNCTION()
 	void OnMapClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
 

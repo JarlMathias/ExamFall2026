@@ -3,6 +3,7 @@
 
 #include "Maps.h"
 
+// Nothing to set up, the grid is filled in directly in Maps.h
 Maps::Maps()
 {
 }
