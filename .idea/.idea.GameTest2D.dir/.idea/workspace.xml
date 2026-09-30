@@ -12,10 +12,10 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/L_Map.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_Map.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Port/BP_Port.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Port/BP_Port.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Widgets/WBP_Item.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/WBP_Item.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Widgets/WBP_ItemList.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/WBP_ItemList.uasset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,6 +153,7 @@
       <updated>1790767468310</updated>
       <workItem from="1790767493135" duration="3966000" />
       <workItem from="1790776246070" duration="850000" />
+      <workItem from="1790777521523" duration="1498000" />
     </task>
     <servers />
   </component>
