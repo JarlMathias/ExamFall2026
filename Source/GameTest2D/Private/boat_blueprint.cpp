@@ -34,10 +34,6 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	// run a* with a map, an start and an end
-	inDirections = aStar(Maps().grid, starts, goals); 
-	//to make this function dynamic the starts variable and the goals variable need to be changed
-	
 	// runs the move function
 	boatDirections(0);
 	
@@ -142,8 +138,12 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 // Sets how long the path is and runs the move function
 void Aboat_blueprint::boatDirections(int iteration)
 {
-	CurrentDirectionIndex = iteration;
 	
+	// run a* with a map, a start and an end
+	inDirections = aStar(Maps().grid, starts, goals); 
+	//to make this function dynamic the starts variable and the goals variable need to be changed
+	
+	CurrentDirectionIndex = iteration;
 	boatMove();
 }
 
