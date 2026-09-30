@@ -20,6 +20,8 @@ public:
 	// Sets default values for this actor's properties
 	AC_PortBase();
 	
+	static UUserWidget* CurrentlyOpenWidget;
+	
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -39,5 +41,4 @@ protected:
 	UFUNCTION()
 	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
 	
-	static UUserWidget* CurrentlyOpenWidget;
 };
