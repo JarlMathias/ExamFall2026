@@ -39,10 +39,10 @@ public:
 	
 	//Start
 	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
-	std::pair<int, int> starts {0,0}; // already variable called start so needed to change
+	std::pair<int, int> starts {6,6}; // already variable called start so needed to change
 	//Goal
 	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
-	std::pair<int, int> goals {6,6}; // already variable called goal so needed to change
+	std::pair<int, int> goals {0,0}; // already variable called goal so needed to change
 	
 	//this is what a* returns, and is and array of cordinets in the map, needs to be converted to work
 	std::vector<std::pair<int, int>> inDirections;
