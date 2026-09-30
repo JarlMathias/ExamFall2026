@@ -1,1 +1,23 @@
 ﻿#include "GameTest2DGameInstance.h"
+
+void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
+{
+	// Create initial multiplier at 100% if it does not exist already
+	float& Multiplier = SellPriceMultipliers.FindOrAdd(ItemID, 1.0f);
+	
+	// Convert percentage to multiplier
+	Multiplier *= 1.0f + (Percentage / 100.0f);
+}
+
+float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
+{
+	const float* Multiplier = SellPriceMultipliers.Find(ItemID);
+	
+	// Return 1.0 if item has never been modified.
+	if (Multiplier == nullptr)
+	{
+		return 1.0f;
+	}
+	
+	return *Multiplier;
+}
