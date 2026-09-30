@@ -10,35 +10,104 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="" />
+    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/GameTest2D.Build.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/GameTest2D.Build.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Item.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Item.h" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "tommy2004"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;tommy2004&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/JarlMathias/ExamFall2026.git",
-    "accountId": "6659f90b-9fbb-44c1-a740-b43472f60051"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/JarlMathias/ExamFall2026.git&quot;,
+    &quot;accountId&quot;: &quot;6659f90b-9fbb-44c1-a740-b43472f60051&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 6
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000058133848617" />
+      <entry key="S5" value="1.0371126726588886" />
+      <entry key="S10" value="1.7216451599679807" />
+      <entry key="S30" value="6.394537998158819" />
+      <entry key="S60" value="9.980371967660233" />
+      <entry key="M2" value="12.84310948994879" />
+      <entry key="M5" value="25.608226935271116" />
+      <entry key="M10" value="65.71470448410015" />
+      <entry key="M15" value="107.00656928933643" />
+      <entry key="M30" value="193.955055315832" />
+      <entry key="H1" value="272.49578404788207" />
+      <entry key="H2" value="326.4946394517831" />
+      <entry key="H4" value="358.34390944355613" />
+      <entry key="D1" value="387.7722825692494" />
+      <entry key="W1" value="393.103057937359" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.8483965185363945E-24" />
+      <entry key="MS500" value="1.7920929607188446E-5" />
+      <entry key="S2" value="0.06787135412154939" />
+      <entry key="S5" value="0.4313760180671163" />
+      <entry key="S10" value="0.9272322148563915" />
+      <entry key="S30" value="2.0481139710410026" />
+      <entry key="S60" value="2.7726909895414975" />
+      <entry key="M2" value="3.3032715849098677" />
+      <entry key="M5" value="4.090944610288935" />
+      <entry key="M10" value="8.168832161694478" />
+      <entry key="M15" value="14.097431426564874" />
+      <entry key="M30" value="29.05293255853718" />
+      <entry key="H1" value="44.09361502531951" />
+      <entry key="H2" value="54.9628707104808" />
+      <entry key="H4" value="61.529998591507166" />
+      <entry key="D1" value="67.68691970909562" />
+      <entry key="W1" value="68.81067458600252" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.8941736134281823E-6" />
+      <entry key="MS500" value="0.07169993905224767" />
+      <entry key="S2" value="0.5682787367657007" />
+      <entry key="S5" value="1.1844250553054017" />
+      <entry key="S10" value="2.445870535227612" />
+      <entry key="S30" value="8.29271836709263" />
+      <entry key="S60" value="12.646593506251552" />
+      <entry key="M2" value="16.081322925035426" />
+      <entry key="M5" value="29.666437518585944" />
+      <entry key="M10" value="73.84950844634803" />
+      <entry key="M15" value="121.06327497013416" />
+      <entry key="M30" value="222.96416961910137" />
+      <entry key="H1" value="316.55551350297907" />
+      <entry key="H2" value="381.4362159011239" />
+      <entry key="H4" value="419.86194349976523" />
+      <entry key="D1" value="455.457002108221" />
+      <entry key="W1" value="461.91341283716287" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="3K2kYrMzilzYVkvM9G1o14f7V1H" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -52,10 +121,16 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Uproject.Unnamed.executor": "Run",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "Thomas",
-    "ignore.virus.scanning.warn.message": "true"
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
 }]]></component>
   <component name="RunManager">
@@ -141,6 +216,7 @@
       <option name="presentableId" value="Default" />
       <updated>1790763105219</updated>
       <workItem from="1790763112034" duration="69000" />
+      <workItem from="1790767632944" duration="4064000" />
     </task>
     <servers />
   </component>

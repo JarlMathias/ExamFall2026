@@ -17,11 +17,11 @@ public:
     FString Description;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    int32 CostValue;
+    int32 CostValue = 0;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    int32 SellValue;
+    int32 SellValue = 0;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite)
-    int32 Amount;
+    int32 Amount = 0;
 };
