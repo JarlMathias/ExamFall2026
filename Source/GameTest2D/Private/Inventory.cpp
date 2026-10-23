@@ -20,3 +20,48 @@ void Inventory::AddItem(FItem Item, int32 Amount)
 	Item.Amount = Amount;
 	Items.Add(Item);
 }
+
+void Inventory::CreateItem(FItem Item)
+{
+	if (!Item.ItemData || Item.Amount <= 0)
+	{
+		return;
+	}
+
+	Items.Add(Item);
+}
+
+void Inventory::RemoveItem(FItem Item)
+{
+	for (int32 i = 0; i < Items.Num(); i++)
+	{
+		if (Items[i].ItemData && Item.ItemData &&
+			Items[i].ItemData->ItemID == Item.ItemData->ItemID)
+		{
+			Items.RemoveAt(i);
+			return;
+		}
+	}
+}
+
+void Inventory::DestroyItem(FItem Item)
+{
+	RemoveItem(Item);
+}
+
+void Inventory::ShowAllItems()
+{
+	for (const FItem& Item : Items)
+	{
+		if (Item.ItemData)
+		{
+			UE_LOG(
+				LogTemp,
+				Warning,
+				TEXT("Item: %s | Amount: %d"),
+				*Item.ItemData->Name.ToString(),
+				Item.Amount
+			);
+		}
+	}
+}
