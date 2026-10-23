@@ -1,24 +1,22 @@
 ﻿#include "Inventory.h"
 
-void Inventory::AddItem(FItem& Item, int Amount)
+void Inventory::AddItem(FItem Item, int32 Amount)
 {
-	/*
-	if (InventoryList.Find(Item) == nullptr)
+	if (!Item.ItemData || Amount <= 0)
 	{
-		CreateItem(Item);
+		return;
 	}
-	InventoryList[InventoryList.Find(Item)].Amount += Amount;
-	*/
-}
 
-void Inventory::RemoveItem(FItem& Item)
-{
-}
+	for (FItem& ExistingItem : Items)
+	{
+		if (ExistingItem.ItemData &&
+			ExistingItem.ItemData->ItemID == Item.ItemData->ItemID)
+		{
+			ExistingItem.Amount += Amount;
+			return;
+		}
+	}
 
-void Inventory::CreateItem(FItem& Item)
-{
-}
-
-void Inventory::DestroyItem(FItem& Item)
-{
+	Item.Amount = Amount;
+	Items.Add(Item);
 }
