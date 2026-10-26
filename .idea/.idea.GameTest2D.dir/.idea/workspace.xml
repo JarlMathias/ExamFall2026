@@ -10,10 +10,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Inventory.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Inventory.cpp" afterDir="false" />
-    </list>
+    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -154,7 +151,7 @@
       <workItem from="1791667206318" duration="221000" />
       <workItem from="1792668719607" duration="2701000" />
       <workItem from="1792672672912" duration="3601000" />
-      <workItem from="1792768192054" duration="2685000" />
+      <workItem from="1792768192054" duration="3284000" />
     </task>
     <servers />
   </component>
