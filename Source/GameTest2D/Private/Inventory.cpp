@@ -12,22 +12,17 @@ void Inventory::AddItem(FItem Item, int32 Amount)
 		if (ExistingItem.ItemData &&
 			ExistingItem.ItemData->ItemID == Item.ItemData->ItemID)
 		{
+			if (GetItemCount() + Amount > MaxSize)
+			{
+				return;
+			}
+			
 			ExistingItem.Amount += Amount;
 			return;
 		}
 	}
 
 	Item.Amount = Amount;
-	Items.Add(Item);
-}
-
-void Inventory::CreateItem(FItem Item)
-{
-	if (!Item.ItemData || Item.Amount <= 0)
-	{
-		return;
-	}
-
 	Items.Add(Item);
 }
 
@@ -64,4 +59,16 @@ void Inventory::ShowAllItems()
 			);
 		}
 	}
+}
+
+int32 Inventory::GetItemCount()
+{
+	int32 itemCount = 0;
+	
+	for (const FItem& Item : Items)
+	{
+		itemCount += Item.Amount;
+	}
+	
+	return itemCount;
 }
