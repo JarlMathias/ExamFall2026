@@ -2,8 +2,9 @@
 
 #include "CoreMinimal.h"
 #include "Item.h"
+#include "Inventory.generated.h"
 
-UCLASS(BlueprintType)
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class GAMETEST2D_API UInventory : public UActorComponent
 {
 	GENERATED_BODY()
@@ -25,6 +26,6 @@ public:
 	void ShowAllItems();
 	
 protected:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Inventory")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Inventory")
 	TArray<FItem> Items;
 };
