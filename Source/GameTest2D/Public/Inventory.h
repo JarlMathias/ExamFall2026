@@ -3,15 +3,28 @@
 #include "CoreMinimal.h"
 #include "Item.h"
 
-class GAMETEST2D_API Inventory
+UCLASS(BlueprintType)
+class GAMETEST2D_API UInventory : public UActorComponent
 {
+	GENERATED_BODY()
+	
 public:
-	TArray<FItem> Items;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Inventory")
 	int32 MaxSize = 20; 
 
+	UFUNCTION(BlueprintCallable, Category="Inventory")
 	void AddItem(FItem Item, int32 Amount);
-	void RemoveItem(FItem Item);
+	
+	UFUNCTION(BlueprintCallable, Category="Inventory")
+	void RemoveItem(FItem Item, int32 Amount);
+	
+	UFUNCTION(BlueprintCallable, Category="Inventory")
 	void DestroyItem(FItem Item);
+	
+	UFUNCTION(BlueprintCallable, Category="Inventory")
 	void ShowAllItems();
-	int32 GetItemCount();
+	
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Inventory")
+	TArray<FItem> Items;
 };

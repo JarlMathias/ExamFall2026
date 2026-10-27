@@ -1,6 +1,6 @@
 ﻿#include "Inventory.h"
 
-void Inventory::AddItem(FItem Item, int32 Amount)
+void UInventory::AddItem(FItem Item, int32 Amount)
 {
 	if (!Item.ItemData || Amount <= 0)
 	{
@@ -12,7 +12,7 @@ void Inventory::AddItem(FItem Item, int32 Amount)
 		if (ExistingItem.ItemData &&
 			ExistingItem.ItemData->ItemID == Item.ItemData->ItemID)
 		{
-			if (GetItemCount() + Amount > MaxSize)
+			if (Items.Num() + Amount > MaxSize)
 			{
 				return;
 			}
@@ -26,7 +26,31 @@ void Inventory::AddItem(FItem Item, int32 Amount)
 	Items.Add(Item);
 }
 
-void Inventory::RemoveItem(FItem Item)
+void UInventory::RemoveItem(FItem Item, int32 Amount)
+{
+	if (!Item.ItemData || Amount <= 0)
+	{
+		return;
+	}
+
+	for (FItem& ExistingItem : Items)
+	{
+		if (ExistingItem.ItemData &&
+			ExistingItem.ItemData->ItemID == Item.ItemData->ItemID)
+		{
+			if (ExistingItem.Amount - Amount <= 0)
+			{
+				DestroyItem(ExistingItem);
+				return;
+			}
+			
+			ExistingItem.Amount -= Amount;
+			return;
+		}
+	}
+}
+
+void UInventory::DestroyItem(FItem Item)
 {
 	for (int32 i = 0; i < Items.Num(); i++)
 	{
@@ -39,12 +63,7 @@ void Inventory::RemoveItem(FItem Item)
 	}
 }
 
-void Inventory::DestroyItem(FItem Item)
-{
-	RemoveItem(Item);
-}
-
-void Inventory::ShowAllItems()
+void UInventory::ShowAllItems()
 {
 	for (const FItem& Item : Items)
 	{
@@ -59,16 +78,4 @@ void Inventory::ShowAllItems()
 			);
 		}
 	}
-}
-
-int32 Inventory::GetItemCount()
-{
-	int32 itemCount = 0;
-	
-	for (const FItem& Item : Items)
-	{
-		itemCount += Item.Amount;
-	}
-	
-	return itemCount;
 }
