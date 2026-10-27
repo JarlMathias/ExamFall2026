@@ -51,6 +51,8 @@ void Aboat_blueprint::Tick(float DeltaTime)
 
 
 // A*
+// Finds the cheapest path from start to goal on the grid.
+// Returns every tile on the path in order (start and goal included), or an empty list if there is no path
 std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 (
 	const std::vector<std::vector<int>>& grid,
@@ -72,14 +74,16 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 		throw std::invalid_argument("Start or goal is blocked.");
 	}
 
-	// Movement directions (4-way)
+	// Movement directions (4-way): up, down, left, right. No diagonal moves
 	const int dx[4] = {-1, 1, 0, 0};
 	const int dy[4] = {0, 0, -1, 1};
 
 	// Cost map initialized to infinity
+	// gCost[x][y] = cheapest cost found so far to reach that tile
 	std::vector<std::vector<double>> gCost(rows, std::vector<double>(cols, std::numeric_limits<double>::infinity()));
 
 	// Open set (priority queue)
+	// Tiles waiting to be checked, the one with the lowest f is always on top
 	std::priority_queue<Node*, std::vector<Node*>, CompareNode> openSet;
 
 	// Start node
@@ -93,6 +97,7 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 	std::vector<Node*> allNodes;
 	allNodes.push_back(startNode);
 
+	// Keep checking the most promising tile until there are none left
 	while (!openSet.empty())
 	{
 		Node* current = openSet.top();
@@ -101,6 +106,7 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 		// Goal reached
 		if (current->x == goal.first && current->y == goal.second)
 		{
+			// Follow the parents from the goal back to the start to build the path
 			std::vector<std::pair<int, int>> path;
 			while (current)
 			{
@@ -109,6 +115,7 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 			}
 			// Cleanup
 			for (Node* n : allNodes) delete n;
+			// The path was built goal -> start, so flip it to start -> goal
 			std::reverse(path.begin(), path.end());
 			return path;
 		}
@@ -124,6 +131,7 @@ std::vector<std::pair<int, int>> Aboat_blueprint::aStar
 
 			double tentativeG = current->g + grid[nx][ny]; // Weighted cost
 
+			// Only continue if this is a cheaper way to reach the neighbor than any found before
 			if (tentativeG < gCost[nx][ny])
 			{
 				gCost[nx][ny] = tentativeG;
@@ -147,12 +155,14 @@ void Aboat_blueprint::boatDirections(int iteration)
 	boatMove();
 }
 
+// Moves the boat to the next tile on the path, then sets a timer to call itself again in 1 second
 void Aboat_blueprint::boatMove()
 {
 	// checks if the boat has reached the end
 	if (CurrentDirectionIndex >= inDirections.size()) return;
 	
 	// converts the directions gotten from the algorithm into a usable vector
+	// (one grid tile = 100 world units)
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
 	int yMoveTO = inDirections[CurrentDirectionIndex].second*100;
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 0);
@@ -172,6 +182,8 @@ void Aboat_blueprint::boatMove()
 		false
 	);
 }
+	// Not used yet: MoveComponentTo could slide the boat smoothly between tiles instead of teleporting.
+	// First block is the function signature, second block is an attempt at calling it
 	/*
 	UKismetSystemLibrary::MoveComponentTo(
 		Component,
@@ -203,11 +215,13 @@ void Aboat_blueprint::boatMove()
 	*/
 
 
+// Manhattan distance: steps left/right + steps up/down, fits because the boat can't move diagonally
 double Aboat_blueprint::heuristic(int x1, int y1, int x2, int y2)
 {
 	return std::abs(x1 - x2) + std::abs(y1 - y2);
 }
 
+// Checks that x,y is not outside the edges of the grid
 bool Aboat_blueprint::inBounds(int x, int y, int rows, int cols)
 {
 	return x >= 0 && y >= 0 && x < rows && y < cols;
