@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Maps.h"
 #include "GameFramework/Pawn.h"
 #include "vector"
 #include "TimerManager.h"
@@ -37,6 +38,20 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
 	
+	//this is what a* returns, and is and array of cordinets in the map, needs to be converted to work
+	std::vector<std::pair<int, int>> inDirections;
+	
+	//Setting the length of the move functions
+	//UFUNCTION(BlueprintCallable)
+	void boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int xGoal, int yGoal);
+	
+	//Moves the pawn function
+	UFUNCTION(BlueprintCallable)
+	void boatMove();
+	
+	UFUNCTION()
+	void CheckTileBoatOn(int row, int col);
+	
 	//Start
 	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
 	std::pair<int, int> starts {6,6}; // already variable called start so needed to change
@@ -44,50 +59,18 @@ public:
 	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
 	std::pair<int, int> goals {0,0}; // already variable called goal so needed to change
 	
-	//this is what a* returns, and is and array of cordinets in the map, needs to be converted to work
-	std::vector<std::pair<int, int>> inDirections;
-	
-	//Setting the length of the move functions
-	UFUNCTION(BlueprintCallable)
-	void boatDirections(int iteration);
-	
-	//Moves the pawn function
-	UFUNCTION(BlueprintCallable)
-	void boatMove();
-	
-	//A*
-	//UFUNCTION(BlueprintCallable) cannot use pair if we need to read it in blueprint
-	std::vector<std::pair<int, int>> aStar
-	(
-		const std::vector<std::vector<int>>& grid,
-		std::pair<int, int> start,
-		std::pair<int, int> goal
-	); 
-	
-	struct Node
-	{
-		int x, y;
-		double g, h; // g = cost from start, h = heuristic
-		Node* parent;
-		
-		double f() const { return g + h; }
-	};
-	
-	struct CompareNode 
-	{
-		bool operator()(const Node* a, const Node* b) const 
-		{
-			return a->f() > b->f();
-		}
-	};
-	
+	// Needed for the move function
 	int CurrentDirectionIndex = 0;
+
+	UPROPERTY(EditAnywhere)
+	float boatSpeed = 2.f;
 	
-	double heuristic(int x1, int y1, int x2, int y2);
-
-	bool inBounds(int x, int y, int rows, int cols);
-
+	//Debug, delete when finished
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "2900"))
+	int setInEditiorGoalY = 2900;
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4900"))
+	int setInEditiorGoalX = 2900;
+	
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
 };

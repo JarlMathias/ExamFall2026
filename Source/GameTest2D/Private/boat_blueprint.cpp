@@ -34,12 +34,10 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	// run a* with a map, an start and an end
-	inDirections = aStar(Maps().grid, starts, goals); 
-	//to make this function dynamic the starts variable and the goals variable need to be changed
-	
+	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	// runs the move function
-	boatDirections(0);
+	
+	//boatDirections(0,Grid, setInEditiorGoalX, setInEditiorGoalY);
 	
 }
 
@@ -49,101 +47,24 @@ void Aboat_blueprint::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 }
 
-
-// A*
-std::vector<std::pair<int, int>> Aboat_blueprint::aStar
-(
-	const std::vector<std::vector<int>>& grid,
-	std::pair<int, int> start,
-	std::pair<int, int> goal
-)
-{
-	int rows = grid.size();
-	if (rows == 0) throw std::invalid_argument("Grid is empty.");
-	int cols = grid[0].size();
-
-	// Validate start and goal
-	if (!inBounds(start.first, start.second, rows, cols) || !inBounds(goal.first, goal.second, rows, cols))
-	{
-		throw std::invalid_argument("Start or goal is out of bounds.");
-	}
-	if (grid[start.first][start.second] < 0 || grid[goal.first][goal.second] < 0)
-	{
-		throw std::invalid_argument("Start or goal is blocked.");
-	}
-
-	// Movement directions (4-way)
-	const int dx[4] = {-1, 1, 0, 0};
-	const int dy[4] = {0, 0, -1, 1};
-
-	// Cost map initialized to infinity
-	std::vector<std::vector<double>> gCost(rows, std::vector<double>(cols, std::numeric_limits<double>::infinity()));
-
-	// Open set (priority queue)
-	std::priority_queue<Node*, std::vector<Node*>, CompareNode> openSet;
-
-	// Start node
-	Node* startNode = new Node{
-		start.first, start.second, 0.0, heuristic(start.first, start.second, goal.first, goal.second), nullptr
-	};
-	gCost[start.first][start.second] = 0.0;
-	openSet.push(startNode);
-
-	// Keep track of allocated nodes for cleanup
-	std::vector<Node*> allNodes;
-	allNodes.push_back(startNode);
-
-	while (!openSet.empty())
-	{
-		Node* current = openSet.top();
-		openSet.pop();
-
-		// Goal reached
-		if (current->x == goal.first && current->y == goal.second)
-		{
-			std::vector<std::pair<int, int>> path;
-			while (current)
-			{
-				path.push_back({current->x, current->y});
-				current = current->parent;
-			}
-			// Cleanup
-			for (Node* n : allNodes) delete n;
-			std::reverse(path.begin(), path.end());
-			return path;
-		}
-
-		// Explore neighbors
-		for (int i = 0; i < 4; ++i)
-		{
-			int nx = current->x + dx[i];
-			int ny = current->y + dy[i];
-
-			if (!inBounds(nx, ny, rows, cols)) continue;
-			if (grid[nx][ny] < 0) continue; // Negative cost = blocked
-
-			double tentativeG = current->g + grid[nx][ny]; // Weighted cost
-
-			if (tentativeG < gCost[nx][ny])
-			{
-				gCost[nx][ny] = tentativeG;
-				Node* neighbor = new Node{nx, ny, tentativeG, heuristic(nx, ny, goal.first, goal.second), current};
-				openSet.push(neighbor);
-				allNodes.push_back(neighbor);
-			}
-		}
-	}
-
-	// Cleanup if no path found
-	for (Node* n : allNodes) delete n;
-	return {}; // No path
-}
-
 // Sets how long the path is and runs the move function
-void Aboat_blueprint::boatDirections(int iteration)
+void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX, int inGoalY)
 {
-	CurrentDirectionIndex = iteration;
+	// Gets the boats position, and make sure they are natural/whole numbers
+	int xStart = FMath::Clamp(floor(GetActorLocation().X/100), 0, inGrid.size());
+	int yStart = FMath::Clamp(floor(GetActorLocation().Y/100), 0, inGrid[0].size());
 	
+	int xGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid.size());
+	int yGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid[0].size());
+	
+	starts = {xStart, yStart};
+	goals = {xGoal, yGoal};
+	
+	// run a* with a map, a start and an end
+	inDirections = Maps().aStar(inGrid, starts, goals);
+	//to make this function dynamic the starts variable and the goals variable need to be changed
+	
+	CurrentDirectionIndex = iteration;
 	boatMove();
 }
 
@@ -157,60 +78,38 @@ void Aboat_blueprint::boatMove()
 	int yMoveTO = inDirections[CurrentDirectionIndex].second*100;
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 0);
 	
-	// movement function may be changed with a move component to function
-	SetActorLocation(newLocation);
-	
 	// increases the index to show that the pawn has moved
 	CurrentDirectionIndex++;
 	
-	// wait 1 second before running the function again
-	GetWorldTimerManager().SetTimer(
-		BoatMoveTimer,
-		this,
-		&Aboat_blueprint::boatMove,
-		1.0f,
-		false
-	);
-}
-	/*
-	UKismetSystemLibrary::MoveComponentTo(
-		Component,
-		TargetLocation,
-		TargetRotation,
-		bEaseOut,
-		bEaseIn,
-		Duration,
-		bForceShortestRotationPath,
-		MoveAction,
-		LatentInfo
-	);
-	*/
-	/*
+	// Set up to call the function again
 	FLatentActionInfo LatentInfo;
 	LatentInfo.CallbackTarget = this;
-
+	LatentInfo.UUID = -1;
+	LatentInfo.Linkage = 0;
+	LatentInfo.ExecutionFunction = FName("boatMove");
+	
+	//Move and recursively call this function
 	UKismetSystemLibrary::MoveComponentTo(
-		GetRootComponent(),
-		newLocation,
-		{0,0,0},
-		true,   // Ease Out
-		true,   // Ease In
-		1.0f,   // Duration
-		true,   // Shortest rotation path
+		GetRootComponent(), 
+		newLocation, 
+		{0,0,0}, 
+		false, 
+		false, 
+		1.0f, 
+		true, 
 		EMoveComponentAction::Move,
-		LatentInfo
-	);
-	*/
-
-
-double Aboat_blueprint::heuristic(int x1, int y1, int x2, int y2)
-{
-	return std::abs(x1 - x2) + std::abs(y1 - y2);
+		LatentInfo // wait 1 second before running the function again
+		);
 }
 
-bool Aboat_blueprint::inBounds(int x, int y, int rows, int cols)
+void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 {
-	return x >= 0 && y >= 0 && x < rows && y < cols;
+	int TileType = Maps().grid[row][col]; //Need to change the grid to the global map grid
+	
+	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
+	if (TileType == 1000){}
+	
+	
 }
 
 // Called to bind functionality to input
