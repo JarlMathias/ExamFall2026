@@ -78,3 +78,6 @@ DerivedDataCache/*
 .idea/.idea.GameTest2D.dir/.idea/indexLayout.xml
 .idea/.idea.GameTest2D.dir/.idea/vcs.xml
 .idea/.idea.GameTest2D.dir/.idea/workspace.xml
+
+# Rider workspace file
+.idea/.idea.GameTest2D.dir/.idea/workspace.xml
