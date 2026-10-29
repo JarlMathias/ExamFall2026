@@ -34,10 +34,10 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	// runs the move function
 	
-	//boatDirections(0,Grid, setInEditiorGoalX, setInEditiorGoalY);
+	boatDirections(0,Grid, setInEditiorGoalX, setInEditiorGoalY);
 	
 }
 
@@ -51,8 +51,11 @@ void Aboat_blueprint::Tick(float DeltaTime)
 void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX, int inGoalY)
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
-	int xStart = FMath::Clamp(floor(GetActorLocation().X/100), 0, inGrid.size());
-	int yStart = FMath::Clamp(floor(GetActorLocation().Y/100), 0, inGrid[0].size());
+	auto actorLocation{GetActorLocation()};
+	//int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
+	int xStart = 0;
+	//int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
+	int yStart = 0;
 	
 	int xGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid.size());
 	int yGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid[0].size());
@@ -76,13 +79,13 @@ void Aboat_blueprint::boatMove()
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
 	int yMoveTO = inDirections[CurrentDirectionIndex].second*100;
-	FVector newLocation = FVector(xMoveTo, yMoveTO, 0);
+	FVector newLocation = FVector(xMoveTo, yMoveTO, 10);
 	
 	// increases the index to show that the pawn has moved
 	CurrentDirectionIndex++;
 	
 	// Set up to call the function again
-	FLatentActionInfo LatentInfo;
+	FLatentActionInfo LatentInfo{};
 	LatentInfo.CallbackTarget = this;
 	LatentInfo.UUID = -1;
 	LatentInfo.Linkage = 0;
@@ -104,10 +107,10 @@ void Aboat_blueprint::boatMove()
 
 void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 {
-	int TileType = Maps().grid[row][col]; //Need to change the grid to the global map grid
+	//int TileType = Maps().not_in_use_grid[row][col]; //Need to change the grid to the global map grid
 	
-	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
-	if (TileType == 1000){}
+	//if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
+	//if (TileType == 1000){}
 	
 	
 }

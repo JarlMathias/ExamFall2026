@@ -21,7 +21,7 @@ void AWorldGenerator::BeginPlay()
 	Super::BeginPlay();
 
 	// Load the CSV into a 2D integer vector
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv.csv");
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
 	GenerateMap(Grid);
 	
@@ -68,9 +68,9 @@ void AWorldGenerator::PrintGrid(
 void AWorldGenerator::DelayedFunction()
 {
 	
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
-	ChangeMap(Grid);
+	//ChangeMap(Grid);
 }
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
@@ -101,7 +101,7 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			
 			// Set the Material for the spawned tile
 			
-			if (inGrid[i][j] == 1000) Tile->MeshComponent->SetMaterial(0, TileNegative);
+			if (inGrid[i][j] == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
 			if (inGrid[i][j] == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (inGrid[i][j] == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (inGrid[i][j] == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
@@ -130,7 +130,7 @@ void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
 			
 			int tileType = inGrid[row][column];
 			
-			if (tileType == 1000) Tile->MeshComponent->SetMaterial(0, TileNegative);
+			if (tileType == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
