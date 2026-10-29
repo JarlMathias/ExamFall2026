@@ -8,8 +8,6 @@
 #include "TimerManager.h"
 #include "boat_blueprint.generated.h"
 
-// The boat. On BeginPlay it finds a path from starts to goals with A*,
-// then moves one tile along the path every second
 UCLASS()
 class GAMETEST2D_API Aboat_blueprint : public APawn
 {
@@ -66,20 +64,16 @@ public:
 		std::pair<int, int> goal
 	); 
 	
-	// One tile that A* has visited
 	struct Node
 	{
 		int x, y;
 		double g, h; // g = cost from start, h = heuristic
-		Node* parent; // the tile we came from, used to trace the path back when the goal is found
-
-		// total estimated cost of a path through this tile, A* always checks the lowest f first
+		Node* parent;
+		
 		double f() const { return g + h; }
 	};
-
-	// Sorting rule for the priority queue in aStar.
-	// Uses > so the node with the LOWEST f ends up on top (std::priority_queue puts the biggest on top by default)
-	struct CompareNode
+	
+	struct CompareNode 
 	{
 		bool operator()(const Node* a, const Node* b) const 
 		{
@@ -87,13 +81,10 @@ public:
 		}
 	};
 	
-	// Which step in inDirections the boat moves to next
 	int CurrentDirectionIndex = 0;
-
-	// Estimated distance between two tiles (Manhattan distance), used as h in A*
+	
 	double heuristic(int x1, int y1, int x2, int y2);
 
-	// Returns true if the tile x,y is inside the grid
 	bool inBounds(int x, int y, int rows, int cols);
 
 	// Called to bind functionality to input
