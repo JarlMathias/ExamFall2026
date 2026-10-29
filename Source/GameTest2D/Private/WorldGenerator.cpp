@@ -2,6 +2,8 @@
 
 
 #include "WorldGenerator.h"
+
+#include "boat_blueprint.h"
 #include "Maps.h"
 #include "ViewportInteractionTypes.h"
 #include "Engine/Engine.h"
@@ -32,7 +34,8 @@ void AWorldGenerator::BeginPlay()
 		5.0f,
 		false
 	);
-
+	
+	PrintGrid(Grid);
 	
 }
 
@@ -68,9 +71,26 @@ void AWorldGenerator::PrintGrid(
 void AWorldGenerator::DelayedFunction()
 {
 	
-	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
 	//ChangeMap(Grid);
+	
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	
+	PathVisulization(path);
+}
+// do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
+void AWorldGenerator::PathVisulization(const std::vector<std::pair<int, int>>& path)
+{
+	for (int i = 0; i < path.size(); i++)
+	{
+		int x = path[i].first;
+		int y = path[i].second;
+		
+		AMapTiles* tile = SpawnedTiles[y+x*50];
+		
+		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
+	}
 }
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
@@ -86,8 +106,8 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			//spawn tiles map tiles
 			// Calculate the tile's world position
 			FVector Location(
-				j*100,
 				i*100,
+				j*100,
 				0.0f
 			);
 			// Spawn a tile actor
