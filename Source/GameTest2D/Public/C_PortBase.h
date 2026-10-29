@@ -5,6 +5,7 @@
 #include "InputCoreTypes.h"
 #include "C_PortBase.generated.h"
 
+class UInventoryWidget;
 // Forward declarations, the full headers are included in the .cpp to keep compile times down
 class UBoxComponent;
 class UPrimitiveComponent;
@@ -26,10 +27,13 @@ public:
 
 	// The port widget that is open right now (shared by all ports, so only one can be open at a time).
 	// Static, so ACPP_ClickAbleMapArea can also close it when the map is clicked.
-	static UUserWidget* CurrentlyOpenWidget;
+	static TWeakObjectPtr<UUserWidget> CurrentlyOpenWidget;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	FString PortName;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInventory> Inventory = nullptr;
 
 protected:
 	// Called when the game starts or when spawned
@@ -45,19 +49,12 @@ protected:
 
 	// Which widget to open when the port is clicked (set to WBP_Port in the Blueprint)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
-	TSubclassOf<UUserWidget> Widgetclass;
+	TSubclassOf<UInventoryWidget> Widgetclass;
 
 	// The widget this port created last time it was clicked
 	// Transient = not saved with the level, it only exists while playing
 	UPROPERTY(Transient)
-	UUserWidget* WidgetInstance;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
-	UInventory* Inventory;
-	
-	
-	
-
+	TObjectPtr<UInventoryWidget> WidgetInstance = nullptr;
 	
 	// Runs when BoxCollision is clicked, bound in BeginPlay
 	// Must be a UFUNCTION so AddDynamic can bind to it
