@@ -28,7 +28,8 @@ public:
 	// Static, so ACPP_ClickAbleMapArea can also close it when the map is clicked.
 	static UUserWidget* CurrentlyOpenWidget;
 
-
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	FString PortName;
 
 protected:
 	// Called when the game starts or when spawned
@@ -53,6 +54,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
 	UInventory* Inventory;
+	
+	
+	
 
 	
 	// Runs when BoxCollision is clicked, bound in BeginPlay
