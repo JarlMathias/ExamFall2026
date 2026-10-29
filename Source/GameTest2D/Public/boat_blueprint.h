@@ -66,9 +66,9 @@ public:
 	float boatSpeed = 2.f;
 	
 	//Debug, delete when finished
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "2900"))
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
 	int setInEditiorGoalY = 2900;
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4900"))
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
 	int setInEditiorGoalX = 2900;
 	
 	// Called to bind functionality to input
