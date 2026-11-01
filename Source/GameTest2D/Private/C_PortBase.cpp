@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerController.h"
+#include "QuickSort.h"
 
 // Static variables have to be defined once in a .cpp file, starts with no widget open
 TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
@@ -47,7 +48,9 @@ void AC_PortBase::BeginPlay()
 
 void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-    // Close the previously opened widget, if it is still valid.
+    Inventory->Sort(SortByAmount);
+	
+	// Close the previously opened widget, if it is still valid.
 	if (CurrentlyOpenWidget.IsValid())
 	{
 		CurrentlyOpenWidget->RemoveFromParent();

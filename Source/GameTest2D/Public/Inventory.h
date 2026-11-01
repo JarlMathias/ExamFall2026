@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Item.h"
+#include "QuickSort.h"
 #include "Inventory.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPortInventoryChanged);
@@ -18,7 +19,6 @@ public:
 	
 	UPROPERTY(BlueprintAssignable, Category="Inventory")
 	FOnPortInventoryChanged OnInventoryChanged;
-	
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Inventory")
 	int32 MaxSize = 20; 
@@ -38,12 +38,17 @@ public:
 	void ShowAllItems();
 	
 	UFUNCTION(BlueprintCallable, Category="Inventory")
+	int32 Size();
+	
+	UFUNCTION(BlueprintCallable, Category="Inventory")
 	int32 GetItemAmount(UItemDataAsset* Itemdata) const;
 	
 	// CHANGED: BlueprintCallable -> BlueprintPure, so it's a getter node without execution pins in Blueprint.
 	// Also removed FORCEINLINE, a function written inside the class is already inline
 	UFUNCTION(BlueprintPure, Category="Inventory")
 	TArray<FItem> GetItems() const { return Items; }
+	
+	void Sort(FItemComparator Comparator);
 	
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Inventory")

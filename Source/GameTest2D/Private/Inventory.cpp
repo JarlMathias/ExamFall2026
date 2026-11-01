@@ -114,6 +114,11 @@ int32 UInventory::GetItemAmount(UItemDataAsset* Itemdata) const
 	return Found ? Found->Amount : 0;
 }
 
+void UInventory::Sort(FItemComparator Comparator)
+{
+	QuickSortArray(Items, 0, Items.Num() - 1, Comparator);
+}
+
 void UInventory::ShowAllItems()
 {
 	for (const FItem& Item : Items)
@@ -129,4 +134,9 @@ void UInventory::ShowAllItems()
 			);
 		}
 	}
+}
+
+int32 UInventory::Size()
+{
+	return Items.Num();
 }
