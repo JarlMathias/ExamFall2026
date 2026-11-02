@@ -31,7 +31,7 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource Spots")
 	UStaticMeshComponent* MeshComponent;
 	
-	//What Item/Resource it is
+	//What Item/Resource to give the players Inventory
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource")
 	FItem ResourceItem;
 	

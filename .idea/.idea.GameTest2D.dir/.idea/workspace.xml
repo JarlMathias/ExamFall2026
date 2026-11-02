@@ -12,6 +12,7 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ResourcePointsBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ResourcePointsBase.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,61 +59,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.0180034612399087" />
-      <entry key="MS500" value="4.662004359903083" />
-      <entry key="S2" value="13.538426965697298" />
-      <entry key="S5" value="28.51477152448934" />
-      <entry key="S10" value="47.79342389528596" />
-      <entry key="S30" value="90.40414155298733" />
-      <entry key="S60" value="113.4809584925716" />
-      <entry key="M2" value="132.8176857821392" />
-      <entry key="M5" value="185.15253672078083" />
-      <entry key="M10" value="264.743963170159" />
-      <entry key="M15" value="326.420663806995" />
-      <entry key="M30" value="437.8713058097699" />
-      <entry key="H1" value="528.8253660128805" />
-      <entry key="H2" value="588.2561229868978" />
-      <entry key="H4" value="622.4179524730047" />
-      <entry key="D1" value="653.4826410101929" />
-      <entry key="W1" value="659.0625129655418" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000073962683" />
+      <entry key="S2" value="1.0199192024254933" />
+      <entry key="S5" value="1.5658595140564142" />
+      <entry key="S10" value="2.84255599945508" />
+      <entry key="S30" value="9.696763632034717" />
+      <entry key="S60" value="32.2612327933081" />
+      <entry key="M2" value="84.29053231405601" />
+      <entry key="M5" value="190.4678738611803" />
+      <entry key="M10" value="301.26304125347855" />
+      <entry key="M15" value="378.35200020764483" />
+      <entry key="M30" value="513.2431510499907" />
+      <entry key="H1" value="622.7956155688862" />
+      <entry key="H2" value="694.6972708829286" />
+      <entry key="H4" value="736.1938668796329" />
+      <entry key="D1" value="774.0444626896764" />
+      <entry key="W1" value="780.8553253408289" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.28019558007416E-100" />
-      <entry key="S2" value="1.583045116034343E-25" />
-      <entry key="S5" value="1.201718253317591E-10" />
-      <entry key="S10" value="1.1000666757048477E-5" />
-      <entry key="S30" value="0.025589338131792344" />
-      <entry key="S60" value="0.20739595579030712" />
-      <entry key="M2" value="0.652022417631591" />
-      <entry key="M5" value="1.8815890463912404" />
-      <entry key="M10" value="4.200895072256642" />
-      <entry key="M15" value="6.219041517019388" />
-      <entry key="M30" value="9.914591635691783" />
-      <entry key="H1" value="12.869081084017306" />
-      <entry key="H2" value="14.759435240176078" />
-      <entry key="H4" value="15.831816353696135" />
-      <entry key="D1" value="16.79826621814706" />
-      <entry key="W1" value="16.971003321030555" />
+      <entry key="MS500" value="2.6175905358123598E-247" />
+      <entry key="S2" value="2.2619105589195536E-62" />
+      <entry key="S5" value="2.196825252616318E-25" />
+      <entry key="S10" value="4.70343813379408E-13" />
+      <entry key="S30" value="8.947970192832462E-5" />
+      <entry key="S60" value="0.012264024834106444" />
+      <entry key="M2" value="0.15855461838538903" />
+      <entry key="M5" value="1.068787396324117" />
+      <entry key="M10" value="3.1661035001819253" />
+      <entry key="M15" value="5.150455492793125" />
+      <entry key="M30" value="9.02268763466194" />
+      <entry key="H1" value="12.276599353089077" />
+      <entry key="H2" value="14.41567599636682" />
+      <entry key="H4" value="15.646362211539348" />
+      <entry key="D1" value="16.76530913286612" />
+      <entry key="W1" value="16.966242747558894" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.937394315809043" />
-      <entry key="MS500" value="4.627283290629644" />
-      <entry key="S2" value="13.514712301006389" />
-      <entry key="S5" value="28.49467048990521" />
-      <entry key="S10" value="47.77619773755879" />
-      <entry key="S30" value="90.41711546092054" />
-      <entry key="S60" value="113.67549645759868" />
-      <entry key="M2" value="133.4538069907467" />
-      <entry key="M5" value="186.99754310405882" />
-      <entry key="M10" value="268.8892251089413" />
-      <entry key="M15" value="332.58121834672744" />
-      <entry key="M30" value="447.7375147137646" />
-      <entry key="H1" value="541.6627475849313" />
-      <entry key="H2" value="602.9973301123379" />
-      <entry key="H4" value="638.239983516272" />
-      <entry key="D1" value="670.2791758281307" />
-      <entry key="W1" value="676.033266381346" />
+      <entry key="MS100" value="2.6076994708413083E-17" />
+      <entry key="MS500" value="4.8223102503467535E-4" />
+      <entry key="S2" value="0.16490032909611746" />
+      <entry key="S5" value="0.9934501055878181" />
+      <entry key="S10" value="2.4628114136826706" />
+      <entry key="S30" value="9.529487028295874" />
+      <entry key="S60" value="32.178785295506906" />
+      <entry key="M2" value="84.39322109230041" />
+      <entry key="M5" value="191.4929300976464" />
+      <entry key="M10" value="304.3752332590448" />
+      <entry key="M15" value="383.44590235546303" />
+      <entry key="M30" value="522.2176822986158" />
+      <entry key="H1" value="635.0398938739272" />
+      <entry key="H2" value="709.0940982456559" />
+      <entry key="H4" value="751.8300347110568" />
+      <entry key="D1" value="790.80795637414" />
+      <entry key="W1" value="797.8213057571112" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -130,28 +131,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Uproject.GameTest2D.executor": "Run",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "Thomas",
-    "ignore.virus.scanning.warn.message": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Uproject.GameTest2D.executor&quot;: &quot;Run&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Thomas&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="GameTest2D" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">
@@ -247,6 +248,7 @@
       <workItem from="1793279296304" duration="6324000" />
       <workItem from="1793293667271" duration="10512000" />
       <workItem from="1793624827121" duration="2988000" />
+      <workItem from="1793628804989" duration="589000" />
     </task>
     <servers />
   </component>
