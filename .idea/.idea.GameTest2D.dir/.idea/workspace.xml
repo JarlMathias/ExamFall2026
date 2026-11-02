@@ -11,18 +11,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/ItemWidget.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/InventoryWidget.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/ItemWidget.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/L_Map.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_Map.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Widgets/WBP_Item.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/WBP_Item.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Widgets/WBP_ItemList.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/WBP_ItemList.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/C_PortBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/C_PortBase.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/C_PortBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/C_PortBase.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +22,8 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="28925" />
+    <option name="cachedIndexableFilesCount" value="3349" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,9 +41,11 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/CPP_ResourcePointsBase.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/ItemWidget.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/CPP_ResourcePointsBase.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/Inventory.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/InventoryWidget.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/ItemDataAsset.h" root0="FORCE_HIGHLIGHTING" />
@@ -64,6 +56,68 @@
     <urls />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.0180034612399087" />
+      <entry key="MS500" value="4.662004359903083" />
+      <entry key="S2" value="13.538426965697298" />
+      <entry key="S5" value="28.51477152448934" />
+      <entry key="S10" value="47.79342389528596" />
+      <entry key="S30" value="90.40414155298733" />
+      <entry key="S60" value="113.4809584925716" />
+      <entry key="M2" value="132.8176857821392" />
+      <entry key="M5" value="185.15253672078083" />
+      <entry key="M10" value="264.743963170159" />
+      <entry key="M15" value="326.420663806995" />
+      <entry key="M30" value="437.8713058097699" />
+      <entry key="H1" value="528.8253660128805" />
+      <entry key="H2" value="588.2561229868978" />
+      <entry key="H4" value="622.4179524730047" />
+      <entry key="D1" value="653.4826410101929" />
+      <entry key="W1" value="659.0625129655418" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.28019558007416E-100" />
+      <entry key="S2" value="1.583045116034343E-25" />
+      <entry key="S5" value="1.201718253317591E-10" />
+      <entry key="S10" value="1.1000666757048477E-5" />
+      <entry key="S30" value="0.025589338131792344" />
+      <entry key="S60" value="0.20739595579030712" />
+      <entry key="M2" value="0.652022417631591" />
+      <entry key="M5" value="1.8815890463912404" />
+      <entry key="M10" value="4.200895072256642" />
+      <entry key="M15" value="6.219041517019388" />
+      <entry key="M30" value="9.914591635691783" />
+      <entry key="H1" value="12.869081084017306" />
+      <entry key="H2" value="14.759435240176078" />
+      <entry key="H4" value="15.831816353696135" />
+      <entry key="D1" value="16.79826621814706" />
+      <entry key="W1" value="16.971003321030555" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.937394315809043" />
+      <entry key="MS500" value="4.627283290629644" />
+      <entry key="S2" value="13.514712301006389" />
+      <entry key="S5" value="28.49467048990521" />
+      <entry key="S10" value="47.77619773755879" />
+      <entry key="S30" value="90.41711546092054" />
+      <entry key="S60" value="113.67549645759868" />
+      <entry key="M2" value="133.4538069907467" />
+      <entry key="M5" value="186.99754310405882" />
+      <entry key="M10" value="268.8892251089413" />
+      <entry key="M15" value="332.58121834672744" />
+      <entry key="M30" value="447.7375147137646" />
+      <entry key="H1" value="541.6627475849313" />
+      <entry key="H2" value="602.9973301123379" />
+      <entry key="H4" value="638.239983516272" />
+      <entry key="D1" value="670.2791758281307" />
+      <entry key="W1" value="676.033266381346" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 3
@@ -76,38 +130,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Uproject.GameTest2D.executor&quot;: &quot;Run&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;JarlMathias&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Uproject.GameTest2D.executor": "Run",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "Thomas",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="GameTest2D" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">
         <option name="CONFIGURATION" value="DebugGame Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;E:\UnrealProjects\ExamFall2026\GameTest2D.uproject&quot;" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\thoma\OneDrive\Skrivebord\Semester.2\ExamFall2026\GameTest2D.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -120,7 +174,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/GameTest2D-Win64-DebugGame.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -130,10 +184,10 @@
         <option name="CONFIGURATION" value="Development Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" />
-        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;E:\UnrealProjects\ExamFall2026\GameTest2D.uproject&quot;" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" />
+        <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Users\thoma\OneDrive\Skrivebord\Semester.2\ExamFall2026\GameTest2D.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -146,7 +200,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/GameTest2D.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -159,7 +213,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/GameTest2D-Win64-Shipping.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UnrealEngine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -192,6 +246,7 @@
       <workItem from="1793277621321" duration="288000" />
       <workItem from="1793279296304" duration="6324000" />
       <workItem from="1793293667271" duration="10512000" />
+      <workItem from="1793624827121" duration="2988000" />
     </task>
     <servers />
   </component>
