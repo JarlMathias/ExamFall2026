@@ -1,13 +1,15 @@
 ﻿#include "SkillTree.h"
+#include "Skills.h"
+#include "GameTest2DGameInstance.h"
 
-
-
-FSkillTree::FSkillTree()
+USkillTree::USkillTree()
 {
 	Root = nullptr;
 	
+	GameTest2DGameInstance* GI = Cast<GameTest2DGameInstance>(GetGameInstance());
+	
 	FSkillTreeNode* Boat =
-		AddSkill("BasicAttack", nullptr);
+		AddSkill("BoatRootNode", nullptr);
 
 	FSkillTreeNode* MovementSpeed1 =
 		AddSkill("MovementSpeed1", Boat);
@@ -19,13 +21,13 @@ FSkillTree::FSkillTree()
 	
 
 	FSkillTreeNode* CarryCapacity1 =
-		AddSkill("CarryCapacity", Boat);
+		AddSkill("CarryCapacity1", Boat);
 	
 	FSkillTreeNode* CarryCapacity2 =
-		AddSkill("CarryCapacity", CarryCapacity1);
+		AddSkill("CarryCapacity2", CarryCapacity1);
 	
 	FSkillTreeNode* CarryCapacity3=
-		AddSkill("CarryCapacity", CarryCapacity2);
+		AddSkill("CarryCapacity3", CarryCapacity2);
 
 	
 
@@ -33,22 +35,22 @@ FSkillTree::FSkillTree()
 	UnlockSkill(Boat);
 	
 }
- FSkillTree::~FSkillTree()
+ USkillTree::~USkillTree()
 {
 	for (FSkillTreeNode* Node : AllNodes)
 	{
 		delete Node;
 	}
 }
-FSkillTreeNode* FSkillTree::GetRoot() const
+FSkillTreeNode* USkillTree::GetRoot() const
 {
 	return Root;
 }
-FSkillTreeNode* FSkillTree::AddSkill(
-	FName SkillID,
+FSkillTreeNode* USkillTree::AddSkill(
+	Skill InSkill,
 	FSkillTreeNode* Parent)
 {
-	FSkillTreeNode* NewNode = new FSkillTreeNode(SkillID);
+	FSkillTreeNode* NewNode = new FSkillTreeNode(InSkill);
 
 	if (Parent)
 	{
@@ -70,7 +72,7 @@ FSkillTreeNode* FSkillTree::AddSkill(
 	return NewNode;
 }
 
-bool FSkillTree::UnlockSkill(FSkillTreeNode* Node)
+bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 {
 	if (!Node)
 	{

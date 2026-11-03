@@ -1,6 +1,12 @@
 ﻿#include "Skills.h"
+#include "GameTest2DGameInstance.h"
 
-void Skills::ActivateSkill()
+Skill::Skill(UGameTest2DGameInstance* GameInstance)
+{
+	GI = GameInstance;
+}
+
+void Skill::ActivateSkill()
 {
 	if (Type == "Speed")
 	{
@@ -9,12 +15,12 @@ void Skills::ActivateSkill()
 	
 }
 
-void Skills::IncreaseSpeed()
+void Skill::IncreaseSpeed()
 {
-	
+	GI->GlobalBoatSpeed -= SpeedIncreaseValue;
 }
 
-void Skills::IncreaseCapacity()
+void Skill::IncreaseCapacity()
 {
 	
 }

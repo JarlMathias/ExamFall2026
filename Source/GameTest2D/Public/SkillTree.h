@@ -9,16 +9,18 @@
  *I unreal editor kan man hvelge hvilke skills man vil adde i treet
 */
 
-
-class FSkillTree
+UCLASS(BlueprintType)
+class GameTest2DGameInstanceAPI USkillTree : public UObject
 {
+	
+	GENERATED_BODY()
 public:
-	FSkillTree();
-	~FSkillTree();
+	USkillTree();
+	~USkillTree();
 	
 	FSkillTreeNode* GetRoot() const;
 	
-	FSkillTreeNode* AddSkill( FName SkillID, FSkillTreeNode* Parent );
+	FSkillTreeNode* AddSkill(Skill InSkill, FSkillTreeNode* Parent );
 	bool UnlockSkill(FSkillTreeNode* Node);
 	
 private:

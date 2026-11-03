@@ -1,8 +1,15 @@
 ﻿#pragma once
+#include "GameTest2DGameInstance.h"
 
-class Skills
+class GameTest2DGameInstance;
+
+class Skill
 {
 public:
+	UGameTest2DGameInstance* GI;
+	
+	Skill(UGameTest2DGameInstance* GameInstance);
+	
 	FName SkillID;
 	
 	FString Type;
