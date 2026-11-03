@@ -3,10 +3,12 @@
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
+#include "CoreMinimal.h"
 #include "ItemWidget.h"
 #include "Components/Button.h"
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
+#include "Kismet/GameplayStatics.h"
 
 void UInventoryWidget::NativeConstruct()
 {
@@ -71,7 +73,28 @@ void UInventoryWidget::OnCloseClicked()
 
 void UInventoryWidget::OnTravelClicked()
 {
-	// Run boat code here
+	FVector pos = Port->GetTransform().GetLocation();
+	Aboat_blueprint* boat = nullptr;
+	TArray<AActor*> FoundActors;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+
+		if (FoundBoat && FoundBoat->currentBoat)
+		{
+			boat = FoundBoat;
+			break;
+		}
+	}
+	
+	boat->HandleBoatMove(pos.X, pos.Y);
 }
 
 void UInventoryWidget::AddInventorySlot(FItem Item)
@@ -95,3 +118,4 @@ void UInventoryWidget::SetPortName(FString InName)
 {
 	PortName = InName;
 }
+

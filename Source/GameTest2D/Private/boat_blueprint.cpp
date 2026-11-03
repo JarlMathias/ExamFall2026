@@ -36,11 +36,6 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	PortActor->BoatMoveEvent.AddDynamic(
-		this,
-		&Aboat_blueprint::HandleBoatMove
-	);
-	
 }
 
 // Called every frame
@@ -57,8 +52,8 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
 	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
 	
-	int xGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid.size());
-	int yGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid[0].size());
+	int xGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid.size());
+	int yGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid[0].size());
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
@@ -76,7 +71,7 @@ void Aboat_blueprint::boatMove()
 	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	
 	// checks if the boat has reached the end
-	//if (CurrentDirectionIndex >= inDirections.size()) return;
+	if (CurrentDirectionIndex >= inDirections.size()) return;
 	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
@@ -117,7 +112,7 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 }
 
-void Aboat_blueprint::HandleBoatMove(int32 portX, int32 portY, int32 goalX, int32 goalY)
+void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY)
 {
 	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	

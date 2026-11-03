@@ -5,6 +5,7 @@
 #include "C_PortBase.h"
 #include "InventoryWidget.generated.h"
 
+
 struct FItem;
 class UScrollBox;
 class UButton;
@@ -55,4 +56,5 @@ public:
 	void SetPort(AC_PortBase* InPort);
 
 	void SetPortName(FString InName);
+	
 };

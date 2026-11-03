@@ -59,10 +59,10 @@ public:
 	
 	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
-	void HandleBoatMove(int32 portX, int32 portY, int32 goalX, int32 goalY);
+	void HandleBoatMove(int32 goalX, int32 goalY);
 	
 	// For the event dispatcher
-	AC_PortBase* PortActor;
+	UInventoryWidget* InventoryWidget;
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
@@ -75,7 +75,7 @@ public:
 	
 	//Might be needed for the skill tree, is used in the moveComponentTo function "SMALLER IS FASTER"
 	UPROPERTY(EditAnywhere)
-	float boatSpeed = 4.f;
+	float boatSpeed = 1.f;
 	
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

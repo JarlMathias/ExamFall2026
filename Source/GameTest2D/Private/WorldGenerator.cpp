@@ -27,6 +27,7 @@ void AWorldGenerator::BeginPlay()
 	
 	GenerateMap(Grid);
 	
+	/*
 	GetWorldTimerManager().SetTimer(
 		delay,
 		this,
@@ -34,8 +35,8 @@ void AWorldGenerator::BeginPlay()
 		5.0f,
 		false
 	);
-	
-	PrintGrid(Grid);
+	*/
+	//PrintGrid(Grid);
 	
 }
 
@@ -92,7 +93,7 @@ void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goal
 		
 		AMapTiles* tile = SpawnedTiles[y+x*50];
 		
-		tile->MeshComponent->SetOverlayMaterial(0, OverlayMaterial);
+		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
 	}
 }
 
@@ -111,7 +112,7 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			FVector Location(
 				i*100,
 				j*100,
-				0.0f
+				-100.0f
 			);
 			// Spawn a tile actor
 			FActorSpawnParameters SpawnParams;
