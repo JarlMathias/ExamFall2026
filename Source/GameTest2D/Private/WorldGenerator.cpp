@@ -89,7 +89,7 @@ void AWorldGenerator::PathVisulization(const std::vector<std::pair<int, int>>& p
 		
 		AMapTiles* tile = SpawnedTiles[y+x*50];
 		
-		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
+		tile->MeshComponent->SetOverlayMaterial(0, OverlayMaterial);
 	}
 }
 

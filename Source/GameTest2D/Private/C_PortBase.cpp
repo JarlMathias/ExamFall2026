@@ -32,6 +32,8 @@ AC_PortBase::AC_PortBase()
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 	
+	boatMove(0,0,setInEditiorGoalX,setInEditiorGoalY);//test to se if it works
+	
 }
 
 // Called when the game starts or when spawned
@@ -70,3 +72,10 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
 		CurrentlyOpenWidget = WidgetInstance;
 	}
 }
+
+void AC_PortBase::boatMove(int portX, int portY, int goalX, int goalY)
+{
+	BoatMoveEvent.Broadcast(portX, portY, goalX, goalY);
+}
+
+

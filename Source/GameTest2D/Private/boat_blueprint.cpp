@@ -8,6 +8,7 @@
 #include <limits>
 #include <stdexcept>
 #include <Maps.h>
+#include "C_PortBase.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 
@@ -27,6 +28,7 @@ Aboat_blueprint::Aboat_blueprint()
 	// Create mesh component
 	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	MeshComp->SetupAttachment(RootComponent);
+	
 }
 
 // Called when the game starts or when spawned
@@ -34,10 +36,10 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
-	// runs the move function
-	
-	boatDirections(0,Grid, setInEditiorGoalX, setInEditiorGoalY);
+	PortActor->BoatMoveEvent.AddDynamic(
+		this,
+		&Aboat_blueprint::HandleBoatMove
+	);
 	
 }
 
@@ -52,22 +54,19 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
 	auto actorLocation{GetActorLocation()};
-	//int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
-	int xStart = 0;
-	//int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
-	int yStart = 0;
+	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
+	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
 	
 	int xGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid.size());
 	int yGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid[0].size());
 	
-	starts = {xStart, yStart};
-	goals = {xGoal, yGoal};
+	std::pair<int, int> starts = {xStart, yStart};
+	std::pair<int, int> goals = {xGoal, yGoal};
 	
 	// run a* with a map, a start and an end
 	inDirections = Maps().aStar(inGrid, starts, goals);
-	//to make this function dynamic the starts variable and the goals variable need to be changed
 	
-	CurrentDirectionIndex = iteration;
+	CurrentDirectionIndex = iteration;// set so 
 	boatMove();
 }
 
@@ -98,7 +97,7 @@ void Aboat_blueprint::boatMove()
 		{0,0,0}, 
 		false, 
 		false, 
-		1.0f, 
+		boatSpeed, 
 		true, 
 		EMoveComponentAction::Move,
 		LatentInfo // wait 1 second before running the function again
@@ -113,6 +112,13 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	//if (TileType == 1000){}
 	
 	
+}
+
+void Aboat_blueprint::HandleBoatMove(int32 portX, int32 portY, int32 goalX, int32 goalY)
+{
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	
+	boatDirections(0,Grid, goalX, goalY);
 }
 
 // Called to bind functionality to input

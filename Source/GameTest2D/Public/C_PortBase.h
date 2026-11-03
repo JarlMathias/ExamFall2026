@@ -5,6 +5,15 @@
 #include "InputCoreTypes.h"
 #include "C_PortBase.generated.h"
 
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(
+	FBoatMoveEvent,
+	int, portX,
+	int, portY,
+	int, goalX,
+	int, goalY
+)
+
 // Forward declarations, the full headers are included in the .cpp to keep compile times down
 class UBoxComponent;
 class UPrimitiveComponent;
@@ -59,5 +68,19 @@ protected:
 	// Must be a UFUNCTION so AddDynamic can bind to it
 	UFUNCTION()
 	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
-
+	
+public:
+	
+	// Event Dispatcher	
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FBoatMoveEvent BoatMoveEvent;
+	
+	// Runs the event dispatcher
+	void boatMove(int portX, int portY, int goalX, int goalY);
+	
+	//Debug, delete when finished/ can be used as the goal variables
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
+	int setInEditiorGoalY = 2900;
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
+	int setInEditiorGoalX = 2900;
 };
