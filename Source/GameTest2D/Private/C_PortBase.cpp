@@ -1,13 +1,14 @@
 #include "C_PortBase.h"
 #include "Inventory.h"
+#include "InventoryWidget.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Blueprint/UserWidget.h"
-
-
+#include "GameFramework/PlayerController.h"
+#include "QuickSort.h"
 
 // Static variables have to be defined once in a .cpp file, starts with no widget open
-UUserWidget* AC_PortBase::CurrentlyOpenWidget = nullptr;
+TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
 
 // Sets default values
 AC_PortBase::AC_PortBase()
@@ -47,26 +48,57 @@ void AC_PortBase::BeginPlay()
 
 void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-	// Close any port widget that is already open (from this or another port)
-	if (CurrentlyOpenWidget)
+    Inventory->Sort(SortByAmount);
+	
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
 	{
 		CurrentlyOpenWidget->RemoveFromParent();
-		CurrentlyOpenWidget = nullptr;
 	}
 
-	// No widget class set in the Blueprint, so there is nothing to open
-	if (!Widgetclass)
-	{
-		return;
-	}
+	CurrentlyOpenWidget.Reset();
 
-	// Create the widget and show it on screen.
-	// Using GetWorld() makes the first local player the owner of the widget automatically
-	WidgetInstance = CreateWidget<UUserWidget>(GetWorld(),Widgetclass);
-	if (WidgetInstance)
-	{
-		WidgetInstance->AddToViewport();
-		// Remember it so it can be closed by the next click
-		CurrentlyOpenWidget = WidgetInstance;
-	}
+    // Check that this port has a widget class assigned.
+    if (!Widgetclass)
+    {
+        UE_LOG(LogTemp, Error,
+            TEXT("%s: Widgetclass is not set!"),
+            *GetName());
+        return;
+    }
+
+    // Get the local player controller.
+    UWorld* World = GetWorld();
+    if (!World)
+    {
+        UE_LOG(LogTemp, Error, TEXT("World is invalid."));
+        return;
+    }
+
+    APlayerController* PC = World->GetFirstPlayerController();
+    if (!PC)
+    {
+        UE_LOG(LogTemp, Error,
+            TEXT("No PlayerController found."));
+        return;
+    }
+
+    // Create the widget with the player controller as its owner.
+    WidgetInstance = CreateWidget<UInventoryWidget>(
+        PC,
+        Widgetclass
+    );
+
+    if (!IsValid(WidgetInstance))
+    {
+        UE_LOG(LogTemp, Error,
+            TEXT("Failed to create inventory widget."));
+        return;
+    }
+
+    WidgetInstance->SetPort(this);
+    WidgetInstance->SetPortName(PortName);
+    WidgetInstance->AddToViewport();
+
+    CurrentlyOpenWidget = WidgetInstance;
 }

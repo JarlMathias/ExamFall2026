@@ -48,11 +48,16 @@ public:
 	UPROPERTY(EditAnywhere, Category="Apperance")
 	UMaterial* TileThree;
 	
+	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* OverlayMaterial;
+	
 	UPROPERTY()
 	TArray<AMapTiles*> SpawnedTiles;
 	
 	void PrintGrid(const std::vector<std::vector<int>>& Grid);
 	
 	void DelayedFunction();
+	
+	void PathVisulization(int boatX, int boatY, int goalX, int goalY);
 	
 };

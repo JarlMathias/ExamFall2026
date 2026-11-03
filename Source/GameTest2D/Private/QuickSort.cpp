@@ -43,3 +43,9 @@ bool SortByBaseSellValue(const FItem& A, const FItem& B)
 {
 	return A.ItemData->BaseSellValue < B.ItemData->BaseSellValue;
 }
+
+// Sort by Amount (ascending)
+bool SortByAmount(const FItem& A, const FItem& B)
+{
+	return A.Amount < B.Amount;
+}

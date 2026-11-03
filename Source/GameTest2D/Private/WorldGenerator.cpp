@@ -2,6 +2,8 @@
 
 
 #include "WorldGenerator.h"
+
+#include "boat_blueprint.h"
 #include "Maps.h"
 #include "ViewportInteractionTypes.h"
 #include "Engine/Engine.h"
@@ -21,10 +23,11 @@ void AWorldGenerator::BeginPlay()
 	Super::BeginPlay();
 
 	// Load the CSV into a 2D integer vector
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv.csv");
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
 	GenerateMap(Grid);
 	
+	/*
 	GetWorldTimerManager().SetTimer(
 		delay,
 		this,
@@ -32,7 +35,8 @@ void AWorldGenerator::BeginPlay()
 		5.0f,
 		false
 	);
-
+	*/
+	//PrintGrid(Grid);
 	
 }
 
@@ -68,9 +72,29 @@ void AWorldGenerator::PrintGrid(
 void AWorldGenerator::DelayedFunction()
 {
 	
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
-	ChangeMap(Grid);
+	//ChangeMap(Grid);
+	
+	//const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	
+	//PathVisulization(path);
+}
+// do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
+void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
+{
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	
+	for (int i = 0; i < path.size(); i++)
+	{
+		int x = path[i].first;
+		int y = path[i].second;
+		
+		AMapTiles* tile = SpawnedTiles[y+x*50];
+		
+		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
+	}
 }
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
@@ -86,9 +110,9 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			//spawn tiles map tiles
 			// Calculate the tile's world position
 			FVector Location(
-				j*100,
 				i*100,
-				0.0f
+				j*100,
+				-100.0f
 			);
 			// Spawn a tile actor
 			FActorSpawnParameters SpawnParams;
@@ -101,7 +125,7 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			
 			// Set the Material for the spawned tile
 			
-			if (inGrid[i][j] == 1000) Tile->MeshComponent->SetMaterial(0, TileNegative);
+			if (inGrid[i][j] == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
 			if (inGrid[i][j] == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (inGrid[i][j] == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (inGrid[i][j] == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
@@ -130,7 +154,7 @@ void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
 			
 			int tileType = inGrid[row][column];
 			
-			if (tileType == 1000) Tile->MeshComponent->SetMaterial(0, TileNegative);
+			if (tileType == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
