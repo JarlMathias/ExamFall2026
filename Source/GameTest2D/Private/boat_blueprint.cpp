@@ -72,6 +72,9 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 
 void Aboat_blueprint::boatMove()
 {
+	//Checks if the boat has run over any hazard
+	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
+	
 	// checks if the boat has reached the end
 	if (CurrentDirectionIndex >= inDirections.size()) return;
 	
@@ -106,10 +109,10 @@ void Aboat_blueprint::boatMove()
 
 void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 {
-	//int TileType = Maps().not_in_use_grid[row][col]; //Need to change the grid to the global map grid
+	int TileType = Maps().not_in_use_grid[row][col]; //Need to change the grid to the global map grid
 	
-	//if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
-	//if (TileType == 1000){}
+	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
+	if (TileType == 1000){}
 	
 	
 }

@@ -49,7 +49,7 @@ public:
 	//Setting the length of the move functions
 	void boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int xGoal, int yGoal);
 	
-	//Function to handle boat iteractions with potential hazzards
+	//Function to handle boat interactions with potential hazards
 	UFUNCTION()
 	void CheckTileBoatOn(int row, int col);
 	
