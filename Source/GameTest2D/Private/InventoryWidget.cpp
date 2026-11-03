@@ -17,6 +17,12 @@ void UInventoryWidget::NativeConstruct()
 		CloseButton->OnClicked.AddDynamic(
 			this, &UInventoryWidget::OnCloseClicked);
 	}
+	
+	if (TravelButton)
+	{
+		TravelButton->OnClicked.AddDynamic(
+			this, &UInventoryWidget::OnTravelClicked);
+	}
 
 	if (WidgetTitle)
 	{
@@ -61,6 +67,11 @@ void UInventoryWidget::RefreshInventory()
 void UInventoryWidget::OnCloseClicked()
 {
 	RemoveFromParent();
+}
+
+void UInventoryWidget::OnTravelClicked()
+{
+	// Run boat code here
 }
 
 void UInventoryWidget::AddInventorySlot(FItem Item)
