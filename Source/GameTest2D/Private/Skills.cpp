@@ -12,6 +12,10 @@ void Skill::ActivateSkill()
 	{
 		IncreaseSpeed();
 	}
+	else if (Type == "Capacity")
+	{
+		IncreaseCapacity();
+	}
 	
 }
 
@@ -22,7 +26,7 @@ void Skill::IncreaseSpeed()
 
 void Skill::IncreaseCapacity()
 {
-	
+	GI->GlobalBoatCapacity += CapacityIncreaseValue;
 }
 
 

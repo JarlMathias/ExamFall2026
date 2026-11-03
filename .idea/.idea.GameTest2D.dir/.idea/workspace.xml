@@ -12,11 +12,11 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/SkillTree.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/SkillTree.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Skills.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Skills.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/SkillTree.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/SkillTree.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/SkillTreeNode.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/SkillTreeNode.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Skills.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Skills.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -258,6 +258,7 @@
       <workItem from="1793277621321" duration="288000" />
       <workItem from="1793282139653" duration="6105000" />
       <workItem from="1793698440647" duration="4394000" />
+      <workItem from="1793707639517" duration="1262000" />
     </task>
     <servers />
   </component>
@@ -266,15 +267,4 @@
   </component>
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/Source/GameTest2D/Private/SkillTree.cpp</url>
-          <line>37</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
-  </component>
 </project>

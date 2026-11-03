@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "GameTest2DGameInstance.h"
 
-class GameTest2DGameInstance;
+class UGameTest2DGameInstance;
 
 class Skill
 {

@@ -1,32 +1,35 @@
 ﻿#pragma once
 
 #include "CoreMinimal.h"
+#include "UObject/Object.h"
 #include "SkillTreeNode.h"
+#include "SkillTree.generated.h"
 
-/*
- *Expose skilltreet i unreal editor.
- *Lag funksjonen til hvert "skill" i en separat cpp klase som kan hete "skills"
- *I unreal editor kan man hvelge hvilke skills man vil adde i treet
-*/
+class UGameTest2DGameInstance;
 
 UCLASS(BlueprintType)
-class GameTest2DGameInstanceAPI USkillTree : public UObject
+class GAMETEST2D_API USkillTree : public UObject
 {
-	
 	GENERATED_BODY()
+
 public:
 	USkillTree();
 	~USkillTree();
 	
+	void BuildTree(UGameTest2DGameInstance* GameInstance);
+	
 	FSkillTreeNode* GetRoot() const;
-	
-	FSkillTreeNode* AddSkill(Skill InSkill, FSkillTreeNode* Parent );
+
+	FSkillTreeNode* AddSkill(Skill InSkill, FSkillTreeNode* Parent);
+
 	bool UnlockSkill(FSkillTreeNode* Node);
-	
+
 private:
-	FSkillTreeNode* Root;
-	
+
+	UPROPERTY()
+	TObjectPtr<UGameTest2DGameInstance> GI;
+
+	FSkillTreeNode* Root = nullptr;
+
 	TArray<FSkillTreeNode*> AllNodes;
-	
-	
 };
