@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Maps.h"
+#include "vector"
 #include "GameTest2DGameInstance.generated.h"
 
 UCLASS()
@@ -10,8 +12,7 @@ class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 	GENERATED_BODY()
 
 public:
-	UPROPERTY()
-	TObjectPtr<USkillTree> SkillTree;
+	virtual void Init() override;
 
 	// Stores the current sell-price multiplier for each item.
 	UPROPERTY(BlueprintReadWrite, Category = "Economy")
@@ -25,5 +26,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Economy")
 	float GetSellPriceMultiplier(FName ItemID) const;
 	
-	float GlobalBoatSpeed = 1.0f;
+	// Current map
+	std::vector<std::vector<int>> Map;
+	
+	// Global gold
+	int32 Gold;
+	
+	
 };

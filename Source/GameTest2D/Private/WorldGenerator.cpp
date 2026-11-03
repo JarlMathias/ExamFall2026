@@ -8,6 +8,7 @@
 #include "ViewportInteractionTypes.h"
 #include "Engine/Engine.h"
 #include "Misc/Paths.h"
+#include "GameTest2DGameInstance.h"
 
 // Sets default values
 AWorldGenerator::AWorldGenerator()
@@ -21,10 +22,9 @@ AWorldGenerator::AWorldGenerator()
 void AWorldGenerator::BeginPlay()
 {
 	Super::BeginPlay();
-
-	// Load the CSV into a 2D integer vector
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
+	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+
 	GenerateMap(Grid);
 	
 	/*
@@ -83,7 +83,7 @@ void AWorldGenerator::DelayedFunction()
 // do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
 void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
 {
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
 	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
 	
 	for (int i = 0; i < path.size(); i++)

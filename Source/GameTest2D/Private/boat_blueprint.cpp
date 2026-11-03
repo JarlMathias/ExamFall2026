@@ -10,6 +10,7 @@
 #include <Maps.h>
 #include "C_PortBase.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "GameTest2DGameInstance.h"
 
 
 // Sets default values
@@ -114,9 +115,9 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 
 void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY)
 {
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
-	boatDirections(0,Grid, goalX, goalY);
+	boatDirections(0,GameInstance->Map, goalX, goalY);
 }
 
 // Called to bind functionality to input

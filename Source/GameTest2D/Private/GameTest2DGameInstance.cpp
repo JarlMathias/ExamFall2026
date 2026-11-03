@@ -1,5 +1,12 @@
 ﻿#include "GameTest2DGameInstance.h"
 
+void UGameTest2DGameInstance::Init()
+{
+	Super::Init();
+	
+	Map = Maps().inCSV("Mapcsv2.csv");
+}
+
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
 {
 	// Create initial multiplier at 100% if it does not exist already
