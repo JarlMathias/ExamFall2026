@@ -76,7 +76,7 @@ void Aboat_blueprint::boatMove()
 	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	
 	// checks if the boat has reached the end
-	if (CurrentDirectionIndex >= inDirections.size()) return;
+	//if (CurrentDirectionIndex >= inDirections.size()) return;
 	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
