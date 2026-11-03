@@ -1,4 +1,6 @@
 ﻿#include "InventoryWidget.h"
+
+#include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
 #include "ItemWidget.h"
@@ -9,7 +11,7 @@
 void UInventoryWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-
+	
 	if (CloseButton)
 	{
 		CloseButton->OnClicked.AddDynamic(

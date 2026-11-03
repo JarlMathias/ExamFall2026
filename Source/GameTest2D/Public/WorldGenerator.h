@@ -58,6 +58,6 @@ public:
 	
 	void DelayedFunction();
 	
-	void PathVisulization(const std::vector<std::pair<int, int>>& path);
+	void PathVisulization(int boatX, int boatY, int goalX, int goalY);
 	
 };

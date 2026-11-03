@@ -71,17 +71,20 @@ void AWorldGenerator::PrintGrid(
 void AWorldGenerator::DelayedFunction()
 {
 	
-	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
 	
 	//ChangeMap(Grid);
 	
-	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	//const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
 	
-	PathVisulization(path);
+	//PathVisulization(path);
 }
 // do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
-void AWorldGenerator::PathVisulization(const std::vector<std::pair<int, int>>& path)
+void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
 {
+	std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	
 	for (int i = 0; i < path.size(); i++)
 	{
 		int x = path[i].first;

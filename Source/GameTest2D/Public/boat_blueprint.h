@@ -32,6 +32,10 @@ protected:
 	void boatMove();
 
 public:	
+	// Current boat
+	UPROPERTY(EditAnywhere, Category = "Set in editor")
+	bool currentBoat = false;
+	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
