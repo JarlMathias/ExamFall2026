@@ -33,6 +33,9 @@ protected:
 	TObjectPtr<UButton> CloseButton;
 	
 	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UButton> TravelButton;
+	
+	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> WidgetTitle;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory")
@@ -42,6 +45,9 @@ protected:
 	
 	UFUNCTION()
 	void OnCloseClicked();
+	
+	UFUNCTION()
+	void OnTravelClicked();
 	
 	void AddInventorySlot(FItem Item);
 
