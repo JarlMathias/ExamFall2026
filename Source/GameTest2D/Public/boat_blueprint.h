@@ -8,6 +8,7 @@
 #include "vector"
 #include "C_PortBase.h"
 #include "TimerManager.h"
+#include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
 
 UCLASS()
@@ -47,6 +48,13 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
 	
+	//On Click collision to select box
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	UBoxComponent* BoxCollision;
+	
+	UFUNCTION()
+	void onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
+	
 	//this is what a* returns, and is and array of coordinates in the map, set by the astar function, used in boat move
 	std::vector<std::pair<int, int>> inDirections;
 	
@@ -60,9 +68,6 @@ public:
 	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
 	void HandleBoatMove(int32 goalX, int32 goalY);
-	
-	// For the event dispatcher
-	UInventoryWidget* InventoryWidget;
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
