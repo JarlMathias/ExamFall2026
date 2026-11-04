@@ -1,4 +1,16 @@
 ﻿#include "GameTest2DGameInstance.h"
+#include "SkillTree.h"
+
+void UGameTest2DGameInstance::Init()
+{
+	Super::Init();
+	
+	Map = Maps().inCSV("Mapcsv2.csv");
+	
+	SkillTree = NewObject<USkillTree>(this);
+
+	SkillTree->BuildTree(this);
+}
 
 
 void UGameTest2DGameInstance::Tick(float DeltaTime)

@@ -2,20 +2,22 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Maps.h"
+#include "vector"
 #include "GameTest2DGameInstance.generated.h"
 
+class USkillTree;
+
 UCLASS()
-class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance, public FTickableGameObject
+class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 
 public:
-	
-	virtual void Tick(float DeltaTime) override;
+	virtual void Init() override;
 
-	virtual TStatId GetStatId() const override;
-
-	virtual bool IsTickable() const override;
+	UPROPERTY()
+	TObjectPtr<USkillTree> SkillTree;
 	
 	// Stores the current sell-price multiplier for each item.
 	UPROPERTY(BlueprintReadWrite, Category = "Economy")
@@ -29,5 +31,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Economy")
 	float GetSellPriceMultiplier(FName ItemID) const;
 	
+	// Current map
+	std::vector<std::vector<int>> Map;
 	
+	// Global gold
+	int32 Gold;
+	
+	float GlobalBoatSpeed = 1.0f;
+	
+	int32 GlobalBoatCapacity = 10;
 };
