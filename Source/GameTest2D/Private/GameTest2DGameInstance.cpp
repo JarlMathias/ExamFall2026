@@ -12,7 +12,7 @@ void UGameTest2DGameInstance::Init()
 	SkillTree->BuildTree(this);
 }
 
-
+/*
 void UGameTest2DGameInstance::Tick(float DeltaTime)
 {
 	// Runs every frame
@@ -34,7 +34,7 @@ bool UGameTest2DGameInstance::IsTickable() const
 {
 	return !IsTemplate();
 }
-
+*/
 
 
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
