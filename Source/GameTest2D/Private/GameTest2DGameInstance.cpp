@@ -1,5 +1,6 @@
 ﻿#include "GameTest2DGameInstance.h"
 #include "SkillTree.h"
+#include "Engine/Engine.h"
 
 void UGameTest2DGameInstance::Init()
 {
@@ -10,6 +11,125 @@ void UGameTest2DGameInstance::Init()
 	SkillTree = NewObject<USkillTree>(this);
 
 	SkillTree->BuildTree(this);
+}
+
+namespace
+{
+	FMiniAnnoSnapshot ToBlueprint(const mini_anno::StepSnapshot& S)
+	{
+		FMiniAnnoSnapshot Out;
+		Out.StepIndex = (int32)S.stepIndex;
+		Out.Time = S.time;
+		Out.bFinished = S.finished;
+		Out.GameResult = S.gameResult;
+		Out.Gold = S.gold;
+		Out.TradeIncome = S.tradeIncome;
+		Out.FleetSize = S.fleetSize;
+		Out.BoatPrice = S.boatPrice;
+		Out.BoatSpeed = S.boatSpeed;
+		Out.CargoLimit = S.cargoLimit;
+		Out.PurchaseOrder = S.purchaseOrder;
+		Out.FeaturedHarbour = S.featuredHarbour;
+		Out.StormHarbour = S.stormHarbour;
+		Out.PirateAttack = S.pirateAttack;
+		Out.MonumentCompleted = S.monumentCompleted;
+		for (const mini_anno::BoatSnapshot& B : S.boats)
+		{
+			FMiniAnnoBoat Boat;
+			Boat.Phase = static_cast<EMiniAnnoBoatPhase>(static_cast<int>(B.phase));
+			Boat.LegProgress = B.legProgress;
+			Boat.LegDistance = B.legDistance;
+			Boat.DistanceAlongLeg = B.distanceAlongLeg;
+			Boat.Resource = B.resource;
+			Boat.Harbour = B.harbour;
+			Boat.Cargo = B.cargo;
+			Boat.Health = B.health;
+			Boat.Harvest = B.harvest;
+			Boat.Sale = B.sale;
+			Out.Boats.Add(Boat);
+		}
+		return Out;
+	}
+}
+
+void UGameTest2DGameInstance::ResetSim(int32 Scenario, int32 Seed)
+{
+	Sim = MakeUnique<mini_anno::SteppedSimulation>(
+		mini_anno::ModelParameters::forScenario(Scenario, Seed),
+		mini_anno::SimulationSettings{});
+	SimSnapshot = mini_anno::StepSnapshot{};
+	LastSnapshot = FMiniAnnoSnapshot{};
+}
+
+bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
+{
+	if (!Sim)
+	{
+		ResetSim();
+	}
+	if (Sim->finished())
+	{
+		OutSnapshot = LastSnapshot;
+		return false;
+	}
+	SimSnapshot = Sim->step();
+	LastSnapshot = ToBlueprint(SimSnapshot);
+	OutSnapshot = LastSnapshot;
+	if (bSimDebugPrint)
+	{
+		PrintSimSnapshot();
+	}
+	return true;
+}
+
+bool UGameTest2DGameInstance::IsSimFinished() const
+{
+	return Sim && Sim->finished();
+}
+
+void UGameTest2DGameInstance::PrintSimSnapshot() const
+{
+	if (!GEngine) return;
+	const mini_anno::StepSnapshot& S = SimSnapshot;
+	constexpr int32 Key = 91000;   // fixed keys, so each line is overwritten instead of stacking
+	constexpr float Show = 20.f;
+
+	auto Line = [&](int32 Index, const FColor& Color, const FString& Text)
+	{
+		GEngine->AddOnScreenDebugMessage(Key + Index, Show, Color, Text);
+	};
+	auto Phase = [](mini_anno::BoatPhase P) -> const TCHAR*
+	{
+		switch (P)
+		{
+		case mini_anno::BoatPhase::InHarbour:       return TEXT("in harbour");
+		case mini_anno::BoatPhase::SailingOut:      return TEXT("sailing out");
+		case mini_anno::BoatPhase::Harvesting:      return TEXT("harvesting");
+		case mini_anno::BoatPhase::SailingToMarket: return TEXT("to market");
+		case mini_anno::BoatPhase::Selling:         return TEXT("selling");
+		default:                                    return TEXT("no boat");
+		}
+	};
+
+	const TCHAR* Result = S.gameResult > 0.0 ? TEXT("WIN") : (S.gameResult < 0.0 ? TEXT("LOSS") : TEXT("playing"));
+	Line(0, FColor::Yellow, FString::Printf(TEXT("[MiniAnno] step %d  t=%.0fs  %s"),
+		(int32)S.stepIndex, S.time, Result));
+	Line(1, FColor::Green, FString::Printf(TEXT("Gold %.1f (%+.1f/s)  fleet %.0f  boat price %.0f  speed %.2f  cargo limit %.0f"),
+		S.gold, S.tradeIncome, S.fleetSize, S.boatPrice, S.boatSpeed, S.cargoLimit));
+	Line(2, FColor::Green, FString::Printf(TEXT("Upgrades speed %.0f cap %.0f | sold %.0f/%.0f/%.0f | monument %.2f done %.0f"),
+		S.speedLevel, S.capacityLevel, S.soldAtHarbour[0], S.soldAtHarbour[1], S.soldAtHarbour[2],
+		S.monumentInConstruction, S.monumentCompleted));
+	Line(3, FColor::Orange, FString::Printf(TEXT("Featured harbour %.0f | storm at %.0f | pirates %s"),
+		S.featuredHarbour, S.stormHarbour, S.pirateAttack > 0.0 ? TEXT("ATTACK") : TEXT("-")));
+
+	for (int32 i = 0; i < (int32)S.boats.size(); ++i)
+	{
+		const mini_anno::BoatSnapshot& B = S.boats[i];
+		Line(4 + i, B.phase == mini_anno::BoatPhase::NoBoat ? FColor(120, 120, 120) : FColor::Cyan,
+			FString::Printf(TEXT("Boat %d: %s | res %.0f | harbour %.0f | leg %.0f%% (%.1f/%.0f) | cargo %.2f | hp %.0f"),
+				i + 1, Phase(B.phase), B.resource, B.harbour,
+				B.legProgress * 100.0, B.distanceAlongLeg, B.legDistance, B.cargo, B.health));
+	}
 }
 
 /*
