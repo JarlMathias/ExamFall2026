@@ -1,8 +1,11 @@
 ﻿#include "ItemWidget.h"
+
+#include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "GameTest2DGameInstance.h"
+#include "Kismet/GameplayStatics.h"
 
 void UItemWidget::NativeConstruct()
 {
@@ -55,10 +58,32 @@ void UItemWidget::OnBuyButtonClicked()
 {
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
-	if (GI->Gold > Item.ItemData->CostValue)
+	TArray<AActor*> FoundBoats;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundBoats
+	);
+
+	for (AActor* Actor : FoundBoats)
+	{
+		Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
+
+		if (Boat && Boat->currentBoat)
+		{
+			CurrentBoat = Boat;
+			break;
+		}
+	}
+	
+	if (CurrentBoat->CurrentPort != Port || !CurrentBoat->atDestination) return;
+	
+	if (GI->Gold >= Item.ItemData->CostValue && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
 	{
 		GI->Gold -= Item.ItemData->CostValue;
 		Port->Inventory->RemoveItem(Item, 1);
+		CurrentBoat->Inventory->AddItem(Item, 1);
 	}
 	
 }

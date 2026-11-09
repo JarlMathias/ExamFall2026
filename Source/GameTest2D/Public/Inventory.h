@@ -43,6 +43,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Inventory")
 	int32 GetItemAmount(UItemDataAsset* Itemdata) const;
 	
+	UFUNCTION(BlueprintCallable, Category="Inventory")
+	int32 GetTotalAmount();
+	
 	// CHANGED: BlueprintCallable -> BlueprintPure, so it's a getter node without execution pins in Blueprint.
 	// Also removed FORCEINLINE, a function written inside the class is already inline
 	UFUNCTION(BlueprintPure, Category="Inventory")

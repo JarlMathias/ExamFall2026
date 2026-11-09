@@ -12,6 +12,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
+#include "Inventory.h"
 
 
 // Sets default values
@@ -39,7 +40,7 @@ Aboat_blueprint::Aboat_blueprint()
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 	
-	
+	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 }
 
 // Called when the game starts or when spawned
@@ -111,7 +112,13 @@ void Aboat_blueprint::boatMove()
 	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	
 	// checks if the boat has reached the end
-	if (CurrentDirectionIndex >= inDirections.size()) return;
+	if (CurrentDirectionIndex >= inDirections.size())
+	{
+		atDestination = true;
+		return;
+	}
+	
+	atDestination = false;
 	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
@@ -152,11 +159,15 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 }
 
-void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY)
+void Aboat_blueprint::HandleBoatMove(AC_PortBase* port)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
-	boatDirections(0,GameInstance->Map, goalX, goalY);
+	CurrentPort = port;
+	
+	FVector boatPos = port->GetTransform().GetLocation();
+	
+	boatDirections(0,GameInstance->Map, boatPos.X, boatPos.Y);
 }
 
 // Called to bind functionality to input

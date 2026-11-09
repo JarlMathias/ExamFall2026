@@ -10,6 +10,8 @@ void UGameTest2DGameInstance::Init()
 	SkillTree = NewObject<USkillTree>(this);
 
 	SkillTree->BuildTree(this);
+	
+	Gold = 100;
 }
 
 /*

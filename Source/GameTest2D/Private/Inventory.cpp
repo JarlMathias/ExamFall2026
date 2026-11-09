@@ -114,6 +114,18 @@ int32 UInventory::GetItemAmount(UItemDataAsset* Itemdata) const
 	return Found ? Found->Amount : 0;
 }
 
+int32 UInventory::GetTotalAmount()
+{
+	int32 TotalAmount = 0;
+	
+	for (FItem& item : Items)
+	{
+		TotalAmount += GetItemAmount(item.ItemData);
+	}
+	
+	return TotalAmount;
+}
+
 void UInventory::Sort(FItemComparator Comparator)
 {
 	QuickSortArray(Items, 0, Items.Num() - 1, Comparator);

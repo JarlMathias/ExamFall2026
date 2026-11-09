@@ -11,6 +11,8 @@
 #include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
 
+class UInventory;
+
 UCLASS()
 class GAMETEST2D_API Aboat_blueprint : public APawn
 {
@@ -36,6 +38,17 @@ public:
 	// Current boat
 	UPROPERTY(EditAnywhere, Category = "Set in editor")
 	bool currentBoat = false;
+	
+	// Inventory
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInventory> Inventory = nullptr;
+	
+	// Port destination reference
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	TObjectPtr<AC_PortBase> CurrentPort = nullptr;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	bool atDestination = false;
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -67,7 +80,7 @@ public:
 	
 	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
-	void HandleBoatMove(int32 goalX, int32 goalY);
+	void HandleBoatMove(AC_PortBase* port);
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
