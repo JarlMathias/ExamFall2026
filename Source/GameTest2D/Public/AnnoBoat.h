@@ -1,14 +1,7 @@
 ﻿#pragma once
 #include "AnnoBoat.generated.h"
 
-// change with actual harbour class when implemented (if implemented)
-USTRUCT()
-struct FHarbour
-{
-	GENERATED_BODY()
-	double x;
-	double y;
-};
+struct FLocation;
 
 UCLASS()
 class GAMETEST2D_API AnnoBoat : public AActor
@@ -19,13 +12,26 @@ protected:
 	double x;
 	double y;
 	double speed;
-	
+
 public:
 	AnnoBoat();
 	
-	float scale = 100.0f;
+	void Initialize(double startX, double startY, double boatSpeed, UStaticMesh* mesh);
 	
-	AnnoBoat(double startX, double startY, double boatSpeed) : x(startX), y(startY), speed(boatSpeed) {}
 	
-	void Move(const FHarbour& destination);
+	// Root component
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	USceneComponent* RootComp;
+	
+	// Mesh component
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	UStaticMeshComponent* MeshComp;
+	
+	// Static mesh
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Meshes")
+	TObjectPtr<UStaticMesh> BoatMesh;
+	
+	float scale = 10.0f;
+	
+	void Move(const FLocation& destination);
 };

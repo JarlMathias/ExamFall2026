@@ -1,12 +1,32 @@
 ﻿#include "AnnoBoat.h"
 #include <cmath>
+#include "GameTest2DGameInstance.h"
+#include "Components/StaticMeshComponent.h"
 
 AnnoBoat::AnnoBoat()
 {
+	// Create root component
+	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
+	RootComponent = RootComp;
+	
+	// Create mesh component
+	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
+	MeshComp->SetupAttachment(RootComponent);
+	
 	return;
 }
 
-void AnnoBoat::Move(const FHarbour& destination)
+void AnnoBoat::Initialize(double startX, double startY, double boatSpeed, UStaticMesh* mesh)
+{
+	x = startX;
+	y = startY;
+	speed = boatSpeed;
+	BoatMesh = mesh;
+
+	MeshComp->SetStaticMesh(BoatMesh);
+}
+
+void AnnoBoat::Move(const FLocation& destination)
 {
 	double dx = destination.x - x;
 	double dy = destination.y - y;
