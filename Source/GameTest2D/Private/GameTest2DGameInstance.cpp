@@ -165,14 +165,15 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 	if (SimSnapshot.monumentCompleted>0)
 	{
 		AActor* FoundMonument = UGameplayStatics::GetActorOfClass(
-		GetWorld(),
-		Amonument::StaticClass()
-	);
-		Amonument* monument = Cast<Amonument>(FoundMonument);
-		monument->startBuildingMonument(1);
+			GetWorld(),
+			Amonument::StaticClass()
+		);
+		if (FoundMonument)
+		{
+			Amonument* monument = Cast<Amonument>(FoundMonument);
+			monument->startBuildingMonument(1);
+		}
 	}
-	
-	SimSnapshot.stormHarbour
 	
 	return true;
 }
