@@ -1,9 +1,9 @@
 ﻿#include "AnnoBoat.h"
 #include <cmath>
 
-void AnnoBoat::BeginPlay()
+AnnoBoat::AnnoBoat()
 {
-	Super::BeginPlay();
+	return;
 }
 
 void AnnoBoat::Move(const FHarbour& destination)

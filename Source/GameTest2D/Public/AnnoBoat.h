@@ -1,10 +1,11 @@
 ﻿#pragma once
-#include "GameTest2DGameInstance.h"
+#include "AnnoBoat.generated.h"
 
 // change with actual harbour class when implemented (if implemented)
 USTRUCT()
 struct FHarbour
 {
+	GENERATED_BODY()
 	double x;
 	double y;
 };
@@ -20,7 +21,7 @@ protected:
 	double speed;
 	
 public:
-	virtual void BeginPlay() override;
+	AnnoBoat();
 	
 	float scale = 100.0f;
 	
