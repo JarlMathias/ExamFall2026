@@ -172,7 +172,7 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 		monument->startBuildingMonument(1);
 	}
 	
-	SimSnapshot.stormHarbour
+
 	
 	return true;
 }
