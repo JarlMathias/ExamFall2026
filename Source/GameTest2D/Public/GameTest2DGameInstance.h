@@ -5,6 +5,7 @@
 #include "Maps.h"
 #include "vector"
 #include "mini_anno/simulation_stepper.h"
+#include "AnnoBoat.h"
 #include "GameTest2DGameInstance.generated.h"
 
 class USkillTree;
@@ -53,6 +54,14 @@ struct FMiniAnnoSnapshot
 	UPROPERTY(BlueprintReadOnly) TArray<FMiniAnnoBoat> Boats;   // 4 slots
 };
 
+USTRUCT()
+struct FLocation
+{
+	GENERATED_BODY()
+	double x;
+	double y;
+};
+
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 {
@@ -87,6 +96,20 @@ public:
 	int32 GlobalBoatCapacity = 10;
 
 	// ---- Mini Anno simulation ----
+	UPROPERTY()
+	TArray<TObjectPtr<AnnoBoat>> AnnoBoats;
+	
+	FLocation Home{0, 0};
+	FLocation Harbour1{1, 0};
+	FLocation Harbour2{30, -28.9};
+	FLocation Harbour3{64.8, -0.3};
+	FLocation Resource1{23.9, 2.5};
+	FLocation Resource2{29.9, -2.9};
+	FLocation Resource3{35.9, 2.6};
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Meshes")
+	TObjectPtr<UStaticMesh> BoatMesh;
+	
 	/** Creates a fresh simulation at t = 0. Optional: RunSimStep creates one (scenario 2, seed 1) if none exists. */
 	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
 	void ResetSim(int32 Scenario = 2, int32 Seed = 1);
