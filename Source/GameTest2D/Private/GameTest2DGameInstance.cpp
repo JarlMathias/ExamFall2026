@@ -1,4 +1,7 @@
 ﻿#include "GameTest2DGameInstance.h"
+
+#include <chrono>
+
 #include "SkillTree.h"
 #include "Engine/Engine.h"
 
@@ -132,13 +135,31 @@ void UGameTest2DGameInstance::PrintSimSnapshot() const
 	}
 }
 
-/*
+
+
 void UGameTest2DGameInstance::Tick(float DeltaTime)
 {
-	// Runs every frame
-	
-	
+	auto newTime = Clock::now();
+
+	double frameTime =
+		std::chrono::duration<double>(newTime - currentTime).count();
+
+	if (frameTime > 0.25)
+		frameTime = 0.25;
+
+	currentTime = newTime;
+
+	accumulated_time += frameTime;
+
+	while (accumulated_time >= dt)
+	{
+		RunSimStep(LastSnapshot);
+		accumulated_time -= dt;
+	}
 }
+	
+	
+
 
 //For tick
 TStatId UGameTest2DGameInstance::GetStatId() const
@@ -154,7 +175,7 @@ bool UGameTest2DGameInstance::IsTickable() const
 {
 	return !IsTemplate();
 }
-*/
+
 
 
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
