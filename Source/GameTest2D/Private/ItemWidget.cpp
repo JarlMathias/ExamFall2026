@@ -1,8 +1,8 @@
 ﻿#include "ItemWidget.h"
-
 #include "Inventory.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
+#include "GameTest2DGameInstance.h"
 
 void UItemWidget::NativeConstruct()
 {
@@ -53,7 +53,14 @@ void UItemWidget::NativeConstruct()
 
 void UItemWidget::OnBuyButtonClicked()
 {
-	Port->Inventory->RemoveItem(Item, 1);
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	
+	if (GI->Gold > Item.ItemData->CostValue)
+	{
+		GI->Gold -= Item.ItemData->CostValue;
+		Port->Inventory->RemoveItem(Item, 1);
+	}
+	
 }
 
 void UItemWidget::SetItem(FItem InItem)
