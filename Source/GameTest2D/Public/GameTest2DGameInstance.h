@@ -6,6 +6,8 @@
 #include "vector"
 #include "GameTest2DGameInstance.generated.h"
 
+class USkillTree;
+
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 {
@@ -14,6 +16,9 @@ class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 public:
 	virtual void Init() override;
 
+	UPROPERTY()
+	TObjectPtr<USkillTree> SkillTree;
+	
 	// Stores the current sell-price multiplier for each item.
 	UPROPERTY(BlueprintReadWrite, Category = "Economy")
 	TMap<FName, float> SellPriceMultipliers;
@@ -32,5 +37,7 @@ public:
 	// Global gold
 	int32 Gold;
 	
+	float GlobalBoatSpeed = 1.0f;
 	
+	int32 GlobalBoatCapacity = 10;
 };

@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <Maps.h>
 #include "C_PortBase.h"
+#include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
 
@@ -26,9 +27,18 @@ Aboat_blueprint::Aboat_blueprint()
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 
+	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollision"));
+	BoxCollision->SetupAttachment(RootComponent);
+	
 	// Create mesh component
 	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	MeshComp->SetupAttachment(RootComponent);
+	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	
+	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
+	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+	
 	
 }
 
@@ -37,12 +47,41 @@ void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	BoxCollision->OnClicked.AddDynamic(this, &Aboat_blueprint::onBoxClicked);
 }
 
 // Called every frame
 void Aboat_blueprint::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+}
+
+void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
+{
+	
+	TArray<AActor*> FoundActors;
+	
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+		
+		FoundBoat->currentBoat = false;
+	}
+	
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			200.0f,
+			FColor::Green,
+			GetName()
+		);
+	
+	currentBoat = true;
 }
 
 // Sets how long the path is and runs the move function
@@ -62,7 +101,7 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 	// run a* with a map, a start and an end
 	inDirections = Maps().aStar(inGrid, starts, goals);
 	
-	CurrentDirectionIndex = iteration;// set so 
+	CurrentDirectionIndex = iteration;// set the increment to 0
 	boatMove();
 }
 

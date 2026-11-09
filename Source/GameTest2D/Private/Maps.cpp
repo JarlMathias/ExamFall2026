@@ -27,7 +27,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
     
     FString FilePath = FPaths::ProjectContentDir() / inputFile;
     FString CSVContent;
-
+    
     // Safety
     if (!FFileHelper::LoadFileToString(CSVContent, *FilePath))
     {
@@ -142,7 +142,7 @@ std::vector<std::pair<int, int>> Maps::aStar(
             }
         }
     }
-
+	    
     // Cleanup if no path found
     for (Node* n : allNodes) delete n;
     return {}; // No path
