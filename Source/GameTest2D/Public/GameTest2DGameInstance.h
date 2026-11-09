@@ -4,7 +4,9 @@
 #include "Engine/GameInstance.h"
 #include "Maps.h"
 #include "vector"
+#include "Tickable.h"
 #include "mini_anno/simulation_stepper.h"
+#include <chrono> 
 #include "GameTest2DGameInstance.generated.h"
 
 class USkillTree;
@@ -54,7 +56,7 @@ struct FMiniAnnoSnapshot
 };
 
 UCLASS()
-class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
+class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance, public FTickableGameObject
 {
 	GENERATED_BODY()
 
@@ -75,6 +77,8 @@ public:
 	// Get the current multiplier for an item.
 	UFUNCTION(BlueprintPure, Category = "Economy")
 	float GetSellPriceMultiplier(FName ItemID) const;
+	
+	
 	
 	// Current map
 	std::vector<std::vector<int>> Map;
@@ -107,9 +111,22 @@ public:
 
 	/** C++ access to the raw output. */
 	const mini_anno::StepSnapshot& GetSimSnapshot() const { return SimSnapshot; }
+	
+	// Clock Stuff
+	virtual void Tick(float DeltaTime) override;
+	virtual TStatId GetStatId() const override;
+	virtual bool IsTickable() const override;
 
 private:
 	TUniquePtr<mini_anno::SteppedSimulation> Sim;
 	mini_anno::StepSnapshot SimSnapshot;
 	void PrintSimSnapshot() const;
+	
+	//Clock stuff
+	double dt = 1.0 / 15;
+	double accumulated_time = 0.0;
+
+	using Clock = std::chrono::steady_clock;
+	Clock::time_point currentTime = Clock::now();
 };
+
