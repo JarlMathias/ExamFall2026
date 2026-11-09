@@ -4,6 +4,7 @@
 #include "Engine/GameInstance.h"
 #include "Maps.h"
 #include "vector"
+#include "AnnoBoat.h"
 #include "Tickable.h"
 #include "mini_anno/simulation_stepper.h"
 #include <chrono> 
@@ -55,6 +56,14 @@ struct FMiniAnnoSnapshot
 	UPROPERTY(BlueprintReadOnly) TArray<FMiniAnnoBoat> Boats;   // 4 slots
 };
 
+USTRUCT()
+struct FLocation
+{
+	GENERATED_BODY()
+	double x;
+	double y;
+};
+
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance, public FTickableGameObject
 {
@@ -78,8 +87,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Economy")
 	float GetSellPriceMultiplier(FName ItemID) const;
 	
-	
-	
 	// Current map
 	std::vector<std::vector<int>> Map;
 	
@@ -89,6 +96,20 @@ public:
 	float GlobalBoatSpeed = 1.0f;
 	
 	int32 GlobalBoatCapacity = 10;
+	
+	UPROPERTY()
+	TArray<TObjectPtr<AnnoBoat>> AnnoBoats;
+
+	FLocation Home{0, 0};
+	FLocation Harbour1{1, 0};
+	FLocation Harbour2{30, -28.9};
+	FLocation Harbour3{64.8, -0.3};
+	FLocation Resource1{23.9, 2.5};
+	FLocation Resource2{29.9, -2.9};
+	FLocation Resource3{35.9, 2.6};
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Meshes")
+	TObjectPtr<UStaticMesh> BoatMesh;
 
 	// ---- Mini Anno simulation ----
 	/** Creates a fresh simulation at t = 0. Optional: RunSimStep creates one (scenario 2, seed 1) if none exists. */
@@ -123,7 +144,7 @@ private:
 	void PrintSimSnapshot() const;
 	
 	//Clock stuff
-	double dt = 1.0 / 15;ø
+	double dt = 1.0 / 15;
 	double accumulated_time = 0.0;
 
 	using Clock = std::chrono::steady_clock;
