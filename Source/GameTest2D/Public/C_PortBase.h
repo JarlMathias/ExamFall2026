@@ -39,6 +39,9 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	USceneComponent* RootComp;
+	
 	// Invisible box that receives the mouse clicks, this is the root component
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	UBoxComponent* BoxCollision;
