@@ -12,7 +12,6 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -267,7 +266,7 @@
       <workItem from="1793870343751" duration="2460000" />
       <workItem from="1793873276905" duration="4195000" />
       <workItem from="1794221868422" duration="477000" />
-      <workItem from="1794223552020" duration="4193000" />
+      <workItem from="1794223552020" duration="6491000" />
     </task>
     <servers />
   </component>
