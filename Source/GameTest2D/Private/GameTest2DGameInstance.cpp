@@ -1,7 +1,7 @@
 ﻿#include "GameTest2DGameInstance.h"
-
 #include <chrono>
-
+#include "Kismet/GameplayStatics.h"
+#include "monument.h"
 #include "SkillTree.h"
 #include "Engine/Engine.h"
 
@@ -82,6 +82,98 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 	{
 		PrintSimSnapshot();
 	}
+	
+	
+	// Creates new unreal boats when new boats are added in simulation
+	if (OutSnapshot.Boats.Num() > AnnoBoats.Num())
+	{
+		for (int i = 0; i < (OutSnapshot.Boats.Num() - AnnoBoats.Num()); i++)
+		{
+			FActorSpawnParameters SpawnParams;
+
+			AnnoBoat* NewBoat = GetWorld()->SpawnActor<AnnoBoat>(
+				AnnoBoat::StaticClass(),
+				FVector::ZeroVector,
+				FRotator::ZeroRotator,
+				SpawnParams
+			);
+
+			if (NewBoat)
+			{
+				NewBoat->Initialize(0, 0, OutSnapshot.BoatSpeed, BoatMesh);
+				AnnoBoats.Add(NewBoat);
+			}
+		}
+	}
+	
+	// Move unreal boats
+	int index = 0;
+	
+	for (AnnoBoat* boat : AnnoBoats)
+	{
+		if (!boat) continue;
+
+		if (OutSnapshot.Boats[index].Phase == EMiniAnnoBoatPhase::SailingOut)
+		{
+			switch (static_cast<int>(OutSnapshot.Boats[index].Resource))
+			{
+			case 1:
+				boat->Move(Resource1);
+				break;
+			case 2:
+				boat->Move(Resource2);
+				break;
+			case 3:
+				boat->Move(Resource3);
+				break;
+			default:
+				break;
+			}
+		}
+
+		else if (OutSnapshot.Boats[index].Phase == EMiniAnnoBoatPhase::SailingToMarket)
+		{
+			switch (static_cast<int>(OutSnapshot.Boats[index].Harbour))
+			{
+			case 1:
+				boat->Move(Harbour1);
+				break;
+			case 2:
+				boat->Move(Harbour2);
+				break;
+			case 3:
+				boat->Move(Harbour3);
+				break;
+			default:
+				break;
+			}
+		}
+
+		index++;
+	}
+	
+	if (SimSnapshot.monumentInConstruction>0)
+	{
+		AActor* FoundMonument = UGameplayStatics::GetActorOfClass(
+		GetWorld(),
+		Amonument::StaticClass()
+	);
+		Amonument* monument = Cast<Amonument>(FoundMonument);
+		monument->startBuildingMonument(0);
+	}
+	
+	if (SimSnapshot.monumentCompleted>0)
+	{
+		AActor* FoundMonument = UGameplayStatics::GetActorOfClass(
+		GetWorld(),
+		Amonument::StaticClass()
+	);
+		Amonument* monument = Cast<Amonument>(FoundMonument);
+		monument->startBuildingMonument(1);
+	}
+	
+	SimSnapshot.stormHarbour
+	
 	return true;
 }
 
