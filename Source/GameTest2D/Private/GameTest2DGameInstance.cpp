@@ -1,7 +1,7 @@
 ﻿#include "GameTest2DGameInstance.h"
-
 #include <chrono>
-
+#include "Kismet/GameplayStatics.h"
+#include "monument.h"
 #include "SkillTree.h"
 #include "Engine/Engine.h"
 
@@ -108,7 +108,7 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 	
 	// Move unreal boats
 	int index = 0;
-
+	
 	for (AnnoBoat* boat : AnnoBoats)
 	{
 		if (!boat) continue;
@@ -151,6 +151,27 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 
 		index++;
 	}
+	
+	if (SimSnapshot.monumentInConstruction>0)
+	{
+		AActor* FoundMonument = UGameplayStatics::GetActorOfClass(
+		GetWorld(),
+		Amonument::StaticClass()
+	);
+		Amonument* monument = Cast<Amonument>(FoundMonument);
+		monument->startBuildingMonument(0);
+	}
+	
+	if (SimSnapshot.monumentCompleted>0)
+	{
+		AActor* FoundMonument = UGameplayStatics::GetActorOfClass(
+		GetWorld(),
+		Amonument::StaticClass()
+	);
+		Amonument* monument = Cast<Amonument>(FoundMonument);
+		monument->startBuildingMonument(1);
+	}
+	
 	
 	return true;
 }
