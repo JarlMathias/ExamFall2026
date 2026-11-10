@@ -1,5 +1,4 @@
 ﻿#include "ItemWidget.h"
-
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Components/Button.h"
@@ -17,7 +16,7 @@ void UItemWidget::NativeConstruct()
 		
 		TextPrice->SetText(
 			FText::Format(
-		NSLOCTEXT("Inventory", "ItemPrice", ": {0}"),
+		NSLOCTEXT("Inventory", "ItemPrice", ": {0}$"),
 				FText::AsNumber(ItemPrice)
 			)
 		);
