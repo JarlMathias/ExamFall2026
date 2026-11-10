@@ -12,8 +12,8 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/L_Map.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_Map.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Boats/NewBlueprint.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Boats/NewBlueprint.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/L_MapKristian.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_MapKristian.umap" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -269,7 +269,8 @@
       <workItem from="1793873276905" duration="4195000" />
       <workItem from="1794221868422" duration="477000" />
       <workItem from="1794223552020" duration="6491000" />
-      <workItem from="1794234888033" duration="2283000" />
+      <workItem from="1794234888033" duration="4789000" />
+      <workItem from="1794295078183" duration="2002000" />
     </task>
     <servers />
   </component>
