@@ -145,6 +145,6 @@ std::vector<std::pair<int, int>> Maps::aStar(
 	    
     // Cleanup if no path found
     for (Node* n : allNodes) delete n;
-    return {}; // No path
+    return {}; // No paths
 }
 }
