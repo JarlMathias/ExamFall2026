@@ -51,7 +51,20 @@ void AC_PortBase::BeginPlay()
 
 void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-    Inventory->Sort(SortByAmount);
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
 	
 	// Close the previously opened widget, if it is still valid.
 	if (CurrentlyOpenWidget.IsValid())

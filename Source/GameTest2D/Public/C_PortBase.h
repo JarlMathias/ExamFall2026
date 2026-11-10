@@ -3,15 +3,25 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "InputCoreTypes.h"
+#include "QuickSort.h"
 #include "C_PortBase.generated.h"
 
-class UInventoryWidget;
 // Forward declarations, the full headers are included in the .cpp to keep compile times down
+class UInventoryWidget;
 class UBoxComponent;
 class UPrimitiveComponent;
 class UStaticMeshComponent;
 class UUserWidget;
 class UInventory;
+
+// For exposing sort types to unreal
+UENUM(BlueprintType)
+enum class EItemSortType : uint8
+{
+	CostValue,
+	BaseSellValue,
+	Amount
+};
 
 // Base class for every port on the map.
 // Clicking the port opens its widget and each port has its own list of items.
@@ -58,6 +68,9 @@ protected:
 	// Transient = not saved with the level, it only exists while playing
 	UPROPERTY(Transient)
 	TObjectPtr<UInventoryWidget> WidgetInstance = nullptr;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
+	EItemSortType SortType = EItemSortType::Amount;
 	
 	// Runs when BoxCollision is clicked, bound in BeginPlay
 	// Must be a UFUNCTION so AddDynamic can bind to it
