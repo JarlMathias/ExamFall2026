@@ -77,7 +77,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	
 	GEngine->AddOnScreenDebugMessage(
 			-1,
-			200.0f,
+			2.0f,
 			FColor::Green,
 			GetName()
 		);
