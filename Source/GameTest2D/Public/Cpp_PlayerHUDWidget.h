@@ -31,7 +31,6 @@ public:
 	UFUNCTION(BluePrintCallable)
 	void SetBoatSpeedText(const FString& NewBoatSpeedText);
 	
-	
 protected:
 	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
 	UTextBlock* GoldText;
@@ -41,4 +40,7 @@ protected:
 	
 	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
 	UTextBlock* BoatSpeedText;
+	
+	
+	
 };

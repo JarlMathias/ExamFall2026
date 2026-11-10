@@ -11,8 +11,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GameTest2D.uproject" beforeDir="false" afterPath="$PROJECT_DIR$/GameTest2D.uproject" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/L_Map.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_Map.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_PlayerHUDWidget.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_PlayerHUDWidget.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Cpp_PlayerHUDWidget.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Cpp_PlayerHUDWidget.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,6 +45,9 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/../../../../../../Program Files/Epic Games/UE_5.8/Engine/Source/Runtime/UMG/Public/Blueprint/UserWidget.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_PlayerHUDWidget.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/Cpp_PlayerHUDWidget.h" root0="FORCE_HIGHLIGHTING" />
@@ -58,62 +64,65 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000000038" />
-      <entry key="S2" value="1.0004449492070724" />
-      <entry key="S5" value="1.0659319533835259" />
-      <entry key="S10" value="1.706756882762454" />
-      <entry key="S30" value="8.783694180727496" />
-      <entry key="S60" value="21.249730076457492" />
-      <entry key="M2" value="44.04037998913272" />
-      <entry key="M5" value="85.25845848848144" />
-      <entry key="M10" value="114.2010204848723" />
-      <entry key="M15" value="128.31777308305954" />
-      <entry key="M30" value="146.67146874526725" />
-      <entry key="H1" value="158.2172038046933" />
-      <entry key="H2" value="164.7887012796679" />
-      <entry key="H4" value="168.30858521831968" />
-      <entry key="D1" value="171.3723205817064" />
-      <entry key="W1" value="171.91001954513115" />
+      <entry key="MS100" value="1.9842202067892396E-9" />
+      <entry key="MS500" value="0.028140044079243306" />
+      <entry key="S2" value="0.6836860449646873" />
+      <entry key="S5" value="1.3010614161426346" />
+      <entry key="S10" value="1.6178106888014185" />
+      <entry key="S30" value="2.9956310311208916" />
+      <entry key="S60" value="8.50445425273109" />
+      <entry key="M2" value="20.43523938180947" />
+      <entry key="M5" value="40.76009468751607" />
+      <entry key="M10" value="63.395080564541" />
+      <entry key="M15" value="90.92152435531155" />
+      <entry key="M30" value="182.64575518730777" />
+      <entry key="H1" value="313.31566738278275" />
+      <entry key="H2" value="433.04222191309543" />
+      <entry key="H4" value="515.9236743385196" />
+      <entry key="D1" value="600.9446744543346" />
+      <entry key="W1" value="617.2324298237102" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.429768249538853E-309" />
-      <entry key="MS500" value="1.7025216469746933E-62" />
-      <entry key="S2" value="3.965731154709169E-16" />
-      <entry key="S5" value="9.542443921120159E-7" />
-      <entry key="S10" value="0.0015724099184837852" />
-      <entry key="S30" value="0.3481185952282037" />
-      <entry key="S60" value="1.7648857094197943" />
-      <entry key="M2" value="4.584725451069498" />
-      <entry key="M5" value="8.759276657713071" />
-      <entry key="M10" value="11.030645927608262" />
-      <entry key="M15" value="11.932436772720411" />
-      <entry key="M30" value="12.919254600214266" />
-      <entry key="H1" value="13.44729242347565" />
-      <entry key="H2" value="13.720484753991984" />
-      <entry key="H4" value="13.859442067502634" />
-      <entry key="D1" value="13.976461668903232" />
-      <entry key="W1" value="13.996634626972345" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001270778317486" />
+      <entry key="S2" value="1.1061738214726515" />
+      <entry key="S5" value="1.4077622263570488" />
+      <entry key="S10" value="1.6387309422049368" />
+      <entry key="S30" value="1.987854230565354" />
+      <entry key="S60" value="2.6750544431863688" />
+      <entry key="M2" value="4.129910006847112" />
+      <entry key="M5" value="7.0886310689346" />
+      <entry key="M10" value="10.449166451489395" />
+      <entry key="M15" value="13.98634862717223" />
+      <entry key="M30" value="23.99613000398537" />
+      <entry key="H1" value="36.655494199721254" />
+      <entry key="H2" value="47.588591507735146" />
+      <entry key="H4" value="54.941946059670926" />
+      <entry key="D1" value="62.35401489163545" />
+      <entry key="W1" value="63.76125685469634" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.103788584846919E-6" />
-      <entry key="MS500" value="0.08741350517115581" />
-      <entry key="S2" value="0.5439574717516618" />
-      <entry key="S5" value="0.8364523457434276" />
-      <entry key="S10" value="1.542156617549981" />
-      <entry key="S30" value="8.916302691342782" />
-      <entry key="S60" value="22.75891375000221" />
-      <entry key="M2" value="48.382417835714826" />
-      <entry key="M5" value="93.8584816909666" />
-      <entry key="M10" value="125.13558075437112" />
-      <entry key="M15" value="140.18179845362445" />
-      <entry key="M30" value="159.55411550181543" />
-      <entry key="H1" value="171.64554077992105" />
-      <entry key="H2" value="178.4995378903799" />
-      <entry key="H4" value="182.16315956813912" />
-      <entry key="D1" value="185.34796480851696" />
-      <entry key="W1" value="185.90653724264288" />
+      <entry key="MS100" value="1.409421347903858E-7" />
+      <entry key="MS500" value="0.054086574995218385" />
+      <entry key="S2" value="1.0013895494575942" />
+      <entry key="S5" value="2.187543881494422" />
+      <entry key="S10" value="2.9356893856117106" />
+      <entry key="S30" value="4.842963092236594" />
+      <entry key="S60" value="11.068527987007322" />
+      <entry key="M2" value="24.46354960819416" />
+      <entry key="M5" value="47.7689583077645" />
+      <entry key="M10" value="73.7793431343508" />
+      <entry key="M15" value="104.84547476309064" />
+      <entry key="M30" value="206.58196101527068" />
+      <entry key="H1" value="349.9222815438282" />
+      <entry key="H2" value="480.598052040212" />
+      <entry key="H4" value="570.8464186636443" />
+      <entry key="D1" value="663.2950130123462" />
+      <entry key="W1" value="680.993148548524" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -143,7 +152,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "ml.llm.LLMThirdPartyAiProvidersConfigurable",
+    "settings.editor.selected.configurable": "com.jetbrains.rider.plugins.appender.mcpServer.bundledHooks",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -318,6 +327,7 @@
       <workItem from="1793793634704" duration="321000" />
       <workItem from="1794315639851" duration="2464000" />
       <workItem from="1794318250851" duration="726000" />
+      <workItem from="1794321783137" duration="4251000" />
     </task>
     <servers />
   </component>
