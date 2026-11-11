@@ -3,7 +3,6 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "InputCoreTypes.h"
-#include "QuickSort.h"
 #include "C_PortBase.generated.h"
 
 // Forward declarations, the full headers are included in the .cpp to keep compile times down
