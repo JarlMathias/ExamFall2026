@@ -31,7 +31,7 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Meshes")
 	TObjectPtr<UStaticMesh> BoatMesh;
 	
-	float scale = 30.0f;
+	float scale = 10.0f;
 	
 	void Move(const FLocation& destination);
 };
