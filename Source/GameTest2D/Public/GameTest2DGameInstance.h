@@ -119,6 +119,9 @@ public:
 	/** Runs ONE simulation step (one simulated second). False once the run has finished (t = 900). */
 	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
 	bool RunSimStep(FMiniAnnoSnapshot& OutSnapshot);
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "MiniAnno")
+	bool showDebug = false;
 
 	UFUNCTION(BlueprintPure, Category = "MiniAnno")
 	bool IsSimFinished() const;

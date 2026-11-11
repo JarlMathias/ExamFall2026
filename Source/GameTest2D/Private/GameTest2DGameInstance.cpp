@@ -185,7 +185,7 @@ bool UGameTest2DGameInstance::IsSimFinished() const
 
 void UGameTest2DGameInstance::PrintSimSnapshot() const
 {
-	if (!GEngine) return;
+	if (!showDebug || !GEngine) return;
 	const mini_anno::StepSnapshot& S = SimSnapshot;
 	constexpr int32 Key = 91000;   // fixed keys, so each line is overwritten instead of stacking
 	constexpr float Show = 20.f;
