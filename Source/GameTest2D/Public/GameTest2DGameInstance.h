@@ -4,9 +4,63 @@
 #include "Engine/GameInstance.h"
 #include "Maps.h"
 #include "vector"
+#include "mini_anno/simulation_stepper.h"
+#include "AnnoBoat.h"
 #include "GameTest2DGameInstance.generated.h"
 
 class USkillTree;
+
+UENUM(BlueprintType)
+enum class EMiniAnnoBoatPhase : uint8
+{
+	NoBoat, InHarbour, SailingOut, Harvesting, SailingToMarket, Selling
+};
+
+USTRUCT(BlueprintType)
+struct FMiniAnnoBoat
+{
+	GENERATED_BODY()
+	UPROPERTY(BlueprintReadOnly) EMiniAnnoBoatPhase Phase = EMiniAnnoBoatPhase::NoBoat;
+	UPROPERTY(BlueprintReadOnly) double LegProgress = 0.0;      // 0..1 along the current leg
+	UPROPERTY(BlueprintReadOnly) double LegDistance = 0.0;
+	UPROPERTY(BlueprintReadOnly) double DistanceAlongLeg = 0.0;
+	UPROPERTY(BlueprintReadOnly) double Resource = 0.0;         // 0 none, 1 tuna, 2 pearls, 3 driftwood
+	UPROPERTY(BlueprintReadOnly) double Harbour = 0.0;          // 0 home, 1-3
+	UPROPERTY(BlueprintReadOnly) double Cargo = 0.0;
+	UPROPERTY(BlueprintReadOnly) double Health = 0.0;           // 0 = empty slot / sunk
+	UPROPERTY(BlueprintReadOnly) double Harvest = 0.0;
+	UPROPERTY(BlueprintReadOnly) double Sale = 0.0;
+};
+
+USTRUCT(BlueprintType)
+struct FMiniAnnoSnapshot
+{
+	GENERATED_BODY()
+	UPROPERTY(BlueprintReadOnly) int32 StepIndex = 0;
+	UPROPERTY(BlueprintReadOnly) double Time = 0.0;
+	UPROPERTY(BlueprintReadOnly) bool bFinished = false;
+	UPROPERTY(BlueprintReadOnly) double GameResult = 0.0;       // 1 win, -1 loss, 0 playing
+	UPROPERTY(BlueprintReadOnly) double Gold = 0.0;
+	UPROPERTY(BlueprintReadOnly) double TradeIncome = 0.0;
+	UPROPERTY(BlueprintReadOnly) double FleetSize = 0.0;
+	UPROPERTY(BlueprintReadOnly) double BoatPrice = 0.0;
+	UPROPERTY(BlueprintReadOnly) double BoatSpeed = 0.0;
+	UPROPERTY(BlueprintReadOnly) double CargoLimit = 0.0;
+	UPROPERTY(BlueprintReadOnly) double PurchaseOrder = 0.0;    // 0 none, 1-4 boat, 5 speed, 6 capacity
+	UPROPERTY(BlueprintReadOnly) double FeaturedHarbour = 0.0;
+	UPROPERTY(BlueprintReadOnly) double StormHarbour = 0.0;
+	UPROPERTY(BlueprintReadOnly) double PirateAttack = 0.0;
+	UPROPERTY(BlueprintReadOnly) double MonumentCompleted = 0.0;
+	UPROPERTY(BlueprintReadOnly) TArray<FMiniAnnoBoat> Boats;   // 4 slots
+};
+
+USTRUCT()
+struct FLocation
+{
+	GENERATED_BODY()
+	double x;
+	double y;
+};
 
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
@@ -40,4 +94,45 @@ public:
 	float GlobalBoatSpeed = 1.0f;
 	
 	int32 GlobalBoatCapacity = 10;
+
+	// ---- Mini Anno simulation ----
+	UPROPERTY()
+	TArray<TObjectPtr<AnnoBoat>> AnnoBoats;
+	
+	FLocation Home{0, 0};
+	FLocation Harbour1{1, 0};
+	FLocation Harbour2{30, -28.9};
+	FLocation Harbour3{64.8, -0.3};
+	FLocation Resource1{23.9, 2.5};
+	FLocation Resource2{29.9, -2.9};
+	FLocation Resource3{35.9, 2.6};
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Meshes")
+	TObjectPtr<UStaticMesh> BoatMesh;
+	
+	/** Creates a fresh simulation at t = 0. Optional: RunSimStep creates one (scenario 2, seed 1) if none exists. */
+	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
+	void ResetSim(int32 Scenario = 2, int32 Seed = 1);
+
+	/** Runs ONE simulation step (one simulated second). False once the run has finished (t = 900). */
+	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
+	bool RunSimStep(FMiniAnnoSnapshot& OutSnapshot);
+
+	UFUNCTION(BlueprintPure, Category = "MiniAnno")
+	bool IsSimFinished() const;
+
+	/** Output of the most recent step, readable from any Blueprint via the game instance. */
+	UPROPERTY(BlueprintReadOnly, Category = "MiniAnno")
+	FMiniAnnoSnapshot LastSnapshot;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "MiniAnno")
+	bool bSimDebugPrint = true;
+
+	/** C++ access to the raw output. */
+	const mini_anno::StepSnapshot& GetSimSnapshot() const { return SimSnapshot; }
+
+private:
+	TUniquePtr<mini_anno::SteppedSimulation> Sim;
+	mini_anno::StepSnapshot SimSnapshot;
+	void PrintSimSnapshot() const;
 };
