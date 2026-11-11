@@ -6,8 +6,12 @@
 #include "Maps.h"
 #include "GameFramework/Pawn.h"
 #include "vector"
+#include "C_PortBase.h"
 #include "TimerManager.h"
+#include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
+
+class UInventory;
 
 UCLASS()
 class GAMETEST2D_API Aboat_blueprint : public APawn
@@ -26,7 +30,26 @@ protected:
 	// Timer used to trigger the next movement
 	FTimerHandle BoatMoveTimer;
 
+	//Moves the pawn function
+	UFUNCTION(BlueprintCallable)
+	void boatMove();
+
 public:	
+	// Current boat
+	UPROPERTY(EditAnywhere, Category = "Set in editor")
+	bool currentBoat = false;
+	
+	// Inventory
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInventory> Inventory = nullptr;
+	
+	// Port destination reference
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	TObjectPtr<AC_PortBase> CurrentPort = nullptr;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	bool atDestination = false;
+	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
@@ -38,38 +61,39 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
 	
-	//this is what a* returns, and is and array of cordinets in the map, needs to be converted to work
+	//On Click collision to select box
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	UBoxComponent* BoxCollision;
+	
+	UFUNCTION()
+	void onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
+	
+	//this is what a* returns, and is and array of coordinates in the map, set by the astar function, used in boat move
 	std::vector<std::pair<int, int>> inDirections;
 	
 	//Setting the length of the move functions
-	//UFUNCTION(BlueprintCallable)
 	void boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int xGoal, int yGoal);
 	
-	//Moves the pawn function
-	UFUNCTION(BlueprintCallable)
-	void boatMove();
-	
+	//Function to handle boat interactions with potential hazards
 	UFUNCTION()
 	void CheckTileBoatOn(int row, int col);
 	
-	//Start
-	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
-	std::pair<int, int> starts {6,6}; // already variable called start so needed to change
-	//Goal
-	//UPROPERTY(BlueprintReadWrite) cannot use pair if we need to read it in blueprint
-	std::pair<int, int> goals {0,0}; // already variable called goal so needed to change
+	//Which function runs from the BoatMoveEvent event dispatcher
+	UFUNCTION()
+	void HandleBoatMove(AC_PortBase* port);
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
-
-	UPROPERTY(EditAnywhere)
-	float boatSpeed = 2.f;
 	
 	//Debug, delete when finished
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "2900"))
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
 	int setInEditiorGoalY = 2900;
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4900"))
+	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
 	int setInEditiorGoalX = 2900;
+	
+	//Might be needed for the skill tree, is used in the moveComponentTo function "SMALLER IS FASTER"
+	UPROPERTY(EditAnywhere)
+	float boatSpeed = 1.f;
 	
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;

@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerController.h"
+#include "QuickSort.h"
 
 // Static variables have to be defined once in a .cpp file, starts with no widget open
 TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
@@ -15,9 +16,12 @@ AC_PortBase::AC_PortBase()
 	// Ports don't need to update every frame
 	PrimaryActorTick.bCanEverTick = false;
 
+	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
+	RootComponent = RootComp;
+	
 	// Create the click box and make it the root, so everything else is attached to it
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollision"));
-	RootComponent = BoxCollision;
+	BoxCollision->SetupAttachment(RootComponent);
 
 	// Only used for traces (no physics) and only blocks the Visibility channel.
 	// Mouse clicks trace on Visibility, so this makes the box clickable without colliding with anything else
@@ -47,7 +51,22 @@ void AC_PortBase::BeginPlay()
 
 void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-    // Close the previously opened widget, if it is still valid.
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
+	
+	// Close the previously opened widget, if it is still valid.
 	if (CurrentlyOpenWidget.IsValid())
 	{
 		CurrentlyOpenWidget->RemoveFromParent();

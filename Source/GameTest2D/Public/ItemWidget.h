@@ -6,6 +6,7 @@
 #include "C_PortBase.h"
 #include "ItemWidget.generated.h"
 
+class Aboat_blueprint;
 class UButton;
 class UTextBlock;
 
@@ -38,8 +39,11 @@ protected:
 	UFUNCTION()
 	void OnBuyButtonClicked();
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port / Inventory")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "References")
 	TObjectPtr<AC_PortBase> Port = nullptr;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "References")
+	TObjectPtr<Aboat_blueprint> CurrentBoat;
 	
 public:
 	void SetItem(FItem InItem);

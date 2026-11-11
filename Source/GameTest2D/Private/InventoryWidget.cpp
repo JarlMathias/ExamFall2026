@@ -1,19 +1,29 @@
 ﻿#include "InventoryWidget.h"
+
+#include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
+#include "CoreMinimal.h"
 #include "ItemWidget.h"
 #include "Components/Button.h"
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
+#include "Kismet/GameplayStatics.h"
 
 void UInventoryWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-
+	
 	if (CloseButton)
 	{
 		CloseButton->OnClicked.AddDynamic(
 			this, &UInventoryWidget::OnCloseClicked);
+	}
+	
+	if (TravelButton)
+	{
+		TravelButton->OnClicked.AddDynamic(
+			this, &UInventoryWidget::OnTravelClicked);
 	}
 
 	if (WidgetTitle)
@@ -61,6 +71,31 @@ void UInventoryWidget::OnCloseClicked()
 	RemoveFromParent();
 }
 
+void UInventoryWidget::OnTravelClicked()
+{
+	Aboat_blueprint* boat = nullptr;
+	TArray<AActor*> FoundActors;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+
+		if (FoundBoat && FoundBoat->currentBoat)
+		{
+			boat = FoundBoat;
+			break;
+		}
+	}
+	
+	boat->HandleBoatMove(Port);
+}
+
 void UInventoryWidget::AddInventorySlot(FItem Item)
 {
 	UItemWidget* ItemSlot = CreateWidget<UItemWidget>(GetOwningPlayer(), ItemWidgetClass);
@@ -82,3 +117,4 @@ void UInventoryWidget::SetPortName(FString InName)
 {
 	PortName = InName;
 }
+

@@ -27,7 +27,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
     
     FString FilePath = FPaths::ProjectContentDir() / inputFile;
     FString CSVContent;
-
+    
     // Safety
     if (!FFileHelper::LoadFileToString(CSVContent, *FilePath))
     {
@@ -50,6 +50,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
         {
             // Convert string pointer directly to integer
             int Value = FCString::Atoi(Cell);
+            if (Value == 0) Value = -1;
             IntRow.push_back(Value);
         }
             
@@ -61,7 +62,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
 
 // Astar
 std::vector<std::pair<int, int>> Maps::aStar(
-    const std::vector<std::vector<int>>& grids, 
+    const std::vector<std::vector<int>>& grid, 
     std::pair<int, int> start,
 	std::pair<int, int> goal)
 {
@@ -71,7 +72,9 @@ std::vector<std::pair<int, int>> Maps::aStar(
     int cols = grid[0].size();
 
     // Validate start and goal
-    if (!inBounds(start.first, start.second, rows, cols) || !inBounds(goal.first, goal.second, rows, cols)) 
+	bool validStart{inBounds(start.first, start.second, rows, cols)};
+	bool validGoal{inBounds(goal.first, goal.second, rows, cols)};
+    if (!validStart || !validGoal) 
     {
         throw std::invalid_argument("Start or goal is out of bounds.");
     }
@@ -139,9 +142,9 @@ std::vector<std::pair<int, int>> Maps::aStar(
             }
         }
     }
-
+	    
     // Cleanup if no path found
     for (Node* n : allNodes) delete n;
-    return {}; // No path
+    return {}; // No paths
 }
 }

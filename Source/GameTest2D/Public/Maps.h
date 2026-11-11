@@ -20,7 +20,7 @@ public:
 	std::vector<std::vector<int>> inCSV(FString inputFile);
 	
 	
-	const std::vector<std::vector<int>> grid = 
+	const std::vector<std::vector<int>> not_in_use_grid = 
 	{   
 		{1, 1, 1, 1, 1,1,1},
 		{1, -1, -1, -1, 2,1,1},
