@@ -137,6 +137,17 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual TStatId GetStatId() const override;
 	virtual bool IsTickable() const override;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "MiniAnno")
+	TSubclassOf<AActor> stormActor;
+	
+	UPROPERTY(EditAnywhere, Category = "MiniAnno")
+	FVector LocationForStorms;
+	
+	UPROPERTY()
+	AActor* Storm = nullptr;
+	
+	bool stormSpawned = false;
 
 private:
 	TUniquePtr<mini_anno::SteppedSimulation> Sim;

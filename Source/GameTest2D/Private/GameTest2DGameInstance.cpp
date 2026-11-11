@@ -175,6 +175,39 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 		}
 	}
 	
+	if (SimSnapshot.stormHarbour > 0 || stormSpawned)
+	{
+		if (SimSnapshot.stormHarbour == 1){LocationForStorms = {0, 30, 200};}
+		if (SimSnapshot.stormHarbour == 2){LocationForStorms = {900, -867, 200};}
+		if (SimSnapshot.stormHarbour == 3){LocationForStorms = {1944, -9, 200};}
+		if (!stormSpawned)
+		{
+			Storm = GetWorld()->SpawnActor<AActor>(
+				stormActor,
+				LocationForStorms,
+				FRotator::ZeroRotator
+			);
+
+			if (Storm)
+			{
+				stormSpawned = true;
+			}
+		}
+
+		if (SimSnapshot.stormHarbour == 0 && stormSpawned)
+		{
+			if (Storm)
+			{
+				Storm->Destroy();
+				Storm = nullptr;
+			}
+
+			stormSpawned = false;
+		}
+	}
+	
+	
+	
 	return true;
 }
 
