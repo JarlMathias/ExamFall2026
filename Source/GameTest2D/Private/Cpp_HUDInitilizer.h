@@ -14,6 +14,7 @@ class GAMETEST2D_API ACpp_HUDInitilizer : public AActor
 public:
 	ACpp_HUDInitilizer();
 	
+	virtual void Tick(float DeltaTime) override;
 	
 protected:
 	virtual void BeginPlay() override;

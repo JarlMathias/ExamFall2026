@@ -1,15 +1,34 @@
 ﻿#include "Cpp_HUDInitilizer.h"
 
 #include "Cpp_PlayerHUDWidget.h"
-#include "Inventory.h"
+#include "GameTest2DGameInstance.h"
 #include "Blueprint/UserWidget.h"
 #include "kismet/GameplayStatics.h"
 
 
 ACpp_HUDInitilizer::ACpp_HUDInitilizer()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 	
+}
+
+void ACpp_HUDInitilizer::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	if (!PlayerHUD)
+	{
+		return;
+	}
+	
+	const UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>();
+	if (!GameInstance){return;}
+	
+	const FMiniAnnoSnapshot& Snapshot = GameInstance->LastSnapshot;
+	
+	PlayerHUD->SetGold(static_cast<int32>(Snapshot.Gold));
+	PlayerHUD->SetBoatCount(static_cast<int32>(Snapshot.FleetSize));
+	PlayerHUD->SetBoatSpeed(static_cast<float>(Snapshot.BoatSpeed));
 }
 
 void ACpp_HUDInitilizer::BeginPlay()
@@ -37,13 +56,12 @@ void ACpp_HUDInitilizer::BeginPlay()
 	if (PlayerHUD)
 	{
 		PlayerHUD->AddToViewport();
-		
-		PlayerHUD->SetGold(0);
-		PlayerHUD->SetBoatCount(0);
-		PlayerHUD->SetBoatSpeed(0);
+		if (const UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>())
+		{
+			
+			PlayerHUD->SetGold(static_cast<int32>(GameInstance->LastSnapshot.Gold));
+			PlayerHUD->SetBoatCount(static_cast<int32>(GameInstance->LastSnapshot.FleetSize));
+			PlayerHUD->SetBoatSpeed(static_cast<float>(GameInstance->LastSnapshot.BoatSpeed));
+		}
 	}
-	
-
-	
-	
 }
