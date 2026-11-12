@@ -29,10 +29,10 @@ protected:
 	FTimerHandle BoatMoveTimer;
 
 	//Moves the pawn function
+public:	
 	UFUNCTION(BlueprintCallable)
 	void boatMove();
 
-public:	
 	// Current boat
 	UPROPERTY(EditAnywhere, Category = "Set in editor")
 	bool currentBoat = false;

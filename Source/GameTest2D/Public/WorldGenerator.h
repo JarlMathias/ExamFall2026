@@ -4,10 +4,13 @@
 
 #include <vector>
 #include "CoreMinimal.h"
+#include "TimerManager.h"
 #include "GameFramework/Actor.h"
 #include "MapTiles.h"
+#include "components/TimelineComponent.h"
 #include "TimerManager.h"
 #include "WorldGenerator.generated.h"
+
 
 UCLASS()
 class GAMETEST2D_API AWorldGenerator : public AActor
@@ -30,7 +33,7 @@ public:
 	
 	void GenerateMap(const std::vector<std::vector<int>>& grid);
 	
-	void ChangeMap(const std::vector<std::vector<int>>& inGrid);
+	void ChangeMap();
 	
 	// Tiles 
 	UPROPERTY(EditDefaultsOnly, Category = "Tiles")
@@ -56,8 +59,18 @@ public:
 	
 	void PrintGrid(const std::vector<std::vector<int>>& Grid);
 	
-	void DelayedFunction();
+	UFUNCTION()
+	void EventFunction();
 	
 	void PathVisulization(int boatX, int boatY, int goalX, int goalY);
 	
+	UPROPERTY()
+	UTimelineComponent* EventTimeline;
+	
+	UPROPERTY(EditAnywhere, Category = "Timeline")
+	UCurveFloat* TimelineCurve;
+	
+	bool bIsEventActive = false;
+	
+	float eventTime = 5.f;
 };

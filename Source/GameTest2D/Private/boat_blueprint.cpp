@@ -107,6 +107,7 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 
 void Aboat_blueprint::boatMove()
 {
+	
 	//Checks if the boat has run over any hazard
 	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	

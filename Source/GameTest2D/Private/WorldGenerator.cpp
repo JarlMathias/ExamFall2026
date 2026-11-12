@@ -2,7 +2,6 @@
 
 
 #include "WorldGenerator.h"
-
 #include "boat_blueprint.h"
 #include "Maps.h"
 #include "ViewportInteractionTypes.h"
@@ -16,6 +15,10 @@ AWorldGenerator::AWorldGenerator()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
+	EventTimeline = CreateDefaultSubobject<UTimelineComponent>(
+		TEXT("EventTimeline")
+	);
+	
 }
 
 // Called when the game starts or when spawned
@@ -27,16 +30,17 @@ void AWorldGenerator::BeginPlay()
 
 	GenerateMap(Grid);
 	
-	/*
+	bIsEventActive = false;
+	
+	eventTime = FMath::RandRange(1, 5);
+	 
 	GetWorldTimerManager().SetTimer(
 		delay,
 		this,
-		&AWorldGenerator::DelayedFunction,
-		5.0f,
+		&AWorldGenerator::EventFunction,
+		eventTime,
 		false
 	);
-	*/
-	//PrintGrid(Grid);
 	
 }
 
@@ -69,16 +73,57 @@ void AWorldGenerator::PrintGrid(
 	}
 }
 
-void AWorldGenerator::DelayedFunction()
+void AWorldGenerator::EventFunction()
 {
 	
-	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	FString mapName = "maps/mapcsv.csv";
+	FString notStormMapName = "maps/mapcsv.csv";
 	
-	//ChangeMap(Grid);
 	
-	//const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	if (bIsEventActive)
+	{
+		mapName = "mapcsv2.csv"; 
+		bIsEventActive = false;
+		eventTime = FMath::RandRange(30, 50);
+		
+		FOnTimelineEvent Events;
+		Events.BindUFunction(this, "EventFunction");
+		EventTimeline->AddEvent(eventTime, Events);
+	}
+	else
+	{
+		int random = FMath::RandRange(1, 3);
+		
+		if (random == 1) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		bIsEventActive = true;
+		eventTime = 20.0f;
+		
+		FOnTimelineEvent Events;
+		Events.BindUFunction(this, "EventFunction");
+		EventTimeline->AddEvent(eventTime, Events);
+	}
 	
-	//PathVisulization(path);
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	GI->changeMap(mapName, notStormMapName);
+	
+	ChangeMap();
+	
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			FString::Printf(TEXT("Event time: %.2f"), eventTime)
+			);
+	
+	GetWorldTimerManager().SetTimer(
+		delay,
+		this,
+		&AWorldGenerator::EventFunction,
+		eventTime,
+		false
+	);
 }
 // do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
 void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
@@ -139,8 +184,10 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 	}
 }
 
-void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
+void AWorldGenerator::ChangeMap()
 {
+	std::vector<std::vector<int>> inGrid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+	
 	for (AMapTiles* Tile : SpawnedTiles)
 	{
 		if (!Tile)
