@@ -37,5 +37,5 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
 void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName)
 {
 	Map = Maps().inCSV(mapName);
-	Map = Maps().inCSV(notStormMapName);
+	NotStormMap = Maps().inCSV(notStormMapName);
 }

@@ -15,10 +15,6 @@ AWorldGenerator::AWorldGenerator()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
-	EventTimeline = CreateDefaultSubobject<UTimelineComponent>(
-		TEXT("EventTimeline")
-	);
-	
 }
 
 // Called when the game starts or when spawned
@@ -32,7 +28,7 @@ void AWorldGenerator::BeginPlay()
 	
 	bIsEventActive = false;
 	
-	eventTime = FMath::RandRange(1, 5);
+	eventTime = FMath::RandRange(100, 200);
 	 
 	GetWorldTimerManager().SetTimer(
 		delay,
@@ -84,11 +80,7 @@ void AWorldGenerator::EventFunction()
 	{
 		mapName = "mapcsv2.csv"; 
 		bIsEventActive = false;
-		eventTime = FMath::RandRange(30, 50);
-		
-		FOnTimelineEvent Events;
-		Events.BindUFunction(this, "EventFunction");
-		EventTimeline->AddEvent(eventTime, Events);
+		eventTime = FMath::RandRange(100, 200);
 	}
 	else
 	{
@@ -98,24 +90,13 @@ void AWorldGenerator::EventFunction()
 		if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
 		if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
 		bIsEventActive = true;
-		eventTime = 20.0f;
-		
-		FOnTimelineEvent Events;
-		Events.BindUFunction(this, "EventFunction");
-		EventTimeline->AddEvent(eventTime, Events);
+		eventTime = 10.0f;
 	}
 	
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	GI->changeMap(mapName, notStormMapName);
 	
 	ChangeMap();
-	
-	GEngine->AddOnScreenDebugMessage(
-			-1,
-			2.0f,
-			FColor::Green,
-			FString::Printf(TEXT("Event time: %.2f"), eventTime)
-			);
 	
 	GetWorldTimerManager().SetTimer(
 		delay,
@@ -128,8 +109,20 @@ void AWorldGenerator::EventFunction()
 // do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
 void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
 {
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			"PathVisulization"
+		);
+	
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
-	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	int xBoat = FMath::Clamp(floor(boatX/100), 0, Grid.size());
+	int yBoat = FMath::Clamp(floor(boatY/100), 0, Grid[0].size());
+	int xGoal = FMath::Clamp(floor(goalX/100), 0, Grid.size());
+	int yGoal = FMath::Clamp(floor(goalY/100), 0, Grid[0].size());
+	
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
 	
 	for (int i = 0; i < path.size(); i++)
 	{
@@ -138,8 +131,28 @@ void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goal
 		
 		AMapTiles* tile = SpawnedTiles[y+x*50];
 		
-		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
+		
+		tile->MeshComponent->SetOverlayMaterial(OverlayMaterial);
+
 	}
+	
+	if (bIsEventActive)
+	{
+		Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->NotStormMap;
+		
+		const std::vector<std::pair<int, int>> path2 = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
+	
+		for (int i = 0; i < path.size(); i++)
+		{
+			int x = path[i].first;
+			int y = path[i].second;
+		
+			AMapTiles* tile = SpawnedTiles[y+x*50];
+		
+			tile->MeshComponent->SetOverlayMaterial(OverlayMaterial);
+		}
+	}
+	
 }
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
@@ -186,6 +199,13 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 
 void AWorldGenerator::ChangeMap()
 {
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			"ChangeBack"
+		);
+	
 	std::vector<std::vector<int>> inGrid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
 	
 	for (AMapTiles* Tile : SpawnedTiles)
@@ -205,6 +225,8 @@ void AWorldGenerator::ChangeMap()
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
+			
+			Tile->MeshComponent->SetOverlayMaterial(nullptr);
 		}
 	}
 }

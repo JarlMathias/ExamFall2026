@@ -52,7 +52,7 @@ public:
 	UMaterial* TileThree;
 	
 	UPROPERTY(EditAnywhere, Category="Apperance")
-	UMaterial* OverlayMaterial;
+	UMaterialInterface* OverlayMaterial;
 	
 	UPROPERTY()
 	TArray<AMapTiles*> SpawnedTiles;
@@ -63,12 +63,6 @@ public:
 	void EventFunction();
 	
 	void PathVisulization(int boatX, int boatY, int goalX, int goalY);
-	
-	UPROPERTY()
-	UTimelineComponent* EventTimeline;
-	
-	UPROPERTY(EditAnywhere, Category = "Timeline")
-	UCurveFloat* TimelineCurve;
 	
 	bool bIsEventActive = false;
 	

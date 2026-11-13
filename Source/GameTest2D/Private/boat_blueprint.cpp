@@ -72,6 +72,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
 		
 		FoundBoat->currentBoat = false;
+		FoundBoat->MeshComp->SetOverlayColor(FColor::White);
 	}
 	
 	GEngine->AddOnScreenDebugMessage(
@@ -82,6 +83,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		);
 	
 	currentBoat = true;
+	MeshComp->SetOverlayColor(FColor::Red);
 }
 
 // Sets how long the path is and runs the move function
