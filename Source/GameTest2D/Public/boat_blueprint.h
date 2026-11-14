@@ -65,9 +65,9 @@ public:
 	UFUNCTION()
 	void CheckTileBoatOn(int row, int col);
 	
-	//Which function runs from the BoatMoveEvent event dispatcher
+	//Function for the port widget to tell the boat when and where to move
 	UFUNCTION()
-	void HandleBoatMove(int32 goalX, int32 goalY);
+	void HandleBoatMove(int32 goalX, int32 goalY, bool bAvoidStorm);
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;

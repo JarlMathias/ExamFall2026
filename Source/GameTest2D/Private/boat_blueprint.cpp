@@ -38,8 +38,6 @@ Aboat_blueprint::Aboat_blueprint()
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
-	
-	
 }
 
 // Called when the game starts or when spawned
@@ -90,7 +88,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX, int inGoalY)
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
-	auto actorLocation{GetActorLocation()};
+	FVector actorLocation{GetActorLocation()};
 	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
 	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
 	
@@ -147,19 +145,22 @@ void Aboat_blueprint::boatMove()
 
 void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 {
-	int TileType = Maps().not_in_use_grid[row][col]; //Need to change the grid to the global map grid
+	
+	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+	
+	int TileType = Grid[row][col]; //Need to change the grid to the global map grid
 	
 	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
 	if (TileType == 1000){}
 	
-	
 }
 
-void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY)
+void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY, bool bAvoidStorm)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
-	boatDirections(0,GameInstance->Map, goalX, goalY);
+	if (bAvoidStorm) boatDirections(0,GameInstance->NotStormMap, goalX, goalY);
+	else boatDirections(0,GameInstance->Map, goalX, goalY);
 }
 
 // Called to bind functionality to input

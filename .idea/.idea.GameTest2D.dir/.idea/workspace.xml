@@ -12,14 +12,9 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Timeline/EventTimeline.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/L_MapKristian.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_MapKristian.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Materials/MapMaterails/OverlayMaterial.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Materials/MapMaterails/OverlayMaterial.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/WorldGenerator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/WorldGenerator.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/WorldGenerator.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/WorldGenerator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +25,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="9484" />
+    <option name="cachedIndexableFilesCount" value="9478" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -263,7 +258,8 @@
       <workItem from="1793698440647" duration="4394000" />
       <workItem from="1793707639517" duration="2665000" />
       <workItem from="1794486061298" duration="4443000" />
-      <workItem from="1794590907712" duration="7445000" />
+      <workItem from="1794590907712" duration="7870000" />
+      <workItem from="1794676186404" duration="4332000" />
     </task>
     <servers />
   </component>
@@ -272,4 +268,15 @@
   </component>
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
+          <url>file://$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp</url>
+          <line>3</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
 </project>

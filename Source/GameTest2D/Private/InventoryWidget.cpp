@@ -138,7 +138,7 @@ void UInventoryWidget::OnTravelClicked()
 		}
 	}
 	
-	boat->HandleBoatMove(pos.X, pos.Y);
+	boat->HandleBoatMove(pos.X, pos.Y, false);
 	
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
