@@ -218,16 +218,22 @@ void AWorldGenerator::ChangeMap()
 		
 		if (Tile)
 		{
-			
 			int tileType = inGrid[row][column];
 			
 			if (tileType == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
-			
-			Tile->MeshComponent->SetOverlayMaterial(nullptr);
 		}
+	}
+}
+
+void AWorldGenerator::RemoveOverlay()
+{
+	for (AMapTiles* Tile : SpawnedTiles)
+	{
+		if (!Tile)continue;
+		if (Tile)Tile->MeshComponent->SetOverlayMaterial(nullptr);
 	}
 }
 

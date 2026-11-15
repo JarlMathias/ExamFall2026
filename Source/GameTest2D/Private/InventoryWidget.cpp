@@ -89,7 +89,7 @@ void UInventoryWidget::NativeDestruct()
 				);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->ChangeMap();
+		FoundWorldGen->RemoveOverlay();
 	}
 	
 	Super::NativeDestruct();
@@ -147,7 +147,7 @@ void UInventoryWidget::OnTravelClicked()
 				);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->ChangeMap();
+		FoundWorldGen->RemoveOverlay();
 	}
 }
 

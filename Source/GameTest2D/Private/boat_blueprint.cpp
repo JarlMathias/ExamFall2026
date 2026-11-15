@@ -75,7 +75,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	
 	GEngine->AddOnScreenDebugMessage(
 			-1,
-			200.0f,
+			2.0f,
 			FColor::Green,
 			GetName()
 		);
@@ -159,8 +159,8 @@ void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY, bool bAvoidStorm)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
-	if (bAvoidStorm) boatDirections(0,GameInstance->NotStormMap, goalX, goalY);
-	else boatDirections(0,GameInstance->Map, goalX, goalY);
+	if (bAvoidStorm) boatDirections(1,GameInstance->NotStormMap, goalX, goalY);
+	else boatDirections(1,GameInstance->Map, goalX, goalY);
 }
 
 // Called to bind functionality to input

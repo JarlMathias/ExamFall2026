@@ -12,9 +12,13 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_MapPLayerController.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Boats/NewBlueprint.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Boats/NewBlueprint.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/L_MapKristian.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_MapKristian.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/InventoryWidget.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/WorldGenerator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/WorldGenerator.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/boat_blueprint.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/boat_blueprint.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/WorldGenerator.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/WorldGenerator.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +29,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="9478" />
+    <option name="cachedIndexableFilesCount" value="9479" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -44,10 +48,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="cidr-memory-view://2" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.8/Engine/Source/Runtime/Engine/Classes/Components/MeshComponent.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Private/PirateShip.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/Inventory.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/ItemDataAsset.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/PirateShip.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/SkillTree.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/SkillTreeNode.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/GameTest2D/Public/Skills.h" root0="FORCE_HIGHLIGHTING" />
@@ -260,6 +267,8 @@
       <workItem from="1794486061298" duration="4443000" />
       <workItem from="1794590907712" duration="7870000" />
       <workItem from="1794676186404" duration="4332000" />
+      <workItem from="1794749606239" duration="9524000" />
+      <workItem from="1794781785726" duration="374000" />
     </task>
     <servers />
   </component>
@@ -278,5 +287,10 @@
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <watches-manager>
+      <configuration name="Uproject">
+        <watch expression="((class APawn &amp;) (*this))" />
+      </configuration>
+    </watches-manager>
   </component>
 </project>

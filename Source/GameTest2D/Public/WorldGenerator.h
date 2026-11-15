@@ -35,6 +35,9 @@ public:
 	
 	void ChangeMap();
 	
+	UFUNCTION()
+	void RemoveOverlay();
+	
 	// Tiles 
 	UPROPERTY(EditDefaultsOnly, Category = "Tiles")
 	TSubclassOf<AMapTiles> TileClass;
