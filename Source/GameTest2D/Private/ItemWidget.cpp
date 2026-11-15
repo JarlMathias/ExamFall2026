@@ -12,7 +12,7 @@ void UItemWidget::NativeConstruct()
 	
 	if (TextPrice)
 	{
-		int32 ItemPrice = Item.ItemData->CostValue;
+		int32 ItemPrice = Port->GetItemPrice(Item);
 		
 		TextPrice->SetText(
 			FText::Format(
@@ -78,9 +78,9 @@ void UItemWidget::OnBuyButtonClicked()
 	
 	if (CurrentBoat->CurrentPort != Port || !CurrentBoat->atDestination) return;
 	
-	if (GI->Gold >= Item.ItemData->CostValue && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
+	if (GI->Gold >= Port->GetItemPrice(Item) && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
 	{
-		GI->Gold -= Item.ItemData->CostValue;
+		GI->Gold -= Port->GetItemPrice(Item);
 		Port->Inventory->RemoveItem(Item, 1);
 		CurrentBoat->Inventory->AddItem(Item, 1);
 	}

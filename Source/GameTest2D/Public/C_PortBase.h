@@ -1,8 +1,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "IDetailTreeNode.h"
 #include "GameFramework/Actor.h"
 #include "InputCoreTypes.h"
+#include "Item.h"
+#include "ItemDataAsset.h"
 #include "C_PortBase.generated.h"
 
 // Forward declarations, the full headers are included in the .cpp to keep compile times down
@@ -43,6 +46,11 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
 	TObjectPtr<UInventory> Inventory = nullptr;
+
+	virtual int32 GetItemPrice(const FItem& Item) const
+	{
+		return Item.ItemData ? Item.ItemData->CostValue : 0;
+	}
 
 protected:
 	// Called when the game starts or when spawned

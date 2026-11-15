@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "C_PortBase.h"
 #include "Item.h"
+#include "Components/TimelineComponent.h"
 #include "Cpp_ResourcePointChild.generated.h"
 
 class USphereComponent;
@@ -19,30 +20,43 @@ class GAMETEST2D_API ACpp_ResourcePointChild : public AC_PortBase
 public:
 	ACpp_ResourcePointChild();
 
+	//resource Points Give their free item
+	virtual int32 GetItemPrice(const FItem& Item) const override{return 0;}
+	
 protected:
 	virtual void BeginPlay() override;
-
-	// Overlap area used to pick up the resource (mesh and click box come from AC_PortBase)
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource Spots")
-	USphereComponent* SphereComponent;
 
 	//What Item/Resource to give the players Inventory
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource")
 	FItem ResourceItem;
-
-	//How much you pick up at a time
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource")
-	int32 ResourceAmount = 1;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource")
-	bool bDestroyAfterPickup = true;
-
+	
+	// the point gather resources
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource", meta = (ClampMin = "0.1"))
+	float GatherInterval = 5.f;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Resource Spots", meta = (ClampMin = "1"))
+	int32 GatherAmount = 1;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource Spots", meta = (ClampMin = "1"))
+	int32 MaxStorage = 10;
+	
+	// Boat collecting
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Resource collecting", meta = (ClampMin = "0.1"))
+	float BoatCollectInterval = 1.f;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting", meta = (ClampMin = "1"))
+	int32 BoatCollectAmount = 1;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
+	UTimelineComponent* GatherTimeline;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
+	UTimelineComponent* CollectTimeline;
+	
 	UFUNCTION()
-	void OnResourceOverlap(
-		UPrimitiveComponent* OverlappedComp,
-		AActor* OtherActor,
-		UPrimitiveComponent* OtherComp,
-		int32 OtherBodyIndex,
-		bool bFromSweep,
-		const FHitResult& SweepResult);
+	void OnGatherFinished();
+	
+	UFUNCTION()
+	void OnCollectFinished();
+	
 };
