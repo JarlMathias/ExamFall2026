@@ -12,6 +12,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
+#include "Inventory.h"
 
 
 // Sets default values
@@ -38,6 +39,13 @@ Aboat_blueprint::Aboat_blueprint()
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+
+	// Make the box count as a Pawn and overlap WorldDynamic, so resource points (ACpp_ResourcePointChild) can detect the boat
+	BoxCollision->SetCollisionObjectType(ECC_Pawn);
+	BoxCollision->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
+	BoxCollision->SetGenerateOverlapEvents(true);
+
+	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 }
 
 // Called when the game starts or when spawned
@@ -107,12 +115,17 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 
 void Aboat_blueprint::boatMove()
 {
-	
 	//Checks if the boat has run over any hazard
 	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	
 	// checks if the boat has reached the end
-	if (CurrentDirectionIndex >= inDirections.size()) return;
+	if (CurrentDirectionIndex >= inDirections.size())
+	{
+		atDestination = true;
+		return;
+	}
+	
+	atDestination = false;
 	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
@@ -155,9 +168,15 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 }
 
-void Aboat_blueprint::HandleBoatMove(int32 goalX, int32 goalY, bool bAvoidStorm)
+void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	
+	CurrentPort = port;
+	
+	FVector boatPos = port->GetTransform().GetLocation();
+	int32 goalX = boatPos.X;
+	int32 goalY = boatPos.Y;
 	
 	if (bAvoidStorm) boatDirections(1,GameInstance->NotStormMap, goalX, goalY);
 	else boatDirections(1,GameInstance->Map, goalX, goalY);

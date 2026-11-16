@@ -1,8 +1,10 @@
 ﻿#include "ItemWidget.h"
-
+#include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
+#include "GameTest2DGameInstance.h"
+#include "Kismet/GameplayStatics.h"
 
 void UItemWidget::NativeConstruct()
 {
@@ -10,11 +12,11 @@ void UItemWidget::NativeConstruct()
 	
 	if (TextPrice)
 	{
-		int32 ItemPrice = Item.ItemData->CostValue;
+		int32 ItemPrice = Port->GetItemPrice(Item);
 		
 		TextPrice->SetText(
 			FText::Format(
-		NSLOCTEXT("Inventory", "ItemPrice", ": {0}"),
+		NSLOCTEXT("Inventory", "ItemPrice", ": {0}$"),
 				FText::AsNumber(ItemPrice)
 			)
 		);
@@ -53,7 +55,36 @@ void UItemWidget::NativeConstruct()
 
 void UItemWidget::OnBuyButtonClicked()
 {
-	Port->Inventory->RemoveItem(Item, 1);
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	
+	TArray<AActor*> FoundBoats;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundBoats
+	);
+
+	for (AActor* Actor : FoundBoats)
+	{
+		Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
+
+		if (Boat && Boat->currentBoat)
+		{
+			CurrentBoat = Boat;
+			break;
+		}
+	}
+	
+	if (CurrentBoat->CurrentPort != Port || !CurrentBoat->atDestination) return;
+	
+	if (GI->Gold >= Port->GetItemPrice(Item) && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
+	{
+		GI->Gold -= Port->GetItemPrice(Item);
+		Port->Inventory->RemoveItem(Item, 1);
+		CurrentBoat->Inventory->AddItem(Item, 1);
+	}
+	
 }
 
 void UItemWidget::SetItem(FItem InItem)

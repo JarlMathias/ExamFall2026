@@ -11,6 +11,8 @@
 #include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
 
+class UInventory;
+
 UCLASS()
 class GAMETEST2D_API Aboat_blueprint : public APawn
 {
@@ -29,13 +31,24 @@ protected:
 	FTimerHandle BoatMoveTimer;
 
 	//Moves the pawn function
-public:	
 	UFUNCTION(BlueprintCallable)
 	void boatMove();
 
+public:	
 	// Current boat
 	UPROPERTY(EditAnywhere, Category = "Set in editor")
 	bool currentBoat = false;
+	
+	// Inventory
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
+	TObjectPtr<UInventory> Inventory = nullptr;
+	
+	// Port destination reference
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	TObjectPtr<AC_PortBase> CurrentPort = nullptr;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+	bool atDestination = false;
 	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -65,9 +78,9 @@ public:
 	UFUNCTION()
 	void CheckTileBoatOn(int row, int col);
 	
-	//Function for the port widget to tell the boat when and where to move
+	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
-	void HandleBoatMove(int32 goalX, int32 goalY, bool bAvoidStorm);
+	void HandleBoatMove(AC_PortBase* port, bool bAvoidStorm);
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
