@@ -33,6 +33,7 @@ public:
 	
 	// Current map
 	std::vector<std::vector<int>> Map;
+	std::vector<std::vector<int>> NotStormMap;
 	
 	// Global gold
 	int32 Gold;
@@ -40,4 +41,7 @@ public:
 	float GlobalBoatSpeed = 1.0f;
 	
 	int32 GlobalBoatCapacity = 10;
+	
+	UFUNCTION()
+	void changeMap(FString mapName, FString notStormMapName);
 };

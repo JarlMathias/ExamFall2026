@@ -78,6 +78,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
 		
 		FoundBoat->currentBoat = false;
+		FoundBoat->MeshComp->SetOverlayColor(FColor::White);
 	}
 	
 	GEngine->AddOnScreenDebugMessage(
@@ -88,13 +89,14 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		);
 	
 	currentBoat = true;
+	MeshComp->SetOverlayColor(FColor::Red);
 }
 
 // Sets how long the path is and runs the move function
 void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX, int inGoalY)
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
-	auto actorLocation{GetActorLocation()};
+	FVector actorLocation{GetActorLocation()};
 	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
 	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
 	
@@ -156,11 +158,13 @@ void Aboat_blueprint::boatMove()
 
 void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 {
-	int TileType = Maps().not_in_use_grid[row][col]; //Need to change the grid to the global map grid
+	
+	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+	
+	int TileType = Grid[row][col]; //Need to change the grid to the global map grid
 	
 	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
 	if (TileType == 1000){}
-	
 	
 }
 

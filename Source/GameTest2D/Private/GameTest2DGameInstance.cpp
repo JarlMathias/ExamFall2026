@@ -14,31 +14,6 @@ void UGameTest2DGameInstance::Init()
 	Gold = 100;
 }
 
-/*
-void UGameTest2DGameInstance::Tick(float DeltaTime)
-{
-	// Runs every frame
-	
-	
-}
-
-//For tick
-TStatId UGameTest2DGameInstance::GetStatId() const
-{
-	RETURN_QUICK_DECLARE_CYCLE_STAT(
-		UGameTest2DGameInstance,
-		STATGROUP_Tickables
-	);
-}
-
-// For tick
-bool UGameTest2DGameInstance::IsTickable() const
-{
-	return !IsTemplate();
-}
-*/
-
-
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
 {
 	// Create initial multiplier at 100% if it does not exist already
@@ -59,4 +34,10 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
     	}
     	
     	return *Multiplier;
+}
+
+void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName)
+{
+	Map = Maps().inCSV(mapName);
+	NotStormMap = Maps().inCSV(notStormMapName);
 }

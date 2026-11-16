@@ -2,7 +2,6 @@
 
 
 #include "WorldGenerator.h"
-
 #include "boat_blueprint.h"
 #include "Maps.h"
 #include "ViewportInteractionTypes.h"
@@ -27,16 +26,17 @@ void AWorldGenerator::BeginPlay()
 
 	GenerateMap(Grid);
 	
-	/*
+	bIsEventActive = false;
+	
+	eventTime = FMath::RandRange(100, 200);
+	 
 	GetWorldTimerManager().SetTimer(
 		delay,
 		this,
-		&AWorldGenerator::DelayedFunction,
-		5.0f,
+		&AWorldGenerator::EventFunction,
+		eventTime,
 		false
 	);
-	*/
-	//PrintGrid(Grid);
 	
 }
 
@@ -69,22 +69,60 @@ void AWorldGenerator::PrintGrid(
 	}
 }
 
-void AWorldGenerator::DelayedFunction()
+void AWorldGenerator::EventFunction()
 {
 	
-	//std::vector<std::vector<int>> Grid = Maps().inCSV("Mapcsv2.csv");
+	FString mapName = "maps/mapcsv.csv";
+	FString notStormMapName = "maps/mapcsv.csv";
 	
-	//ChangeMap(Grid);
 	
-	//const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	if (bIsEventActive)
+	{
+		mapName = "mapcsv2.csv"; 
+		bIsEventActive = false;
+		eventTime = FMath::RandRange(100, 200);
+	}
+	else
+	{
+		int random = FMath::RandRange(1, 3);
+		
+		if (random == 1) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		bIsEventActive = true;
+		eventTime = 10.0f;
+	}
 	
-	//PathVisulization(path);
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	GI->changeMap(mapName, notStormMapName);
+	
+	ChangeMap();
+	
+	GetWorldTimerManager().SetTimer(
+		delay,
+		this,
+		&AWorldGenerator::EventFunction,
+		eventTime,
+		false
+	);
 }
 // do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
 void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
 {
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			"PathVisulization"
+		);
+	
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
-	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {0,0}, {28,28});
+	int xBoat = FMath::Clamp(floor(boatX/100), 0, Grid.size());
+	int yBoat = FMath::Clamp(floor(boatY/100), 0, Grid[0].size());
+	int xGoal = FMath::Clamp(floor(goalX/100), 0, Grid.size());
+	int yGoal = FMath::Clamp(floor(goalY/100), 0, Grid[0].size());
+	
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
 	
 	for (int i = 0; i < path.size(); i++)
 	{
@@ -93,8 +131,28 @@ void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goal
 		
 		AMapTiles* tile = SpawnedTiles[y+x*50];
 		
-		tile->MeshComponent->SetMaterial(0, OverlayMaterial);
+		
+		tile->MeshComponent->SetOverlayMaterial(OverlayMaterial);
+
 	}
+	
+	if (bIsEventActive)
+	{
+		Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->NotStormMap;
+		
+		const std::vector<std::pair<int, int>> path2 = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
+	
+		for (int i = 0; i < path.size(); i++)
+		{
+			int x = path[i].first;
+			int y = path[i].second;
+		
+			AMapTiles* tile = SpawnedTiles[y+x*50];
+		
+			tile->MeshComponent->SetOverlayMaterial(OverlayMaterial);
+		}
+	}
+	
 }
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
@@ -139,8 +197,17 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 	}
 }
 
-void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
+void AWorldGenerator::ChangeMap()
 {
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			"ChangeBack"
+		);
+	
+	std::vector<std::vector<int>> inGrid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+	
 	for (AMapTiles* Tile : SpawnedTiles)
 	{
 		if (!Tile)
@@ -151,7 +218,6 @@ void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
 		
 		if (Tile)
 		{
-			
 			int tileType = inGrid[row][column];
 			
 			if (tileType == -1) Tile->MeshComponent->SetMaterial(0, TileNegative);
@@ -159,6 +225,15 @@ void AWorldGenerator::ChangeMap(const std::vector<std::vector<int>>& inGrid)
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
 		}
+	}
+}
+
+void AWorldGenerator::RemoveOverlay()
+{
+	for (AMapTiles* Tile : SpawnedTiles)
+	{
+		if (!Tile)continue;
+		if (Tile)Tile->MeshComponent->SetOverlayMaterial(nullptr);
 	}
 }
 
