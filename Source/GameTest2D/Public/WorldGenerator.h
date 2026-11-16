@@ -55,6 +55,9 @@ public:
 	UMaterial* TileThree;
 	
 	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* StormTile;
+	
+	UPROPERTY(EditAnywhere, Category="Apperance")
 	UMaterialInterface* OverlayMaterial;
 	
 	UPROPERTY()

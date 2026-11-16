@@ -72,13 +72,14 @@ void AWorldGenerator::PrintGrid(
 void AWorldGenerator::EventFunction()
 {
 	
-	FString mapName = "maps/mapcsv.csv";
-	FString notStormMapName = "maps/mapcsv.csv";
+	FString mapName = "maps/DefaultMap.csv";
+	FString notStormMapName = "maps/DefaultMap.csv";
 	
 	
 	if (bIsEventActive)
 	{
-		mapName = "mapcsv2.csv"; 
+		mapName = "maps/DefaultMap.csv"; 
+		notStormMapName = "maps/DefaultMap.csv";
 		bIsEventActive = false;
 		eventTime = FMath::RandRange(100, 200);
 	}
@@ -86,9 +87,9 @@ void AWorldGenerator::EventFunction()
 	{
 		int random = FMath::RandRange(1, 3);
 		
-		if (random == 1) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
-		if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
-		if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 1) {mapName = "maps/StormOneAble.csv"; notStormMapName = "maps/StormOneNon.csv";}
+		//if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		//if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
 		bIsEventActive = true;
 		eventTime = 10.0f;
 	}
@@ -187,6 +188,7 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			if (inGrid[i][j] == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (inGrid[i][j] == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (inGrid[i][j] == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
+			if (inGrid[i][j] == 6) Tile->MeshComponent->SetMaterial(0, StormTile);
 			
 			if (Tile)
 			{
@@ -224,6 +226,7 @@ void AWorldGenerator::ChangeMap()
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
+			if (tileType == 6) Tile->MeshComponent->SetMaterial(0, StormTile);
 		}
 	}
 }

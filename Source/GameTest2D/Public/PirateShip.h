@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "vector"
+#include "Components/SphereComponent.h"
 #include "GameFramework/Actor.h"
 #include "PirateShip.generated.h"
 
@@ -29,8 +30,21 @@ public:
 	USceneComponent* RootComp;
 
 	// Static mesh component
-	UPROPERTY(VisibleAnywhere, Category = "Components")
+	UPROPERTY(EditAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
+	
+	UPROPERTY(EditAnywhere, Category = "Components")
+	USphereComponent* CollisionSphere;
+	
+	UFUNCTION()
+	void PirateKill(
+		UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult
+	);
 	
 	std::vector<std::pair<int, int>> inDirections;
 	

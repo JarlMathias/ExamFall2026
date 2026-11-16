@@ -5,7 +5,8 @@ void UGameTest2DGameInstance::Init()
 {
 	Super::Init();
 	
-	Map = Maps().inCSV("Mapcsv2.csv");
+	Map = Maps().inCSV("maps/DefaultMap.csv");
+	NotStormMap = Maps().inCSV("maps/DefaultMap.csv");
 	
 	SkillTree = NewObject<USkillTree>(this);
 

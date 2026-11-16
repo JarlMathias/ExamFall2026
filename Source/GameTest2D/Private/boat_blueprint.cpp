@@ -37,13 +37,12 @@ Aboat_blueprint::Aboat_blueprint()
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	BoxCollision->SetCollisionObjectType(ECC_GameTraceChannel1);
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
-
-	// Make the box count as a Pawn and overlap WorldDynamic, so resource points (ACpp_ResourcePointChild) can detect the boat
-	BoxCollision->SetCollisionObjectType(ECC_Pawn);
 	BoxCollision->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
 	BoxCollision->SetGenerateOverlapEvents(true);
+
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 }

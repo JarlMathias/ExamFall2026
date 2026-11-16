@@ -18,10 +18,22 @@ APirateShip::APirateShip()
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 	
+	CollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionSphere"));
+	CollisionSphere->SetupAttachment(RootComponent);
+	
 	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	MeshComp->SetupAttachment(RootComponent);
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	
+	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	CollisionSphere->SetCollisionObjectType(ECC_WorldDynamic);
+	CollisionSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
+	CollisionSphere->SetCollisionResponseToChannel(ECC_GameTraceChannel1,ECR_Overlap);
+	CollisionSphere->SetGenerateOverlapEvents(true);
+	
+	CollisionSphere->OnComponentBeginOverlap.AddDynamic(
+		this,
+		&APirateShip::PirateKill);
 }
 
 // Called when the game starts or when spawned
@@ -57,15 +69,18 @@ void APirateShip::HandleBoatMove()
 	for (AActor* Actor : FoundActors)
 	{
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
-		if (!FoundBoat) continue;
+		if (!IsValid(FoundBoat)) continue;
 		if (FoundBoat)
 		{
-			FVector compare = FoundBoat->GetActorLocation();
-			float compDistance = FVector::Dist(actorLocation, compare);
-			if (distance>compDistance)
+			if (!FoundBoat->atDestination)
 			{
-				distance = compDistance;
-				boatLocation = compare;
+				FVector compare = FoundBoat->GetActorLocation();
+				float compDistance = FVector::Dist(actorLocation, compare);
+				if (distance>compDistance)
+				{
+					distance = compDistance;
+					boatLocation = compare;
+				}
 			}
 		}
 	}
@@ -84,6 +99,39 @@ void APirateShip::HandleBoatMove()
 	
 	CurrentDirectionIndex = 1;// set the increment to 0
 	boatMove();
+}
+
+void APirateShip::PirateKill(
+	UPrimitiveComponent* OverlappedComponent, 
+	AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, 
+	int32 OtherBodyIndex, 
+	bool bFromSweep, 
+	const FHitResult& SweepResult)
+{
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			20.0f,
+			FColor::Green,
+			"Hit Actor"
+		);
+	if (!OtherActor)
+	{
+		return;
+	}
+	
+	if (Aboat_blueprint* Boat = Cast<Aboat_blueprint>(OtherActor))
+	{
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(
+				-1,
+				5.0f, 
+				FColor::Red,
+				FString::Printf(TEXT("Boat overlapped: %s"), *Boat->GetName()));
+		}
+		Boat->Destroy();
+	}
 }
 
 void APirateShip::boatMove()
