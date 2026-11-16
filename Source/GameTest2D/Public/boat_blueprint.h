@@ -80,7 +80,7 @@ public:
 	
 	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
-	void HandleBoatMove(AC_PortBase* port);
+	void HandleBoatMove(AC_PortBase* port, bool bAvoidStorm);
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;

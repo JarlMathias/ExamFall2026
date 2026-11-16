@@ -168,15 +168,18 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 }
 
-void Aboat_blueprint::HandleBoatMove(AC_PortBase* port)
+void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
 	CurrentPort = port;
 	
 	FVector boatPos = port->GetTransform().GetLocation();
+	int32 goalX = boatPos.X;
+	int32 goalY = boatPos.Y;
 	
-	boatDirections(0,GameInstance->Map, boatPos.X, boatPos.Y);
+	if (bAvoidStorm) boatDirections(1,GameInstance->NotStormMap, goalX, goalY);
+	else boatDirections(1,GameInstance->Map, goalX, goalY);
 }
 
 // Called to bind functionality to input

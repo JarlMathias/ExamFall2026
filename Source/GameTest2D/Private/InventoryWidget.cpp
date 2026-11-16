@@ -117,7 +117,6 @@ void UInventoryWidget::OnCloseClicked()
 
 void UInventoryWidget::OnTravelClicked()
 {
-	FVector pos = Port->GetTransform().GetLocation();
 	Aboat_blueprint* boat = nullptr;
 	TArray<AActor*> FoundActors;
 
@@ -138,7 +137,7 @@ void UInventoryWidget::OnTravelClicked()
 		}
 	}
 	
-	boat->HandleBoatMove(pos.X, pos.Y, false);
+	boat->HandleBoatMove(Port, false);
 	
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
