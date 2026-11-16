@@ -21,13 +21,11 @@ void Skill::ActivateSkill()
 
 void Skill::IncreaseSpeed()
 {
-	SpeedIncreaseValue = 15;
 	GI->GlobalBoatSpeed -= SpeedIncreaseValue;
 }
 
 void Skill::IncreaseCapacity()
 {
-	CapacityIncreaseValue = 5;
 	GI->GlobalBoatCapacity += CapacityIncreaseValue;
 }
 

@@ -76,7 +76,7 @@ FSkillTreeNode* USkillTree::AddSkill(
 
 bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 {
-	if (!Node)
+	if (!Node || Node->bUnlocked)
 	{
 		return false;
 	}
@@ -86,7 +86,7 @@ bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 		return false;
 	}
 
-	Node->bUnlocked = true;
+	Node->UnlockSkill();
 
 	return true;
 }
