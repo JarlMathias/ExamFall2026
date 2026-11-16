@@ -40,7 +40,7 @@ void APirateShip::Tick(float DeltaTime)
 void APirateShip::HandleBoatMove()
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());	
-	std::vector<std::vector<int>> Grid = GameInstance->Map;
+	std::vector<std::vector<int>> Grid = GameInstance->NotStormMap;
 	
 	// Gets the boats position, and make sure they are natural/whole numbers
 	FVector actorLocation = GetActorLocation();
@@ -70,11 +70,11 @@ void APirateShip::HandleBoatMove()
 		}
 	}
 	
-	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, Grid.size());
-	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, Grid[0].size());
+	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, Grid.size()-1);
+	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, Grid[0].size()-1);
 	
-	int xGoal = FMath::Clamp(floor(boatLocation.X/100), 0, Grid.size());
-	int yGoal = FMath::Clamp(floor(boatLocation.Y/100), 0, Grid[0].size());
+	int xGoal = FMath::Clamp(floor(boatLocation.X/100), 0, Grid.size()-1);
+	int yGoal = FMath::Clamp(floor(boatLocation.Y/100), 0, Grid[0].size()-1);
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};

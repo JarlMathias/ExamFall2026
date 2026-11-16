@@ -89,11 +89,11 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
 	FVector actorLocation{GetActorLocation()};
-	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
-	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
+	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size()-1);
+	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size()-1);
 	
-	int xGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid.size());
-	int yGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid[0].size());
+	int xGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid.size()-1);
+	int yGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid[0].size()-1);
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
