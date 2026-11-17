@@ -81,11 +81,12 @@ void AWorldGenerator::EventFunction()
 		mapName = "maps/DefaultMap.csv"; 
 		notStormMapName = "maps/DefaultMap.csv";
 		bIsEventActive = false;
-		eventTime = FMath::RandRange(100, 200);
+		eventTime = FMath::RandRange(1, 2);
 	}
 	else
 	{
-		int random = FMath::RandRange(1, 3);
+		int random = 1;
+		//random=FMath::RandRange(1, 3);
 		
 		if (random == 1) {mapName = "maps/StormOneAble.csv"; notStormMapName = "maps/StormOneNon.csv";}
 		//if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}

@@ -134,12 +134,14 @@ void UInventory::Sort(FItemComparator Comparator)
 void UInventory::HalfAllItems()
 {
 	for (FItem& Item : Items)
-		{
-			if (Item.ItemData)
-			{
-				Item.Amount /= 2;
-			}
-		}
+	{
+     	if (Item.ItemData)
+     	{
+     		RemoveItem(Item, Item.Amount / 2);
+     	}
+    }
+	
+	OnInventoryChanged.Broadcast();
 }
 
 void UInventory::ShowAllItems()
