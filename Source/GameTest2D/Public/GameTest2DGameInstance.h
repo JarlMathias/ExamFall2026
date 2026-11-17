@@ -16,7 +16,7 @@ class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 public:
 	virtual void Init() override;
 
-	UPROPERTY()
+	UPROPERTY(BlueprintReadOnly, Category = "SkillTree")
 	TObjectPtr<USkillTree> SkillTree;
 	
 	// Stores the current sell-price multiplier for each item.
