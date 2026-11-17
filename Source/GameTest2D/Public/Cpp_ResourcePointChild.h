@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "C_PortBase.h"
 #include "Item.h"
+#include "TimerManager.h"
 #include "Components/TimelineComponent.h"
 #include "Cpp_ResourcePointChild.generated.h"
 
@@ -47,11 +48,7 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting", meta = (ClampMin = "1"))
 	int32 BoatCollectAmount = 1;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
-	UTimelineComponent* GatherTimeline;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
-	UTimelineComponent* CollectTimeline;
+
 	
 	UFUNCTION()
 	void OnGatherFinished();
@@ -59,4 +56,9 @@ protected:
 	UFUNCTION()
 	void OnCollectFinished();
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
+	FTimerHandle BoatCollectTimer;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
+	FTimerHandle GatherTimer;
 };

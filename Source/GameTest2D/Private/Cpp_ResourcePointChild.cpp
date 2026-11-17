@@ -1,5 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 
 #include "Cpp_ResourcePointChild.h"
 #include "Inventory.h"
@@ -10,9 +8,7 @@
 ACpp_ResourcePointChild::ACpp_ResourcePointChild()
 {
 
-	GatherTimeline = CreateDefaultSubobject<UTimelineComponent>(TEXT("GatherTimeline"));
-	CollectTimeline = CreateDefaultSubobject<UTimelineComponent>(TEXT("CollectTimeline"));
-	
+
 }
 
 void ACpp_ResourcePointChild::BeginPlay()
@@ -23,23 +19,24 @@ void ACpp_ResourcePointChild::BeginPlay()
 	//only one item per inventory
 	Inventory->MaxSize = 1;
 	
-	FOnTimelineEvent GatherFinished;
-	GatherFinished.BindDynamic(this, &ACpp_ResourcePointChild::OnGatherFinished);
-	GatherTimeline->SetTimelineFinishedFunc(GatherFinished);
-	GatherTimeline->SetTimelineLength(GatherInterval);
-	GatherTimeline->PlayFromStart();
 	
-	FOnTimelineEvent CollectFinished;
-	CollectFinished.BindDynamic(this, &ACpp_ResourcePointChild::OnCollectFinished);
-	CollectTimeline->SetTimelineFinishedFunc(CollectFinished);
-	CollectTimeline->SetTimelineLength(BoatCollectInterval);
-	CollectTimeline->PlayFromStart();
+	GetWorldTimerManager().SetTimer(
+		GatherTimer,
+		this,
+		&ACpp_ResourcePointChild::OnGatherFinished,
+		GatherInterval,
+		true);
+	
+	 GetWorldTimerManager().SetTimer(
+	 	BoatCollectTimer,
+		this,
+		&ACpp_ResourcePointChild::OnCollectFinished,
+		BoatCollectInterval,
+		true);
 }
 
 void ACpp_ResourcePointChild::OnGatherFinished()
 {
-	//restarts first so an early return doesn't stop the loop
-	GatherTimeline->PlayFromStart();
 	
 	if (!ResourceItem.ItemData) return;
 	
@@ -53,7 +50,6 @@ void ACpp_ResourcePointChild::OnGatherFinished()
 
 void ACpp_ResourcePointChild::OnCollectFinished()
 {
-	CollectTimeline->PlayFromStart();
 	if (!ResourceItem.ItemData) return;
 	int32 Stored = Inventory->GetItemAmount(ResourceItem.ItemData);
 	
@@ -65,7 +61,7 @@ void ACpp_ResourcePointChild::OnCollectFinished()
 	for (AActor* Actor : FoundBoats)
 	{
 		Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
-		//same "is there a boat here" question/Check
+		//"is there a boat here" question/Check
 		if (!Boat || Boat->CurrentPort != this || !Boat->atDestination) continue;
 
 		const int32 BoatSpace = Boat->Inventory->MaxSize - Boat->Inventory->GetTotalAmount();
@@ -80,6 +76,5 @@ void ACpp_ResourcePointChild::OnCollectFinished()
 			Stored -= Amount;
 		}
 	}
-	
 }
 
