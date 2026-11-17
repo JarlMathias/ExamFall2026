@@ -44,13 +44,13 @@ Aboat_blueprint::Aboat_blueprint()
 
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
-	
+	/*
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	if (GameInstance)
 	{
-		boatSpeed = GameInstance->GlobalBoatSpeed();
+		boatSpeed = GameInstance->GlobalBoatSpeed;
 	}
-	
+	*/
 }
 
 // Called when the game starts or when spawned

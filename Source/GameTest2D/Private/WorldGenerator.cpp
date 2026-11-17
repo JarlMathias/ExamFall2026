@@ -28,7 +28,7 @@ void AWorldGenerator::BeginPlay()
 	
 	bIsEventActive = false;
 	
-	eventTime = FMath::RandRange(100, 200);
+	eventTime = FMath::RandRange(1, 2);
 	 
 	GetWorldTimerManager().SetTimer(
 		delay,
@@ -91,7 +91,7 @@ void AWorldGenerator::EventFunction()
 		//if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
 		//if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
 		bIsEventActive = true;
-		eventTime = 10.0f;
+		eventTime = 1000.0f;
 	}
 	
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
