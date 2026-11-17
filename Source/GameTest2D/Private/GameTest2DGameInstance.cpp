@@ -1,6 +1,7 @@
 ﻿#include "GameTest2DGameInstance.h"
 #include "SkillTree.h"
 
+
 void UGameTest2DGameInstance::Init()
 {
 	Super::Init();
@@ -40,4 +41,67 @@ void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName
 {
 	Map = Maps().inCSV(mapName);
 	NotStormMap = Maps().inCSV(notStormMapName);
+}
+
+void UGameTest2DGameInstance::UpdateBoatSpeed()
+{
+		GEngine->AddOnScreenDebugMessage(
+		-1,
+		2.0f,
+		FColor::Green,
+		"Run BoatSpeed"
+	);
+	TArray<AActor*> FoundActors;
+	
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+		);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+		if (FoundBoat)
+		{
+			GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			FoundBoat->GetName()
+			);
+			FoundBoat->boatSpeed = GlobalBoatSpeed;
+		}
+	}
+}
+
+void UGameTest2DGameInstance::UpdateBoatCapacity()
+{GEngine->AddOnScreenDebugMessage(
+		-1,
+		2.0f,
+		FColor::Green,
+		"Run BoatCapacity"
+	);
+	TArray<AActor*> FoundActors;
+	
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+		);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+		if (FoundBoat)
+		{
+			GEngine->AddOnScreenDebugMessage(
+			-1,
+			2.0f,
+			FColor::Green,
+			FoundBoat->GetName()
+			);
+			FoundBoat->Inventory->MaxSize = GlobalBoatCapacity;
+		}
+	}	
 }

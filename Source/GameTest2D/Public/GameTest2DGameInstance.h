@@ -2,6 +2,9 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Inventory.h"
+#include "boat_blueprint.h"
+#include "Kismet/GameplayStatics.h"
 #include "Maps.h"
 #include "vector"
 #include "GameTest2DGameInstance.generated.h"
@@ -44,4 +47,9 @@ public:
 	
 	UFUNCTION()
 	void changeMap(FString mapName, FString notStormMapName);
+	
+	void UpdateBoatSpeed();
+	
+	void UpdateBoatCapacity();
 };
+
