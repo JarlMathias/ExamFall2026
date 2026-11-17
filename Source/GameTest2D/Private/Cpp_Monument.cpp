@@ -8,6 +8,7 @@
 #include "GameTest2DGameInstance.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
+#include "Serialization/BulkDataRegistry.h"
 
 // Sets default values
 ACpp_Monument::ACpp_Monument()
@@ -61,6 +62,8 @@ void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey But
 	
 	GI->Gold -= MonumentPrice;
 	MonumentState = EMonumentState::Building;
+	SetActorTickEnabled(true);
+	
 	
 	//Win when build timer is done
 	GetWorldTimerManager().SetTimer(
@@ -75,6 +78,9 @@ void ACpp_Monument::FinishedBuilding()
 {
 	MonumentState = EMonumentState::Built;
 	ShowEndScreen(true);
+	
+	SetActorTickEnabled(false);
+	MonumentMesh->SetRelativeScale3D(FVector::OneVector);
 }
 	
 float ACpp_Monument::GetBuildProgress() const
@@ -126,6 +132,10 @@ void ACpp_Monument::ShowEndScreen(bool bWon)
 void ACpp_Monument::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	if (MonumentState == EMonumentState::Building)
+	{
+		const float BuildProgress = FMath::Max(GetBuildProgress(), 0.5f);
+		MonumentMesh->SetRelativeScale3D(FVector(1.f, 1.f, BuildProgress));
+	}
 }
 
