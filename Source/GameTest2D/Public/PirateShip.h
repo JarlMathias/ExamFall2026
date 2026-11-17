@@ -23,6 +23,7 @@ protected:
 	virtual void BeginPlay() override;
 	
 	FTimerHandle PirateDeath;
+	FTimerHandle PirateWait;
 
 public:	
 	// Called every frame

@@ -116,7 +116,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
 		
 		FoundBoat->currentBoat = false;
-		FoundBoat->MeshComp->SetOverlayColor(FColor::White);
+		FoundBoat->MeshComp->SetOverlayMaterial(nullptr);
 	}
 	
 	GEngine->AddOnScreenDebugMessage(
@@ -127,7 +127,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		);
 	
 	currentBoat = true;
-	MeshComp->SetOverlayColor(FColor::Red);
+	MeshComp->SetOverlayMaterial(OverlayMaterial);
 	
 	FVector currentPos = GetActorLocation();
 	FVector portPos = FVector(0,0,0);

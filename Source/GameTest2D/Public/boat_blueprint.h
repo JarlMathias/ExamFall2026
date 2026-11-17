@@ -70,6 +70,9 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
 	
+	UPROPERTY(EditAnywhere, Category="Components")
+	UMaterialInterface* OverlayMaterial;
+	
 	//On Click collision to select box
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	UBoxComponent* BoxCollision;

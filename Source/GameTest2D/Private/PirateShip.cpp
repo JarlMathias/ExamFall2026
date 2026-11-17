@@ -174,6 +174,13 @@ void APirateShip::boatMove()
 	{
 		if (CurrentDirectionIndex <= 2)
 		{
+			GetWorldTimerManager().SetTimer(
+				PirateWait,
+				this,
+				&APirateShip::HandleBoatMove,
+				5.f,
+				false
+			);
 			return;
 		}
 		else
