@@ -1,5 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 
 #include "Cpp_ResourcePointChild.h"
 #include "Inventory.h"
@@ -65,7 +63,7 @@ void ACpp_ResourcePointChild::OnCollectFinished()
 	for (AActor* Actor : FoundBoats)
 	{
 		Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
-		//same "is there a boat here" question/Check
+		//"is there a boat here" question/Check
 		if (!Boat || Boat->CurrentPort != this || !Boat->atDestination) continue;
 
 		const int32 BoatSpace = Boat->Inventory->MaxSize - Boat->Inventory->GetTotalAmount();
@@ -80,6 +78,5 @@ void ACpp_ResourcePointChild::OnCollectFinished()
 			Stored -= Amount;
 		}
 	}
-	
 }
 
