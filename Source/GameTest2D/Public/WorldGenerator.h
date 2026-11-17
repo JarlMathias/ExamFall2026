@@ -7,8 +7,6 @@
 #include "TimerManager.h"
 #include "GameFramework/Actor.h"
 #include "MapTiles.h"
-#include "components/TimelineComponent.h"
-#include "TimerManager.h"
 #include "WorldGenerator.generated.h"
 
 

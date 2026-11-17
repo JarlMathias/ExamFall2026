@@ -53,6 +53,9 @@ public:
 	
 	void Sort(FItemComparator Comparator);
 	
+	UFUNCTION()
+	void HalfAllItems();
+	
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Inventory")
 	TArray<FItem> Items;

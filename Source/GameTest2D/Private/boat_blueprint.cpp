@@ -3,10 +3,9 @@
 
 #include "boat_blueprint.h"
 #include <vector>
-#include <queue>
+#include "WorldGenerator.h"
 #include "TimerManager.h"
 #include <limits>
-#include <stdexcept>
 #include <Maps.h>
 #include "C_PortBase.h"
 #include "Kismet/GameplayStatics.h"
@@ -89,6 +88,26 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	
 	currentBoat = true;
 	MeshComp->SetOverlayColor(FColor::Red);
+	
+	FVector currentPos = GetActorLocation();
+	FVector portPos = FVector(0,0,0);
+	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPort);
+	if (Port)
+	{
+		portPos = Port->GetActorLocation();
+	}
+	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+			UGameplayStatics::GetActorOfClass(
+			GetWorld(),
+			AWorldGenerator::StaticClass()));
+	if (FoundWorldGen)
+	{
+		FoundWorldGen->RemoveOverlay();
+		if (Port)
+		{
+			FoundWorldGen->PathVisulization(currentPos.X, currentPos.Y, portPos.X, portPos.Y);
+		}
+	}
 }
 
 // Sets how long the path is and runs the move function
@@ -162,8 +181,10 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 	int TileType = Grid[row][col]; //Need to change the grid to the global map grid
 	
-	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
-	if (TileType == 1000){}
+	if (TileType == 6)
+	{
+		Inventory->HalfAllItems();
+	}// Input of tile number, and tile effect (storm/pirate)
 	
 }
 

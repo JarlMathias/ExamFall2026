@@ -1,4 +1,5 @@
 ﻿#include "GameTest2DGameInstance.h"
+#include "PirateShip.h"
 #include "SkillTree.h"
 
 void UGameTest2DGameInstance::Init()
@@ -41,4 +42,28 @@ void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName
 {
 	Map = Maps().inCSV(mapName);
 	NotStormMap = Maps().inCSV(notStormMapName);
+}
+
+void UGameTest2DGameInstance::GoldUpdate()
+{
+	if (Gold > 1000*PiratesSpawned)
+	{
+		APirateShip* Pirate = GetWorld()->SpawnActor<APirateShip>(
+			PirateShipClass, 
+			FVector(0, 0, 0), 
+			FRotator(0, 0, 0)
+			);
+		
+		Pirate->OnSpawn();
+		PiratesSpawned++;
+	}
+}
+
+void UGameTest2DGameInstance::SpawnBoat()
+{
+	Aboat_blueprint* boat = GetWorld()->SpawnActor<Aboat_blueprint>(
+			BoatClass, 
+			FVector(0, 0, 0), 
+			FRotator(0, 0, 0)
+			);
 }

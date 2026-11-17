@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "vector"
+#include "TimerManager.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/Actor.h"
 #include "PirateShip.generated.h"
@@ -20,6 +21,8 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	
+	FTimerHandle PirateDeath;
 
 public:	
 	// Called every frame
@@ -55,5 +58,12 @@ public:
 	void HandleBoatMove();
 	
 	int CurrentDirectionIndex = 0;
-
+	
+	UFUNCTION()
+	void OnSpawn();
+	
+	UFUNCTION()
+	void PirateDeathTimer();
+	
+	float deathTime = 100.f;
 };

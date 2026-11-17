@@ -3,9 +3,12 @@
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
 #include "Maps.h"
+#include "boat_blueprint.h"
+#include "PirateShip.h"
 #include "vector"
 #include "GameTest2DGameInstance.generated.h"
 
+class Aboat_blueprint;
 class USkillTree;
 
 UCLASS()
@@ -44,4 +47,14 @@ public:
 	
 	UFUNCTION()
 	void changeMap(FString mapName, FString notStormMapName);
+	
+	UFUNCTION()
+	void GoldUpdate();
+	TSubclassOf<APirateShip> PirateShipClass;
+	int PiratesSpawned = 1;
+	
+	void SpawnBoat();
+	
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<Aboat_blueprint> BoatClass;
 };

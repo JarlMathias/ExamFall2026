@@ -131,6 +131,17 @@ void UInventory::Sort(FItemComparator Comparator)
 	QuickSortArray(Items, 0, Items.Num() - 1, Comparator);
 }
 
+void UInventory::HalfAllItems()
+{
+	for (FItem& Item : Items)
+		{
+			if (Item.ItemData)
+			{
+				Item.Amount /= 2;
+			}
+		}
+}
+
 void UInventory::ShowAllItems()
 {
 	for (const FItem& Item : Items)

@@ -85,12 +85,6 @@ public:
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
 	
-	//Debug, delete when finished
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
-	int setInEditiorGoalY = 2900;
-	UPROPERTY(EditAnywhere, meta = (ClampMin = "0", ClampMax = "4899"))
-	int setInEditiorGoalX = 2900;
-	
 	//Might be needed for the skill tree, is used in the moveComponentTo function "SMALLER IS FASTER"
 	UPROPERTY(EditAnywhere)
 	float boatSpeed = 1.f;

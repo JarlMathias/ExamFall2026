@@ -1,5 +1,4 @@
 ﻿#include "InventoryWidget.h"
-
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
@@ -52,11 +51,14 @@ void UInventoryWidget::NativeConstruct()
 	for (AActor* Actor : FoundActors)
 	{
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
-
-		if (FoundBoat && FoundBoat->currentBoat)
+		
+		if (FoundBoat)
 		{
-			boat = FoundBoat;
-			break;
+			FoundBoat->CurrentPort = Port;
+			if (FoundBoat->currentBoat)
+			{
+				boat = FoundBoat;
+			}
 		}
 	}
 	
@@ -70,6 +72,7 @@ void UInventoryWidget::NativeConstruct()
 				);
 	if (FoundWorldGen)
 	{
+		FoundWorldGen->RemoveOverlay();
 		FoundWorldGen->PathVisulization(boatPos.X, boatPos.Y, portPos.X, portPos.Y);
 	}
 }

@@ -3,6 +3,8 @@
 
 #include "PirateShip.h"
 
+#include <memory>
+
 #include "boat_blueprint.h"
 #include "GameMapsSettings.h"
 #include "GameTest2DGameInstance.h"
@@ -101,6 +103,24 @@ void APirateShip::HandleBoatMove()
 	boatMove();
 }
 
+void APirateShip::OnSpawn()
+{
+	HandleBoatMove();
+	
+	GetWorldTimerManager().SetTimer(
+		PirateDeath,
+		this,
+		&APirateShip::PirateDeathTimer,
+		deathTime,
+		false
+	);
+}
+
+void APirateShip::PirateDeathTimer()
+{
+	Destroy();
+}
+
 void APirateShip::PirateKill(
 	UPrimitiveComponent* OverlappedComponent, 
 	AActor* OtherActor,
@@ -131,6 +151,14 @@ void APirateShip::PirateKill(
 				FString::Printf(TEXT("Boat overlapped: %s"), *Boat->GetName()));
 		}
 		Boat->Destroy();
+		
+		GetWorldTimerManager().SetTimer(
+			PirateDeath,
+			this,
+			&APirateShip::PirateDeathTimer,
+			deathTime,
+			false
+		);
 	}
 }
 
