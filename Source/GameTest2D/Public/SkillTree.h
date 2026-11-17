@@ -26,6 +26,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "SkillTree")
 	bool FindNodeByID(FName SkillID, bool& bUnlocked);
+	
+	UFUNCTION(BlueprintCallable, Category = "SkillTree")
+	bool UnlockSkillByID(FName SkillID);
 
 private:
 
