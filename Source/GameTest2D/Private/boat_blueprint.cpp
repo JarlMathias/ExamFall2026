@@ -44,6 +44,13 @@ Aboat_blueprint::Aboat_blueprint()
 
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
+	
+	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	if (GameInstance)
+	{
+		boatSpeed = GameInstance->GlobalBoatSpeed();
+	}
+	
 }
 
 // Called when the game starts or when spawned
@@ -91,14 +98,13 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		Widgetclass
 	);
 	
-	WidgetInstance->SetBoat(this);
     WidgetInstance->SetBoatName(boatName);
+	WidgetInstance->SetBoat(this);
     WidgetInstance->AddToViewport();
 	
     CurrentlyOpenWidget = WidgetInstance;
 	
 	TArray<AActor*> FoundActors;
-	
 	UGameplayStatics::GetAllActorsOfClass(
 		GetWorld(),
 		Aboat_blueprint::StaticClass(),

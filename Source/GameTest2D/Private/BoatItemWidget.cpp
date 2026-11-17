@@ -61,6 +61,7 @@ void UBoatItemWidget::OnSellButtonClicked()
 	
 	GI->Gold += Boat->GetSellValue(Item);
 	Boat->Inventory->RemoveItem(Item, 1);
+	GI->GoldUpdate();
 }
 
 void UBoatItemWidget::SetItem(FItem InItem)

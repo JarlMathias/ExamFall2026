@@ -50,7 +50,7 @@ void UGameTest2DGameInstance::GoldUpdate()
 	{
 		APirateShip* Pirate = GetWorld()->SpawnActor<APirateShip>(
 			PirateShipClass, 
-			FVector(0, 0, 0), 
+			FVector(0, 0, 100), 
 			FRotator(0, 0, 0)
 			);
 		
