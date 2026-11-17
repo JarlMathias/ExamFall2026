@@ -11,6 +11,7 @@
 #include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
 
+class UBoatWidget;
 class UInventory;
 
 UCLASS()
@@ -39,9 +40,17 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Set in editor")
 	bool currentBoat = false;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boat")
+	FString boatName;
+	
 	// Inventory
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
 	TObjectPtr<UInventory> Inventory = nullptr;
+	
+	virtual int32 GetSellValue(const FItem& Item) const
+	{
+		return Item.ItemData ? Item.ItemData->BaseSellValue : 0;
+	}
 	
 	// Port destination reference
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
@@ -91,4 +100,16 @@ public:
 	
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
+	EItemSortType SortType = EItemSortType::Amount;
+	
+	// Which widget to open when the port is clicked (set to WBP_Port in the Blueprint)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
+	TSubclassOf<UBoatWidget> Widgetclass;
+	
+	UPROPERTY(Transient)
+	TObjectPtr<UBoatWidget> WidgetInstance = nullptr;
+	
+	static TWeakObjectPtr<UUserWidget> CurrentlyOpenWidget;
 };

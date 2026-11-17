@@ -1,6 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "boat_blueprint.h"
 #include <vector>
 #include "WorldGenerator.h"
@@ -12,7 +9,10 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
 #include "Inventory.h"
+#include "Blueprint/UserWidget.h"
+#include "BoatWidget.h"
 
+TWeakObjectPtr<UUserWidget> Aboat_blueprint::CurrentlyOpenWidget;
 
 // Sets default values
 Aboat_blueprint::Aboat_blueprint()
@@ -62,6 +62,40 @@ void Aboat_blueprint::Tick(float DeltaTime)
 
 void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
+	
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
+	{
+		CurrentlyOpenWidget->RemoveFromParent();
+	}
+
+	CurrentlyOpenWidget.Reset();
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+	WidgetInstance = CreateWidget<UBoatWidget>(
+		PC,
+		Widgetclass
+	);
+	
+	WidgetInstance->SetBoat(this);
+    WidgetInstance->SetBoatName(boatName);
+    WidgetInstance->AddToViewport();
+	
+    CurrentlyOpenWidget = WidgetInstance;
 	
 	TArray<AActor*> FoundActors;
 	
