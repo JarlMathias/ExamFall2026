@@ -16,6 +16,7 @@ USkillTree::~USkillTree()
 	AllNodes.Empty();
 }
 
+
 void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 {
 	if (Root != nullptr)
@@ -32,16 +33,36 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	Skill Movement1(GI);
 	Movement1.SkillID = "MovementSpeed1";
 	Movement1.Type = "Speed";
-	Movement1.SpeedIncreaseValue = 0.1f;
-	
+	Movement1.SpeedIncreaseValue = 0.3f;
+
+	Skill Movement2(GI);
+	Movement2.SkillID = "MovementSpeed2";
+	Movement2.Type = "Speed";
+	Movement2.SpeedIncreaseValue = 0.5f;
+
+	Skill Capacity1(GI);
+	Capacity1.SkillID = "CarryingCapacity1";
+	Capacity1.Type = "Capacity";
+	Capacity1.CapacityIncreaseValue = 5;
+
+	Skill Capacity2(GI);
+	Capacity2.SkillID = "CarryingCapacity2";
+	Capacity2.Type = "Capacity";
+	Capacity2.CapacityIncreaseValue = 5;
+
 	// Build tree
 	FSkillTreeNode* BoatNode = AddSkill(Boat, nullptr);
 
 	FSkillTreeNode* MovementSpeed1 = AddSkill(Movement1, BoatNode);
-	
+	AddSkill(Movement2, MovementSpeed1);
+
+	FSkillTreeNode* CapacityNode1 = AddSkill(Capacity1, BoatNode);
+	AddSkill(Capacity2, CapacityNode1);
+
 	// Player starts with Boat unlocked
 	UnlockSkill(BoatNode);
 }
+
 
 FSkillTreeNode* USkillTree::GetRoot() const
 {
@@ -76,7 +97,7 @@ FSkillTreeNode* USkillTree::AddSkill(
 
 bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 {
-	if (!Node)
+	if (!Node || Node->bUnlocked)
 	{
 		return false;
 	}
@@ -86,7 +107,37 @@ bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 		return false;
 	}
 
-	Node->bUnlocked = true;
+	Node->UnlockSkill();
 
 	return true;
+}
+
+// Finds skillID with similar widget SkillId
+bool USkillTree::FindNodeByID(FName SkillID, bool& bUnlocked)
+{
+	for (FSkillTreeNode* Node : AllNodes)
+	{
+		if (Node && Node->SkillData.SkillID == SkillID)
+		{
+			bUnlocked = Node->bUnlocked;
+			return true;
+		}
+	}
+
+	return false;
+}
+
+// Used by widget when pressed
+
+bool USkillTree::UnlockSkillByID(FName SkillID)
+{
+	for (FSkillTreeNode* Node : AllNodes)
+	{
+		if (Node && Node->SkillData.SkillID == SkillID)
+		{
+			return UnlockSkill(Node);
+		}
+	}
+
+	return false;
 }
