@@ -33,12 +33,12 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	Skill Movement1(GI);
 	Movement1.SkillID = "MovementSpeed1";
 	Movement1.Type = "Speed";
-	Movement1.SpeedIncreaseValue = 0.1f;
+	Movement1.SpeedIncreaseValue = 0.3f;
 
 	Skill Movement2(GI);
 	Movement2.SkillID = "MovementSpeed2";
 	Movement2.Type = "Speed";
-	Movement2.SpeedIncreaseValue = 0.1f;
+	Movement2.SpeedIncreaseValue = 0.5f;
 
 	Skill Capacity1(GI);
 	Capacity1.SkillID = "CarryingCapacity1";

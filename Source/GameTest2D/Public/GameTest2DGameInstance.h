@@ -10,7 +10,7 @@ class USkillTree;
 
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
-{
+{	
 	GENERATED_BODY()
 
 public:
