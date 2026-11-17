@@ -34,6 +34,21 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	Movement1.Type = "Speed";
 	Movement1.SpeedIncreaseValue = 0.1f;
 	
+	Skill Movement2(GI);
+	Movement1.SkillID = "MovementSpeed2";
+	Movement1.Type = "Speed";
+	Movement1.SpeedIncreaseValue = 0.1f;
+	
+	Skill Capacity1(GI);
+	Movement1.SkillID = "CarryingCapacity1";
+	Movement1.Type = "Capacity";
+	Movement1.CapacityIncreaseValue = 5;
+	
+	Skill Capacity2(GI);
+	Movement1.SkillID = "CarryingCapacity2";
+	Movement1.Type = "Capacity";
+	Movement1.CapacityIncreaseValue = 5;
+	
 	// Build tree
 	FSkillTreeNode* BoatNode = AddSkill(Boat, nullptr);
 
@@ -89,4 +104,18 @@ bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 	Node->UnlockSkill();
 
 	return true;
+}
+
+bool USkillTree::FindNodeByID(FName SkillID, bool& bUnlocked)
+{
+	for (FSkillTreeNode* Node : AllNodes)
+	{
+		if (Node && Node->SkillData.SkillID == SkillID)
+		{
+			bUnlocked = Node->bUnlocked;
+			return true;
+		}
+	}
+
+	return false;
 }
