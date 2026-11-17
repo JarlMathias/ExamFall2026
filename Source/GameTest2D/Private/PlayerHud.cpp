@@ -7,7 +7,7 @@
 
 
 
-void UCpp_PlayerHUDWidget::SetGold(int32 NewGold)
+void UPlayerHud::SetGold(int32 NewGold)
 {
 	if (GoldText)
 	{
@@ -17,7 +17,7 @@ void UCpp_PlayerHUDWidget::SetGold(int32 NewGold)
 
 
 
-void UCpp_PlayerHUDWidget::SetBoatCount(int32 NewBoatCount)
+void UPlayerHud::SetBoatCount(int32 NewBoatCount)
 {
 	if (BoatCountText)
 	{
@@ -25,7 +25,7 @@ void UCpp_PlayerHUDWidget::SetBoatCount(int32 NewBoatCount)
 	}
 }
 
-void UCpp_PlayerHUDWidget::SetBoatSpeed(float NewBoatSpeed)
+void UPlayerHud::SetBoatSpeed(float NewBoatSpeed)
 {
 	if (BoatSpeedText)
 	{
@@ -33,7 +33,7 @@ void UCpp_PlayerHUDWidget::SetBoatSpeed(float NewBoatSpeed)
 	}
 }
 
-void UCpp_PlayerHUDWidget::SetBoatSpeedText(const FString& NewBoatSpeedText)
+void UPlayerHud::SetBoatSpeedText(const FString& NewBoatSpeedText)
 {
 	if (BoatSpeedText)
 	{

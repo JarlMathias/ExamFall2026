@@ -50,7 +50,7 @@ void ACpp_HUDInitilizer::BeginPlay()
 		
 	}
 	
-	PlayerHUD = CreateWidget<UCpp_PlayerHUDWidget>(
+	PlayerHUD = CreateWidget<UPlayerHud>(
 	PlayerController,
 	PlayerHUDClass);
 	

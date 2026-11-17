@@ -13,7 +13,7 @@
 class UTextBlock;
 
 UCLASS()
-class GAMETEST2D_API UCpp_PlayerHUDWidget : public UUserWidget
+class GAMETEST2D_API UPlayerHud : public UUserWidget
 {
 	GENERATED_BODY()
 	

@@ -5,7 +5,7 @@
 #include "GameFramework/Actor.h"
 #include "Cpp_HUDInitilizer.generated.h"
 
-class UCpp_PlayerHUDWidget;
+class UPlayerHud;
 
 UCLASS()
 class GAMETEST2D_API ACpp_HUDInitilizer : public AActor
@@ -21,9 +21,9 @@ protected:
 	virtual void BeginPlay() override;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD")
-	TSubclassOf<UCpp_PlayerHUDWidget> PlayerHUDClass;
+	TSubclassOf<UPlayerHud> PlayerHUDClass;
 
 	UPROPERTY(Transient)
-	TObjectPtr<UCpp_PlayerHUDWidget> PlayerHUD;
+	TObjectPtr<UPlayerHud> PlayerHUD;
 	
 };
