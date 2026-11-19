@@ -46,6 +46,15 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Inventory")
 	TObjectPtr<UInventory> Inventory = nullptr;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
+	float DriftwoodSellMultiplier = 1.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
+	float TunaSellMultiplier = 1.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
+	float PearlSellMultiplier = 1.0f;
 
 	virtual int32 GetItemPrice(const FItem& Item) const
 	{

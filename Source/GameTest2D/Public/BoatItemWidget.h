@@ -3,6 +3,7 @@
 #include "Blueprint/UserWidget.h"
 #include "BoatItemWidget.generated.h"
 
+class UBoatWidget;
 class Aboat_blueprint;
 class AC_PortBase;
 class UButton;
@@ -39,6 +40,9 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "References")
 	TObjectPtr<Aboat_blueprint> Boat = nullptr;
+	
+	UPROPERTY()
+	float ItemPrice;
 	
 public:
 	void SetItem(FItem InItem);
