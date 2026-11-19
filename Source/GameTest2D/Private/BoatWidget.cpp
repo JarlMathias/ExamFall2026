@@ -95,3 +95,8 @@ void UBoatWidget::SetBoatName(FString InBoatName)
 {
 	BoatName = InBoatName;
 }
+
+void UBoatWidget::Refresh()
+{
+	RefreshInventory();
+}

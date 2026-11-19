@@ -45,4 +45,5 @@ protected:
 public:
 	void SetBoat(Aboat_blueprint* InBoat);
 	void SetBoatName(FString InBoatName);
+	void Refresh();
 };

@@ -1,4 +1,7 @@
 #include "C_PortBase.h"
+
+#include "BoatWidget.h"
+#include "boat_blueprint.h"
 #include "Inventory.h"
 #include "InventoryWidget.h"
 #include "Components/BoxComponent.h"
@@ -6,6 +9,7 @@
 #include "Blueprint/UserWidget.h"
 #include "GameFramework/PlayerController.h"
 #include "QuickSort.h"
+#include "Kismet/GameplayStatics.h"
 
 // Static variables have to be defined once in a .cpp file, starts with no widget open
 TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
@@ -117,4 +121,16 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
     WidgetInstance->AddToViewport();
 
     CurrentlyOpenWidget = WidgetInstance;
+	
+	if (Aboat_blueprint::CurrentlyOpenWidget.IsValid())
+	{
+		UBoatWidget* Widget = Cast<UBoatWidget>(
+			Aboat_blueprint::CurrentlyOpenWidget.Get()
+		);
+
+		if (Widget)
+		{
+			Widget->Refresh();
+		}
+	}
 }

@@ -12,7 +12,20 @@ void UBoatItemWidget::NativeConstruct()
 	
 	if (TextPrice)
 	{
-		int32 ItemPrice = Boat->GetSellValue(Item);
+		ItemPrice = static_cast<float>(Boat->GetSellValue(Item));
+		
+		if (Item.ItemData->ItemID == "Driftwood")
+		{
+			ItemPrice *= Boat->CurrentPort->DriftwoodSellMultiplier;
+		}
+		else if (Item.ItemData->ItemID == "Tuna")
+		{
+			ItemPrice *= Boat->CurrentPort->TunaSellMultiplier;
+		}
+		else if (Item.ItemData->ItemID == "Pearl")
+		{
+			ItemPrice *= Boat->CurrentPort->PearlSellMultiplier;
+		}
 		
 		TextPrice->SetText(
 			FText::Format(
@@ -59,7 +72,7 @@ void UBoatItemWidget::OnSellButtonClicked()
 	
 	if (!Boat->atDestination || !Boat->currentBoat) return;
 	
-	GI->Gold += Boat->GetSellValue(Item);
+	GI->Gold += ItemPrice;
 	Boat->Inventory->RemoveItem(Item, 1);
 	GI->GoldUpdate();
 }
