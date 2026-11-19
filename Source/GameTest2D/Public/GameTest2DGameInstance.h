@@ -42,7 +42,10 @@ public:
 	std::vector<std::vector<int>> NotStormMap;
 	
 	// Global gold
+	UPROPERTY(BlueprintReadWrite)
 	int32 Gold;
+	
+	
 	
 	float GlobalBoatSpeed = 1.0f;
 	
@@ -56,6 +59,7 @@ public:
 	TSubclassOf<APirateShip> PirateShipClass;
 	int PiratesSpawned = 1;
 	
+	UFUNCTION(BlueprintCallable)
 	void SpawnBoat();
 	
 	UPROPERTY(EditAnywhere)
@@ -64,5 +68,11 @@ public:
 	void UpdateBoatSpeed();
 	
 	void UpdateBoatCapacity();
+	
+	UPROPERTY(BlueprintReadWrite)
+	TArray<Aboat_blueprint*> Boats;
+	
+	UPROPERTY(BlueprintReadWrite)
+	float CostPerBoat = 200;
 };
 

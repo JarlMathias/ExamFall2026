@@ -25,6 +25,12 @@ void UInventoryWidget::NativeConstruct()
 		TravelButton->OnClicked.AddDynamic(
 			this, &UInventoryWidget::OnTravelClicked);
 	}
+	
+	if (NotStormTravelButton)
+	{
+		NotStormTravelButton->OnClicked.AddDynamic(
+			this, &UInventoryWidget::OnTravelClicked);
+	}
 
 	if (WidgetTitle)
 	{
@@ -54,7 +60,7 @@ void UInventoryWidget::NativeConstruct()
 		
 		if (FoundBoat)
 		{
-			FoundBoat->CurrentPort = Port;
+			FoundBoat->CurrentPortForPath = Port;
 			if (FoundBoat->currentBoat)
 			{
 				boat = FoundBoat;
@@ -173,5 +179,40 @@ void UInventoryWidget::SetPort(AC_PortBase* InPort)
 void UInventoryWidget::SetPortName(FString InName)
 {
 	PortName = InName;
+}
+
+void UInventoryWidget::OnNotStormTravelClicked()
+{
+	Aboat_blueprint* boat = nullptr;
+	TArray<AActor*> FoundActors;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+
+		if (FoundBoat && FoundBoat->currentBoat)
+		{
+			boat = FoundBoat;
+			break;
+		}
+	}
+	
+	boat->HandleBoatMove(Port, true);
+	
+	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+		UGameplayStatics::GetActorOfClass(
+				GetWorld(),
+				AWorldGenerator::StaticClass())
+				);
+	if (FoundWorldGen)
+	{
+		FoundWorldGen->RemoveOverlay();
+	}
 }
 

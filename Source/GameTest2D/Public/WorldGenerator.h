@@ -40,8 +40,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Tiles")
 	TSubclassOf<AMapTiles> TileClass;
 	
-	UPROPERTY(EditAnywhere, Category="Apperance")
-	UMaterial* TileNegative;
 	
 	UPROPERTY(EditAnywhere, Category="Apperance")
 	UMaterial* TileOne;
@@ -55,8 +53,33 @@ public:
 	UPROPERTY(EditAnywhere, Category="Apperance")
 	UMaterial* StormTile;
 	
+	// Materials for the land
 	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* LandCenterTile;
+	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* LandCornerTile;
+	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* LandSideTile;
+	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* LandOppositeSidesTile;
+	UPROPERTY(EditAnywhere, Category="Apperance")
+	UMaterial* LandThreeSidesTile;
+	
+	// for the path visualisation overlay
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
 	UMaterialInterface* OverlayMaterial;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayStraightUpDown;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayStraightSide;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayTopRightCorner;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayBottomLeftCorner;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayBottomRightCorner;
+	UPROPERTY(EditAnywhere, Category="Overlay Paths")
+	UMaterialInterface* OverlayTopLeftCorner;
 	
 	UPROPERTY()
 	TArray<AMapTiles*> SpawnedTiles;

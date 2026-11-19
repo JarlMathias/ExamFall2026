@@ -131,7 +131,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	
 	FVector currentPos = GetActorLocation();
 	FVector portPos = FVector(0,0,0);
-	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPort);
+	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPortForPath);
 	if (Port)
 	{
 		portPos = Port->GetActorLocation();
@@ -163,12 +163,18 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
-	
+	if (inGrid[xStart][yStart] == -1)
+	{
+		return;
+	}
+	else
+	{
+		inDirections = Maps().aStar(inGrid, starts, goals);
+        	
+		CurrentDirectionIndex = iteration;// set the increment to 0
+		boatMove();
+	}
 	// run a* with a map, a start and an end
-	inDirections = Maps().aStar(inGrid, starts, goals);
-	
-	CurrentDirectionIndex = iteration;// set the increment to 0
-	boatMove();
 }
 
 void Aboat_blueprint::boatMove()

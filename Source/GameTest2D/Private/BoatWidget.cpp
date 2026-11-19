@@ -6,6 +6,8 @@
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
 #include "BoatItemWidget.h"
+#include "WorldGenerator.h"
+#include "Kismet/GameplayStatics.h"
 
 void UBoatWidget::NativeConstruct()
 {
@@ -39,6 +41,16 @@ void UBoatWidget::NativeDestruct()
 	{
 		Boat->Inventory->OnInventoryChanged.RemoveDynamic(
 			this, &UBoatWidget::RefreshInventory);
+	}
+	
+	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+		UGameplayStatics::GetActorOfClass(
+				GetWorld(),
+				AWorldGenerator::StaticClass())
+				);
+	if (FoundWorldGen)
+	{
+		FoundWorldGen->RemoveOverlay();
 	}
 }
 

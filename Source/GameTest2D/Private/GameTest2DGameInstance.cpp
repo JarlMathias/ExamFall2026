@@ -67,6 +67,8 @@ void UGameTest2DGameInstance::SpawnBoat()
 			FVector(0, 0, 0), 
 			FRotator(0, 0, 0)
 			);
+	
+	Boats.Add(boat);
 }
 
 void UGameTest2DGameInstance::UpdateBoatSpeed()

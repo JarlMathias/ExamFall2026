@@ -96,11 +96,30 @@ void APirateShip::HandleBoatMove()
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
 	
+	if (Grid[xStart][yStart] == -1)
+	{
+		PirateDeathTimer();
+		return;
+	}
+	else if (Grid[xGoal][yGoal] == -1)
+	{
+		GetWorldTimerManager().SetTimer(
+				PirateWait,
+				this,
+				&APirateShip::HandleBoatMove,
+				1.f,
+				false
+			);
+		return;
+	}
+	else
+	{
+		inDirections = Maps().aStar(Grid, starts, goals);
+		
+		CurrentDirectionIndex = 1;// set the increment to 0
+		boatMove();
+	}
 	// run a* with a map, a start and an end
-	inDirections = Maps().aStar(Grid, starts, goals);
-	
-	CurrentDirectionIndex = 1;// set the increment to 0
-	boatMove();
 }
 
 void APirateShip::OnSpawn()

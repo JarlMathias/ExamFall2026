@@ -57,6 +57,9 @@ public:
 	TObjectPtr<AC_PortBase> CurrentPort = nullptr;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
+    TObjectPtr<AC_PortBase> CurrentPortForPath = nullptr;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	bool atDestination = false;
 	
 	// Called every frame
@@ -96,6 +99,8 @@ public:
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
+	
+	int stormOnlyHitOnce = 0;
 	
 	//Might be needed for the skill tree, is used in the moveComponentTo function "SMALLER IS FASTER"
 	UPROPERTY(EditAnywhere)
