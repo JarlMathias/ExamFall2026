@@ -40,6 +40,8 @@ AC_PortBase::AC_PortBase()
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 	
+	// Change to what port inventory should be
+	Inventory->MaxSize = 100;
 }
 
 // Called when the game starts or when spawned
