@@ -16,15 +16,15 @@ void UBoatItemWidget::NativeConstruct()
 		
 		if (Item.ItemData->ItemID == "Driftwood")
 		{
-			ItemPrice *= Boat->CurrentPort->DriftwoodSellMultiplier;
+			ItemPrice *= Boat->CurrentPortForPath->DriftwoodSellMultiplier;
 		}
 		else if (Item.ItemData->ItemID == "Tuna")
 		{
-			ItemPrice *= Boat->CurrentPort->TunaSellMultiplier;
+			ItemPrice *= Boat->CurrentPortForPath->TunaSellMultiplier;
 		}
 		else if (Item.ItemData->ItemID == "Pearl")
 		{
-			ItemPrice *= Boat->CurrentPort->PearlSellMultiplier;
+			ItemPrice *= Boat->CurrentPortForPath->PearlSellMultiplier;
 		}
 		
 		TextPrice->SetText(
@@ -71,6 +71,7 @@ void UBoatItemWidget::OnSellButtonClicked()
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	
 	if (!Boat->atDestination || !Boat->currentBoat) return;
+	if (Boat->CurrentPort != Boat->CurrentPortForPath) return;
 	
 	GI->Gold += ItemPrice;
 	Boat->Inventory->RemoveItem(Item, 1);
