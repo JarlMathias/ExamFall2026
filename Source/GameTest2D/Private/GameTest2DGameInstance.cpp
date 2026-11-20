@@ -45,7 +45,9 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
 void UGameTest2DGameInstance::ResetGameData()
 {
 	Gold = 100;
-	SkillTree->ResetStatID();
+	GlobalBoatSpeed = 1.0f;
+	GlobalBoatCapacity = 10;
+	SkillTree->Reset();
 	// reset every other variable here
 }
 
