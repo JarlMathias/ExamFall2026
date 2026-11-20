@@ -193,7 +193,7 @@ void Aboat_blueprint::boatMove()
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
 	
 	int cost = Grid[inDirections[CurrentDirectionIndex].first][inDirections[CurrentDirectionIndex].second];
-	float boatSpeedCost = boatSpeed * cost;
+	//float boatSpeedCost = boatSpeed * cost;
 	
 	// checks if the boat has reached the end
 	if (CurrentDirectionIndex >= inDirections.size())
@@ -226,7 +226,7 @@ void Aboat_blueprint::boatMove()
 		{0, 0, 0},
 		false,
 		false,
-		boatSpeedCost,
+		boatSpeed,
 		true,
 		EMoveComponentAction::Move,
 		LatentInfo // wait 1 second before running the function again
