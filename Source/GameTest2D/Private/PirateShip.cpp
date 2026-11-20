@@ -96,12 +96,12 @@ void APirateShip::HandleBoatMove()
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
 	
-	if (Grid[xStart][yStart] == -1)
+	if (Grid[xStart][yStart] < 0)
 	{
 		PirateDeathTimer();
 		return;
 	}
-	else if (Grid[xGoal][yGoal] == -1)
+	else if (Grid[xGoal][yGoal] < 0)
 	{
 		GetWorldTimerManager().SetTimer(
 				PirateWait,
@@ -150,7 +150,7 @@ void APirateShip::PirateKill(
 {
 	GEngine->AddOnScreenDebugMessage(
 			-1,
-			20.0f,
+			5.0f,
 			FColor::Green,
 			"Hit Actor"
 		);
@@ -180,16 +180,18 @@ void APirateShip::PirateKill(
 		);
 	}
 }
-
 void APirateShip::boatMove()
 {
+	
+	
 	FVector actorLocation = GetActorLocation();
 	int flooredX = floor(actorLocation.X/100);
 	int flooredY = floor(actorLocation.Y/100);
 	
-	if (
-		CurrentDirectionIndex >= 5 || 
-		(flooredX == inDirections.back().first && flooredY == inDirections.back().second))
+	bool condition1 = CurrentDirectionIndex >= 5;
+	bool condition2 = (flooredX == inDirections.back().first && flooredY == inDirections.back().second);
+	
+	if ( condition1 || condition2)
 	{
 		if (CurrentDirectionIndex <= 2)
 		{
@@ -215,8 +217,16 @@ void APirateShip::boatMove()
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 10);
 	
 	// increases the index to show that the pawn has moved
-	CurrentDirectionIndex++;
 	
+	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->NotStormMap;
+	
+	int cost = Grid
+		[inDirections[CurrentDirectionIndex].first]
+		[inDirections[CurrentDirectionIndex].second];
+	float pirateSpeedCost = pirateSpeed * cost;
+	
+	CurrentDirectionIndex++;
+
 	// Set up to call the function again
 	FLatentActionInfo LatentInfo{};
 	LatentInfo.CallbackTarget = this;
@@ -231,11 +241,12 @@ void APirateShip::boatMove()
 		{0,0,0}, 
 		false, 
 		false, 
-		1.f, 
+		pirateSpeedCost, 
 		true, 
 		EMoveComponentAction::Move,
 		LatentInfo // wait 1 second before running the function again
 		);
+	
 }
 
 

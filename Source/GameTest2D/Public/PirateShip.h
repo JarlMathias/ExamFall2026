@@ -67,4 +67,6 @@ public:
 	void PirateDeathTimer();
 	
 	float deathTime = 100.f;
+	
+	float pirateSpeed = 1.f;
 };
