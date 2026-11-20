@@ -16,6 +16,7 @@ public:
 	
 	float SpeedIncreaseValue;
 	int32 CapacityIncreaseValue;
+	int32 Cost;
 	
 	void ActivateSkill();
 	
