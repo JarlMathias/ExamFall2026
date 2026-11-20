@@ -2,6 +2,7 @@
 
 #include "BoatWidget.h"
 #include "boat_blueprint.h"
+#include "GameTest2DGameInstance.h"
 #include "Inventory.h"
 #include "InventoryWidget.h"
 #include "Components/BoxComponent.h"
@@ -124,15 +125,6 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
 
     CurrentlyOpenWidget = WidgetInstance;
 	
-	if (Aboat_blueprint::CurrentlyOpenWidget.IsValid())
-	{
-		UBoatWidget* Widget = Cast<UBoatWidget>(
-			Aboat_blueprint::CurrentlyOpenWidget.Get()
-		);
-
-		if (Widget)
-		{
-			Widget->Refresh();
-		}
-	}
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	GI->RefreshWidgets();
 }

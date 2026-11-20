@@ -74,5 +74,7 @@ public:
 	
 	UPROPERTY(BlueprintReadWrite)
 	float CostPerBoat = 200;
+	
+	void RefreshWidgets();
 };
 

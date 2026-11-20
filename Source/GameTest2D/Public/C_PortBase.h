@@ -92,5 +92,4 @@ protected:
 	// Must be a UFUNCTION so AddDynamic can bind to it
 	UFUNCTION()
 	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
-
 };

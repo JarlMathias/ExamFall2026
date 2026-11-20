@@ -2,6 +2,7 @@
 #include "Restock.h"
 
 #include "C_PortBase.h"
+#include "GameTest2DGameInstance.h"
 #include "Inventory.h"
 #include "Item.h"
 #include "Kismet/GameplayStatics.h"
@@ -92,10 +93,10 @@ void ARestock::UpdateInventories()
             {
                 int32 MinAmount = FMath::Max(
                     0,
-                    OItem.Amount - 5
+                    OItem.Amount - 4
                 );
 
-                int32 MaxAmount = OItem.Amount + 5;
+                int32 MaxAmount = OItem.Amount + 4;
 
                 int32 NewAmount = FMath::RandRange(
                     MinAmount,
@@ -114,5 +115,12 @@ void ARestock::UpdateInventories()
                 }
             }
         }
+        
+        Port->DriftwoodSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
+        Port->TunaSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
+        Port->PearlSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
+        
+        UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+        GI->RefreshWidgets();
     }
 }
