@@ -29,7 +29,7 @@ void AWorldGenerator::BeginPlay()
 	
 	bIsEventActive = false;
 	
-	eventTime = FMath::RandRange(1000, 2000);
+	eventTime = FMath::RandRange(1, 2);
 	 
 	GetWorldTimerManager().SetTimer(
 		delay,
@@ -86,12 +86,11 @@ void AWorldGenerator::EventFunction()
 	}
 	else
 	{
-		int random = 1;
-		//random=FMath::RandRange(1, 3);
+		int random = FMath::RandRange(1, 3);
 		
 		if (random == 1) {mapName = "maps/StormOneAble.csv"; notStormMapName = "maps/StormOneNon.csv";}
-		//if (random == 2) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
-		//if (random == 3) {mapName = "maps/mapcsv.csv"; notStormMapName = "maps/mapcsv.csv";}
+		if (random == 2) {mapName = "maps/StormTwoAble.csv"; notStormMapName = "maps/StormTwoNon.csv";}
+		if (random == 3) {mapName = "maps/StormThreeAble.csv"; notStormMapName = "maps/StormThreeNon.csv";}
 		bIsEventActive = true;
 		eventTime = 1000.0f;
 	}
@@ -202,10 +201,10 @@ void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goal
 			}
 			else
 			{
-				int prevX = path[i-1].first;
-				int prevY = path[i-1].second;
-				int nextX = path[i+1].first;
-				int nextY = path[i+1].second;
+				int prevX = path2[i-1].first;
+				int prevY = path2[i-1].second;
+				int nextX = path2[i+1].first;
+				int nextY = path2[i+1].second;
 			
 				// Straight down/up
 				if ((prevX < x && x < nextX) || (prevX > x && x > nextX))
@@ -314,7 +313,6 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 				//Ocean on Right and Left
 				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
 				
-				
 			}
 			if (inGrid[i][j] == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (inGrid[i][j] == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
@@ -353,7 +351,53 @@ void AWorldGenerator::ChangeMap()
 		{
 			int tileType = inGrid[row][column];
 			
-			if (tileType == -1) Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+			if (tileType == -1)
+			{
+				int TileOver = inGrid[row-1][column];
+				int TileUnder = inGrid[row+1][column];
+				int TileLeft = inGrid[row][column-1];
+				int TileRight = inGrid[row][column+1];
+				
+				//Center, no coastline
+				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+					
+				// Four corners
+				// Top Right
+				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Top Left
+				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Bottom Right
+				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Bottom left
+				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				
+				// The Four Sides
+				//Right side
+				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Bottom side
+				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Left side
+				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Top side
+				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				
+				//Ocean on Three sides
+				//Land to the left
+				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Land to the top
+				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Land to the right
+				if (TileOver > 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Land to the bottom
+				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				
+				//Ocean on opposite sides
+				//Ocean on Top and bottom
+				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//Ocean on Right and Left
+				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				
+			}
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
