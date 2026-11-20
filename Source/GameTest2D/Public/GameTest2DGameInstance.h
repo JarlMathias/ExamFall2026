@@ -37,6 +37,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Economy")
 	float GetSellPriceMultiplier(FName ItemID) const;
 	
+	UFUNCTION(BlueprintCallable, Category = "Game")
+	void ResetGameData();
+	
+	
 	// Current map
 	std::vector<std::vector<int>> Map;
 	std::vector<std::vector<int>> NotStormMap;

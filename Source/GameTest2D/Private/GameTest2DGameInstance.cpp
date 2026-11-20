@@ -39,6 +39,13 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
     	return *Multiplier;
 }
 
+void UGameTest2DGameInstance::ResetGameData()
+{
+	Gold = 100;
+	SkillTree->ResetStatID();
+	// reset every other variable here
+}
+
 void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName)
 {
 	Map = Maps().inCSV(mapName);
