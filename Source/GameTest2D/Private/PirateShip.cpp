@@ -3,6 +3,8 @@
 
 #include "PirateShip.h"
 
+#include <memory>
+
 #include "boat_blueprint.h"
 #include "GameMapsSettings.h"
 #include "GameTest2DGameInstance.h"
@@ -18,10 +20,22 @@ APirateShip::APirateShip()
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 	
+	CollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionSphere"));
+	CollisionSphere->SetupAttachment(RootComponent);
+	
 	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	MeshComp->SetupAttachment(RootComponent);
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	
+	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	CollisionSphere->SetCollisionObjectType(ECC_WorldDynamic);
+	CollisionSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
+	CollisionSphere->SetCollisionResponseToChannel(ECC_GameTraceChannel1,ECR_Overlap);
+	CollisionSphere->SetGenerateOverlapEvents(true);
+	
+	CollisionSphere->OnComponentBeginOverlap.AddDynamic(
+		this,
+		&APirateShip::PirateKill);
 }
 
 // Called when the game starts or when spawned
@@ -40,7 +54,7 @@ void APirateShip::Tick(float DeltaTime)
 void APirateShip::HandleBoatMove()
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());	
-	std::vector<std::vector<int>> Grid = GameInstance->Map;
+	std::vector<std::vector<int>> Grid = GameInstance->NotStormMap;
 	
 	// Gets the boats position, and make sure they are natural/whole numbers
 	FVector actorLocation = GetActorLocation();
@@ -57,33 +71,114 @@ void APirateShip::HandleBoatMove()
 	for (AActor* Actor : FoundActors)
 	{
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
-		if (!FoundBoat) continue;
+		if (!IsValid(FoundBoat)) continue;
 		if (FoundBoat)
 		{
-			FVector compare = FoundBoat->GetActorLocation();
-			float compDistance = FVector::Dist(actorLocation, compare);
-			if (distance>compDistance)
+			if (!FoundBoat->atDestination)
 			{
-				distance = compDistance;
-				boatLocation = compare;
+				FVector compare = FoundBoat->GetActorLocation();
+				float compDistance = FVector::Dist(actorLocation, compare);
+				if (distance>compDistance)
+				{
+					distance = compDistance;
+					boatLocation = compare;
+				}
 			}
 		}
 	}
 	
-	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, Grid.size());
-	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, Grid[0].size());
+	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, Grid.size()-1);
+	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, Grid[0].size()-1);
 	
-	int xGoal = FMath::Clamp(floor(boatLocation.X/100), 0, Grid.size());
-	int yGoal = FMath::Clamp(floor(boatLocation.Y/100), 0, Grid[0].size());
+	int xGoal = FMath::Clamp(floor(boatLocation.X/100), 0, Grid.size()-1);
+	int yGoal = FMath::Clamp(floor(boatLocation.Y/100), 0, Grid[0].size()-1);
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
 	
+	if (Grid[xStart][yStart] == -1)
+	{
+		PirateDeathTimer();
+		return;
+	}
+	else if (Grid[xGoal][yGoal] == -1)
+	{
+		GetWorldTimerManager().SetTimer(
+				PirateWait,
+				this,
+				&APirateShip::HandleBoatMove,
+				1.f,
+				false
+			);
+		return;
+	}
+	else
+	{
+		inDirections = Maps().aStar(Grid, starts, goals);
+		
+		CurrentDirectionIndex = 1;// set the increment to 0
+		boatMove();
+	}
 	// run a* with a map, a start and an end
-	inDirections = Maps().aStar(Grid, starts, goals);
+}
+
+void APirateShip::OnSpawn()
+{
+	HandleBoatMove();
 	
-	CurrentDirectionIndex = 1;// set the increment to 0
-	boatMove();
+	GetWorldTimerManager().SetTimer(
+		PirateDeath,
+		this,
+		&APirateShip::PirateDeathTimer,
+		deathTime,
+		false
+	);
+}
+
+void APirateShip::PirateDeathTimer()
+{
+	Destroy();
+}
+
+void APirateShip::PirateKill(
+	UPrimitiveComponent* OverlappedComponent, 
+	AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, 
+	int32 OtherBodyIndex, 
+	bool bFromSweep, 
+	const FHitResult& SweepResult)
+{
+	GEngine->AddOnScreenDebugMessage(
+			-1,
+			20.0f,
+			FColor::Green,
+			"Hit Actor"
+		);
+	if (!OtherActor)
+	{
+		return;
+	}
+	
+	if (Aboat_blueprint* Boat = Cast<Aboat_blueprint>(OtherActor))
+	{
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(
+				-1,
+				5.0f, 
+				FColor::Red,
+				FString::Printf(TEXT("Boat overlapped: %s"), *Boat->GetName()));
+		}
+		Boat->Destroy();
+		
+		GetWorldTimerManager().SetTimer(
+			PirateDeath,
+			this,
+			&APirateShip::PirateDeathTimer,
+			deathTime,
+			false
+		);
+	}
 }
 
 void APirateShip::boatMove()
@@ -98,6 +193,13 @@ void APirateShip::boatMove()
 	{
 		if (CurrentDirectionIndex <= 2)
 		{
+			GetWorldTimerManager().SetTimer(
+				PirateWait,
+				this,
+				&APirateShip::HandleBoatMove,
+				5.f,
+				false
+			);
 			return;
 		}
 		else

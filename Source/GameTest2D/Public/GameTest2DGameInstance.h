@@ -2,21 +2,27 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "Inventory.h"
+#include "boat_blueprint.h"
+#include "Kismet/GameplayStatics.h"
 #include "Maps.h"
+#include "boat_blueprint.h"
+#include "PirateShip.h"
 #include "vector"
 #include "GameTest2DGameInstance.generated.h"
 
+class Aboat_blueprint;
 class USkillTree;
 
 UCLASS()
 class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
-{
+{	
 	GENERATED_BODY()
 
 public:
 	virtual void Init() override;
 
-	UPROPERTY()
+	UPROPERTY(BlueprintReadOnly, Category = "SkillTree")
 	TObjectPtr<USkillTree> SkillTree;
 	
 	// Stores the current sell-price multiplier for each item.
@@ -36,7 +42,10 @@ public:
 	std::vector<std::vector<int>> NotStormMap;
 	
 	// Global gold
+	UPROPERTY(BlueprintReadWrite)
 	int32 Gold;
+	
+	
 	
 	float GlobalBoatSpeed = 1.0f;
 	
@@ -44,4 +53,26 @@ public:
 	
 	UFUNCTION()
 	void changeMap(FString mapName, FString notStormMapName);
+	
+	UFUNCTION()
+	void GoldUpdate();
+	TSubclassOf<APirateShip> PirateShipClass;
+	int PiratesSpawned = 1;
+	
+	UFUNCTION(BlueprintCallable)
+	void SpawnBoat();
+	
+	UPROPERTY(EditAnywhere)
+	TSubclassOf<Aboat_blueprint> BoatClass;
+
+	void UpdateBoatSpeed();
+	
+	void UpdateBoatCapacity();
+	
+	UPROPERTY(BlueprintReadWrite)
+	TArray<Aboat_blueprint*> Boats;
+	
+	UPROPERTY(BlueprintReadWrite)
+	float CostPerBoat = 200;
 };
+

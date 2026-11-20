@@ -1,19 +1,18 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "boat_blueprint.h"
 #include <vector>
-#include <queue>
+#include "WorldGenerator.h"
 #include "TimerManager.h"
 #include <limits>
-#include <stdexcept>
 #include <Maps.h>
 #include "C_PortBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
 #include "Inventory.h"
+#include "Blueprint/UserWidget.h"
+#include "BoatWidget.h"
 
+TWeakObjectPtr<UUserWidget> Aboat_blueprint::CurrentlyOpenWidget;
 
 // Sets default values
 Aboat_blueprint::Aboat_blueprint()
@@ -37,15 +36,21 @@ Aboat_blueprint::Aboat_blueprint()
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	BoxCollision->SetCollisionObjectType(ECC_GameTraceChannel1);
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
-
-	// Make the box count as a Pawn and overlap WorldDynamic, so resource points (ACpp_ResourcePointChild) can detect the boat
-	BoxCollision->SetCollisionObjectType(ECC_Pawn);
 	BoxCollision->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Overlap);
 	BoxCollision->SetGenerateOverlapEvents(true);
 
+
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
+	/*
+	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	if (GameInstance)
+	{
+		boatSpeed = GameInstance->GlobalBoatSpeed;
+	}
+	*/
 }
 
 // Called when the game starts or when spawned
@@ -64,9 +69,42 @@ void Aboat_blueprint::Tick(float DeltaTime)
 
 void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
+	
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
+	{
+		CurrentlyOpenWidget->RemoveFromParent();
+	}
+
+	CurrentlyOpenWidget.Reset();
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+	WidgetInstance = CreateWidget<UBoatWidget>(
+		PC,
+		Widgetclass
+	);
+	
+    WidgetInstance->SetBoatName(boatName);
+	WidgetInstance->SetBoat(this);
+    WidgetInstance->AddToViewport();
+	
+    CurrentlyOpenWidget = WidgetInstance;
 	
 	TArray<AActor*> FoundActors;
-	
 	UGameplayStatics::GetAllActorsOfClass(
 		GetWorld(),
 		Aboat_blueprint::StaticClass(),
@@ -78,7 +116,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
 		
 		FoundBoat->currentBoat = false;
-		FoundBoat->MeshComp->SetOverlayColor(FColor::White);
+		FoundBoat->MeshComp->SetOverlayMaterial(nullptr);
 	}
 	
 	GEngine->AddOnScreenDebugMessage(
@@ -89,7 +127,27 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		);
 	
 	currentBoat = true;
-	MeshComp->SetOverlayColor(FColor::Red);
+	MeshComp->SetOverlayMaterial(OverlayMaterial);
+	
+	FVector currentPos = GetActorLocation();
+	FVector portPos = FVector(0,0,0);
+	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPortForPath);
+	if (Port)
+	{
+		portPos = Port->GetActorLocation();
+	}
+	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+			UGameplayStatics::GetActorOfClass(
+			GetWorld(),
+			AWorldGenerator::StaticClass()));
+	if (FoundWorldGen)
+	{
+		FoundWorldGen->RemoveOverlay();
+		if (Port)
+		{
+			FoundWorldGen->PathVisulization(currentPos.X, currentPos.Y, portPos.X, portPos.Y);
+		}
+	}
 }
 
 // Sets how long the path is and runs the move function
@@ -97,26 +155,32 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 {
 	// Gets the boats position, and make sure they are natural/whole numbers
 	FVector actorLocation{GetActorLocation()};
-	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size());
-	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size());
+	int xStart = FMath::Clamp(floor(actorLocation.X/100), 0, inGrid.size()-1);
+	int yStart = FMath::Clamp(floor(actorLocation.Y/100), 0, inGrid[0].size()-1);
 	
-	int xGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid.size());
-	int yGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid[0].size());
+	int xGoal = FMath::Clamp(floor(inGoalX/100), 0, inGrid.size()-1);
+	int yGoal = FMath::Clamp(floor(inGoalY/100), 0, inGrid[0].size()-1);
 	
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
-	
+	if (inGrid[xStart][yStart] == -1)
+	{
+		return;
+	}
+	else
+	{
+		inDirections = Maps().aStar(inGrid, starts, goals);
+        	
+		CurrentDirectionIndex = iteration;// set the increment to 0
+		boatMove();
+	}
 	// run a* with a map, a start and an end
-	inDirections = Maps().aStar(inGrid, starts, goals);
-	
-	CurrentDirectionIndex = iteration;// set the increment to 0
-	boatMove();
 }
 
 void Aboat_blueprint::boatMove()
 {
 	//Checks if the boat has run over any hazard
-	//CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
+	CheckTileBoatOn(inDirections[CurrentDirectionIndex-1].first, inDirections[CurrentDirectionIndex-1].second);
 	
 	// checks if the boat has reached the end
 	if (CurrentDirectionIndex >= inDirections.size())
@@ -163,8 +227,10 @@ void Aboat_blueprint::CheckTileBoatOn(int row, int col)
 	
 	int TileType = Grid[row][col]; //Need to change the grid to the global map grid
 	
-	if (TileType == 1000){}// Input of tile number, and tile effect (storm/pirate)
-	if (TileType == 1000){}
+	if (TileType == 6)
+	{
+		Inventory->HalfAllItems();
+	}// Input of tile number, and tile effect (storm/pirate)
 	
 }
 

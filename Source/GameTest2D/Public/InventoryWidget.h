@@ -37,6 +37,9 @@ protected:
 	TObjectPtr<UButton> TravelButton;
 	
 	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UButton> NotStormTravelButton;
+	
+	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> WidgetTitle;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Inventory")
@@ -56,5 +59,7 @@ public:
 	void SetPort(AC_PortBase* InPort);
 
 	void SetPortName(FString InName);
+	
+	void OnNotStormTravelClicked();
 	
 };

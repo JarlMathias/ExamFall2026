@@ -12,7 +12,20 @@ void UItemWidget::NativeConstruct()
 	
 	if (TextPrice)
 	{
-		int32 ItemPrice = Port->GetItemPrice(Item);
+		ItemPrice = static_cast<float>(Port->GetItemPrice(Item));
+
+		if (Item.ItemData->ItemID == "Driftwood")
+		{
+			ItemPrice *= Port->DriftwoodSellMultiplier;
+		}
+		else if (Item.ItemData->ItemID == "Tuna")
+		{
+			ItemPrice *= Port->TunaSellMultiplier;
+		}
+		else if (Item.ItemData->ItemID == "Pearl")
+		{
+			ItemPrice *= Port->PearlSellMultiplier;
+		}
 		
 		TextPrice->SetText(
 			FText::Format(
@@ -78,9 +91,9 @@ void UItemWidget::OnBuyButtonClicked()
 	
 	if (CurrentBoat->CurrentPort != Port || !CurrentBoat->atDestination) return;
 	
-	if (GI->Gold >= Port->GetItemPrice(Item) && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
+	if (GI->Gold >= ItemPrice && CurrentBoat->Inventory->GetTotalAmount() < CurrentBoat->Inventory->MaxSize)
 	{
-		GI->Gold -= Port->GetItemPrice(Item);
+		GI->Gold -= ItemPrice;
 		Port->Inventory->RemoveItem(Item, 1);
 		CurrentBoat->Inventory->AddItem(Item, 1);
 	}

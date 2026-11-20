@@ -1,4 +1,4 @@
-﻿#pragma once
+﻿	#pragma once
 
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
@@ -23,6 +23,12 @@ public:
 	FSkillTreeNode* AddSkill(Skill InSkill, FSkillTreeNode* Parent);
 
 	bool UnlockSkill(FSkillTreeNode* Node);
+	
+	UFUNCTION(BlueprintCallable, Category = "SkillTree")
+	bool FindNodeByID(FName SkillID, bool& bUnlocked);
+	
+	UFUNCTION(BlueprintCallable, Category = "SkillTree")
+	bool UnlockSkillByID(FName SkillID);
 
 private:
 

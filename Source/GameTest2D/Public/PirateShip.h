@@ -4,6 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "vector"
+#include "TimerManager.h"
+#include "Components/SphereComponent.h"
 #include "GameFramework/Actor.h"
 #include "PirateShip.generated.h"
 
@@ -19,6 +21,9 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	
+	FTimerHandle PirateDeath;
+	FTimerHandle PirateWait;
 
 public:	
 	// Called every frame
@@ -29,8 +34,21 @@ public:
 	USceneComponent* RootComp;
 
 	// Static mesh component
-	UPROPERTY(VisibleAnywhere, Category = "Components")
+	UPROPERTY(EditAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
+	
+	UPROPERTY(EditAnywhere, Category = "Components")
+	USphereComponent* CollisionSphere;
+	
+	UFUNCTION()
+	void PirateKill(
+		UPrimitiveComponent* OverlappedComponent,
+		AActor* OtherActor,
+		UPrimitiveComponent* OtherComp,
+		int32 OtherBodyIndex,
+		bool bFromSweep,
+		const FHitResult& SweepResult
+	);
 	
 	std::vector<std::pair<int, int>> inDirections;
 	
@@ -41,5 +59,12 @@ public:
 	void HandleBoatMove();
 	
 	int CurrentDirectionIndex = 0;
-
+	
+	UFUNCTION()
+	void OnSpawn();
+	
+	UFUNCTION()
+	void PirateDeathTimer();
+	
+	float deathTime = 100.f;
 };

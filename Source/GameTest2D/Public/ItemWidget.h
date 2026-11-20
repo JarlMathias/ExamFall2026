@@ -45,6 +45,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "References")
 	TObjectPtr<Aboat_blueprint> CurrentBoat;
 	
+	UPROPERTY()
+	float ItemPrice;
+	
 public:
 	void SetItem(FItem InItem);
 	

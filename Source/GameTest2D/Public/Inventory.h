@@ -21,7 +21,7 @@ public:
 	FOnPortInventoryChanged OnInventoryChanged;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Inventory")
-	int32 MaxSize = 20; 
+	int32 MaxSize = 10; 
 
 	UFUNCTION(BlueprintCallable, Category="Inventory")
 	void AddItem(FItem Item, int32 Amount);
@@ -52,6 +52,9 @@ public:
 	TArray<FItem> GetItems() const { return Items; }
 	
 	void Sort(FItemComparator Comparator);
+	
+	UFUNCTION()
+	void HalfAllItems();
 	
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Inventory")

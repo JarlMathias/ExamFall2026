@@ -1,5 +1,4 @@
 ﻿#include "InventoryWidget.h"
-
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
@@ -24,6 +23,12 @@ void UInventoryWidget::NativeConstruct()
 	if (TravelButton)
 	{
 		TravelButton->OnClicked.AddDynamic(
+			this, &UInventoryWidget::OnTravelClicked);
+	}
+	
+	if (NotStormTravelButton)
+	{
+		NotStormTravelButton->OnClicked.AddDynamic(
 			this, &UInventoryWidget::OnTravelClicked);
 	}
 
@@ -52,11 +57,14 @@ void UInventoryWidget::NativeConstruct()
 	for (AActor* Actor : FoundActors)
 	{
 		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
-
-		if (FoundBoat && FoundBoat->currentBoat)
+		
+		if (FoundBoat)
 		{
-			boat = FoundBoat;
-			break;
+			FoundBoat->CurrentPortForPath = Port;
+			if (FoundBoat->currentBoat)
+			{
+				boat = FoundBoat;
+			}
 		}
 	}
 	
@@ -70,6 +78,7 @@ void UInventoryWidget::NativeConstruct()
 				);
 	if (FoundWorldGen)
 	{
+		FoundWorldGen->RemoveOverlay();
 		FoundWorldGen->PathVisulization(boatPos.X, boatPos.Y, portPos.X, portPos.Y);
 	}
 }
@@ -170,5 +179,40 @@ void UInventoryWidget::SetPort(AC_PortBase* InPort)
 void UInventoryWidget::SetPortName(FString InName)
 {
 	PortName = InName;
+}
+
+void UInventoryWidget::OnNotStormTravelClicked()
+{
+	Aboat_blueprint* boat = nullptr;
+	TArray<AActor*> FoundActors;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+	
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+
+		if (FoundBoat && FoundBoat->currentBoat)
+		{
+			boat = FoundBoat;
+			break;
+		}
+	}
+	
+	boat->HandleBoatMove(Port, true);
+	
+	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+		UGameplayStatics::GetActorOfClass(
+				GetWorld(),
+				AWorldGenerator::StaticClass())
+				);
+	if (FoundWorldGen)
+	{
+		FoundWorldGen->RemoveOverlay();
+	}
 }
 
