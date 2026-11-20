@@ -62,4 +62,5 @@ public:
 	
 	void OnNotStormTravelClicked();
 	
+	void Refresh();
 };

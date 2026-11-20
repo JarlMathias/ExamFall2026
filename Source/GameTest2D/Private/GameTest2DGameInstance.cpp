@@ -1,4 +1,7 @@
 ﻿#include "GameTest2DGameInstance.h"
+
+#include "BoatWidget.h"
+#include "InventoryWidget.h"
 #include "PirateShip.h"
 #include "SkillTree.h"
 
@@ -7,7 +10,7 @@ void UGameTest2DGameInstance::Init()
 {
 	Super::Init();
 	
-	Map = Maps().inCSV("maps/StormOneAble.csv");
+	Map = Maps().inCSV("maps/DefaultMap.csv");
 	NotStormMap = Maps().inCSV("maps/DefaultMap.csv");
 	
 	SkillTree = NewObject<USkillTree>(this);
@@ -140,4 +143,31 @@ void UGameTest2DGameInstance::UpdateBoatCapacity()
 			FoundBoat->Inventory->MaxSize = GlobalBoatCapacity;
 		}
 	}	
+}
+
+void UGameTest2DGameInstance::RefreshWidgets()
+{
+	if (Aboat_blueprint::CurrentlyOpenWidget.IsValid())
+	{
+		UBoatWidget* Widget = Cast<UBoatWidget>(
+			Aboat_blueprint::CurrentlyOpenWidget.Get()
+		);
+
+		if (Widget)
+		{
+			Widget->Refresh();
+		}
+	}
+	
+	if (AC_PortBase::CurrentlyOpenWidget.IsValid())
+	{
+		UInventoryWidget* Widget = Cast<UInventoryWidget>(
+			AC_PortBase::CurrentlyOpenWidget.Get()
+		);
+
+		if (Widget)
+		{
+			Widget->Refresh();
+		}
+	}
 }
