@@ -33,25 +33,25 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	Boat.Cost = 0;
 
 	Skill Movement1(GI);
-	Movement1.SkillID = "MovementSpeed1";
+	Movement1.SkillID = "Speed I";
 	Movement1.Type = "Speed";
 	Movement1.SpeedIncreaseValue = 0.3f;
 	Movement1.Cost = 50;
 
 	Skill Movement2(GI);
-	Movement2.SkillID = "MovementSpeed2";
+	Movement2.SkillID = "Speed II";
 	Movement2.Type = "Speed";
 	Movement2.SpeedIncreaseValue = 0.5f;
 	Movement2.Cost = 300;
 
 	Skill Capacity1(GI);
-	Capacity1.SkillID = "CarryingCapacity1";
+	Capacity1.SkillID = "Capacity I";
 	Capacity1.Type = "Capacity";
 	Capacity1.CapacityIncreaseValue = 5;
 	Capacity1.Cost = 50;
 	
 	Skill Capacity2(GI);
-	Capacity2.SkillID = "CarryingCapacity2";
+	Capacity2.SkillID = "Capacity II";
 	Capacity2.Type = "Capacity";
 	Capacity2.CapacityIncreaseValue = 5;
 	Capacity2.Cost = 50;
