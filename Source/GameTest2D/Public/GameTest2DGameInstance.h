@@ -21,7 +21,12 @@ class GAMETEST2D_API UGameTest2DGameInstance : public UGameInstance
 
 public:
 	virtual void Init() override;
-
+	
+	// Global gold
+	UPROPERTY(BlueprintReadWrite)
+	int32 Gold;
+	
+	//Skilltree
 	UPROPERTY(BlueprintReadOnly, Category = "SkillTree")
 	TObjectPtr<USkillTree> SkillTree;
 	
@@ -41,9 +46,7 @@ public:
 	std::vector<std::vector<int>> Map;
 	std::vector<std::vector<int>> NotStormMap;
 	
-	// Global gold
-	UPROPERTY(BlueprintReadWrite)
-	int32 Gold;
+
 	
 	
 	

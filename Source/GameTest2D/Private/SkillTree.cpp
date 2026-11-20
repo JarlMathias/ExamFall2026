@@ -30,6 +30,7 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	// Create skills
 	Skill Boat(GI);
 	Boat.SkillID = "BoatRootNode";
+	Boat.Cost = 0;
 
 	Skill Movement1(GI);
 	Movement1.SkillID = "MovementSpeed1";
