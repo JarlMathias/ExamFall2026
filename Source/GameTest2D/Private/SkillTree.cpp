@@ -112,7 +112,7 @@ bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 	{
 		return false;
 	}
-	
+
 	if (GI->Gold < Node->SkillData.Cost) return false;
 	GI->Gold -= Node->SkillData.Cost;
 	Node->UnlockSkill();
