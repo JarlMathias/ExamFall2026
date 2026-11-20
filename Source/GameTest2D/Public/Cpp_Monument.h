@@ -10,6 +10,7 @@ class UBoxComponent;
 class UPrimitiveComponent;
 class UStaticMeshComponent;
 class UWinLoseWidget;
+class UMonument_Widget;
 
 UENUM(BlueprintType)
 enum class EMonumentState : uint8
@@ -68,9 +69,23 @@ protected:
 	
 	FTimerHandle BuildTimerHandle;
 	void FinishedBuilding();
+	void ShowMonumentPrice();
+	void ConfirmMonumentPurchase();
 	
 	UFUNCTION()
 	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
+
+	UFUNCTION()
+	void HandlePurchaseConfirmed();
+
+	UFUNCTION()
+	void HandlePriceWidgetCloseRequested();
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Monument")
+	TSubclassOf<UMonument_Widget> MonumentPriceWidgetClass;
+	
+	UPROPERTY(Transient)
+	TObjectPtr<UMonument_Widget> MonumentPriceWidgetInstance;
 	
 public:	
 	// Called every frame
