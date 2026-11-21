@@ -16,29 +16,58 @@ void UBoatItemWidget::NativeConstruct()
 		
 		if (Item.ItemData->ItemID == "Driftwood")
 		{
-			ItemPrice *= Boat->CurrentPortForPath->DriftwoodSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Boat->CurrentPortForPath->DriftwoodSellMultiplier);
+			// if (Boat->CurrentPortForPath->DriftwoodSellMultiplier < 1.5f)
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Red);
+			// }
+			// else
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Green);
+			// }
 		}
 		else if (Item.ItemData->ItemID == "Tuna")
 		{
-			ItemPrice *= Boat->CurrentPortForPath->TunaSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Boat->CurrentPortForPath->TunaSellMultiplier);
+			// if (Boat->CurrentPortForPath->TunaSellMultiplier < 1.5f)
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Red);
+			// }
+			// else
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Green);
+			// }
 		}
 		else if (Item.ItemData->ItemID == "Pearl")
 		{
-			ItemPrice *= Boat->CurrentPortForPath->PearlSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Boat->CurrentPortForPath->PearlSellMultiplier);
+			// if (Boat->CurrentPortForPath->PearlSellMultiplier < 1.5f)
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Red);
+			// }
+			// else
+			// {
+			// 	TextPrice->SetColorAndOpacity(FLinearColor::Green);
+			// }
 		}
 		
 		TextPrice->SetText(
 			FText::Format(
-		NSLOCTEXT("Inventory", "ItemPrice", ": {0}$"),
+		NSLOCTEXT("Inventory", "ItemPrice", " {0}$"),
 				FText::AsNumber(ItemPrice)
 			)
 		);
+		
+		
 	}
 	
 	if (TextName)
 	{
 		TextName->SetText(
-			FText(Item.ItemData->Name)	
+			FText::Format(
+				FText::FromString(TEXT("{0}:")),
+				Item.ItemData->Name
+			)
 		);
 	}
 	
@@ -69,10 +98,11 @@ void UBoatItemWidget::NativeConstruct()
 void UBoatItemWidget::OnSellButtonClicked()
 {
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
-	
+
 	if (!Boat->atDestination || !Boat->currentBoat) return;
 	if (Boat->CurrentPort != Boat->CurrentPortForPath) return;
-	
+	if (Boat->CurrentPort->GetClass() != AC_PortBase::StaticClass()) return;
+
 	GI->Gold += ItemPrice;
 	Boat->Inventory->RemoveItem(Item, 1);
 	GI->GoldUpdate();
