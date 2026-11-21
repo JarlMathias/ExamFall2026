@@ -29,16 +29,29 @@ void UItemWidget::NativeConstruct()
 		
 		TextPrice->SetText(
 			FText::Format(
-		NSLOCTEXT("Inventory", "ItemPrice", ": {0}$"),
+		NSLOCTEXT("Inventory", "ItemPrice", " {0}$"),
 				FText::AsNumber(ItemPrice)
 			)
 		);
+		
+		UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+		if (GI->Gold >= ItemPrice)
+		{
+			TextPrice->SetColorAndOpacity(FLinearColor::Green);
+		}
+		else
+		{
+			TextPrice->SetColorAndOpacity(FLinearColor::Red);
+		}
 	}
 	
 	if (TextName)
 	{
 		TextName->SetText(
-			FText(Item.ItemData->Name)	
+			FText::Format(
+				FText::FromString(TEXT("{0}:")),
+				Item.ItemData->Name
+			)
 		);
 	}
 	
@@ -96,6 +109,7 @@ void UItemWidget::OnBuyButtonClicked()
 		GI->Gold -= ItemPrice;
 		Port->Inventory->RemoveItem(Item, 1);
 		CurrentBoat->Inventory->AddItem(Item, 1);
+		GI->GoldUpdate();
 	}
 	
 }
