@@ -7,6 +7,7 @@
 
 #include "boat_blueprint.h"
 #include "GameMapsSettings.h"
+#include "WorldGenerator.h"
 #include "GameTest2DGameInstance.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -140,6 +141,31 @@ void APirateShip::PirateDeathTimer()
 	Destroy();
 }
 
+void APirateShip::SetPirateRotation()
+{
+	if ( CurrentDirectionIndex < 1 || CurrentDirectionIndex == inDirections.size())
+	{
+		return;
+	}
+	else
+	{
+		int curX = inDirections[CurrentDirectionIndex - 1].first;
+		int curY = inDirections[CurrentDirectionIndex - 1].second;
+		int nextX = inDirections[CurrentDirectionIndex].first;
+		int nextY = inDirections[CurrentDirectionIndex].second;
+			
+		FVector NextDirection(
+			nextX - curX,
+			nextY - curY,
+			0
+		);
+
+		FRotator TargetRotation = NextDirection.Rotation();
+
+		ToTurnRot = TargetRotation;
+	}
+}
+
 void APirateShip::PirateKill(
 	UPrimitiveComponent* OverlappedComponent, 
 	AActor* OtherActor,
@@ -148,12 +174,6 @@ void APirateShip::PirateKill(
 	bool bFromSweep, 
 	const FHitResult& SweepResult)
 {
-	GEngine->AddOnScreenDebugMessage(
-			-1,
-			5.0f,
-			FColor::Green,
-			"Hit Actor"
-		);
 	if (!OtherActor)
 	{
 		return;
@@ -161,14 +181,7 @@ void APirateShip::PirateKill(
 	
 	if (Aboat_blueprint* Boat = Cast<Aboat_blueprint>(OtherActor))
 	{
-		if (GEngine)
-		{
-			GEngine->AddOnScreenDebugMessage(
-				-1,
-				5.0f, 
-				FColor::Red,
-				FString::Printf(TEXT("Boat overlapped: %s"), *Boat->GetName()));
-		}
+		
 		Boat->Destroy();
 		
 		GetWorldTimerManager().SetTimer(
@@ -178,11 +191,20 @@ void APirateShip::PirateKill(
 			deathTime,
 			false
 		);
+		
+		AWorldGenerator* WorldGen = Cast<AWorldGenerator>(
+			UGameplayStatics::GetActorOfClass(
+				GetWorld(),
+				AWorldGenerator::StaticClass())
+		);
+		
+		if (!WorldGen) return;
+		
+		WorldGen->ClearAllTiles();
 	}
 }
 void APirateShip::boatMove()
 {
-	
 	
 	FVector actorLocation = GetActorLocation();
 	int flooredX = floor(actorLocation.X/100);
@@ -211,10 +233,13 @@ void APirateShip::boatMove()
 		}
 	};
 	
+	SetPirateRotation();
+	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first*100;
 	int yMoveTO = inDirections[CurrentDirectionIndex].second*100;
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 10);
+	
 	
 	// increases the index to show that the pawn has moved
 	
@@ -238,7 +263,7 @@ void APirateShip::boatMove()
 	UKismetSystemLibrary::MoveComponentTo(
 		GetRootComponent(), 
 		newLocation, 
-		{0,0,0}, 
+		ToTurnRot, 
 		false, 
 		false, 
 		pirateSpeedCost, 

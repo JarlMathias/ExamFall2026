@@ -69,4 +69,8 @@ public:
 	float deathTime = 100.f;
 	
 	float pirateSpeed = 1.f;
+	
+	void SetPirateRotation();
+	
+	FRotator ToTurnRot = {0, 0, 0};
 };

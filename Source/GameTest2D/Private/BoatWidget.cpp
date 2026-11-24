@@ -50,7 +50,7 @@ void UBoatWidget::NativeDestruct()
 				);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->RemoveOverlay();
+		FoundWorldGen->RemoveOverlayOnMap();
 	}
 }
 

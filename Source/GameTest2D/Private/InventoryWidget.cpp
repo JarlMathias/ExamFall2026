@@ -73,12 +73,12 @@ void UInventoryWidget::NativeConstruct()
 	
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
-				GetWorld(),
-				AWorldGenerator::StaticClass())
-				);
-	if (FoundWorldGen)
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
+	if (FoundWorldGen && boat)
 	{
-		FoundWorldGen->RemoveOverlay();
+		FoundWorldGen->RemoveOverlayOnMap();
 		FoundWorldGen->PathVisulization(boatPos.X, boatPos.Y, portPos.X, portPos.Y);
 	}
 }
@@ -93,12 +93,12 @@ void UInventoryWidget::NativeDestruct()
 	
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
-				GetWorld(),
-				AWorldGenerator::StaticClass())
-				);
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->RemoveOverlay();
+		FoundWorldGen->RemoveOverlayOnMap();
 	}
 	
 	Super::NativeDestruct();
@@ -145,18 +145,23 @@ void UInventoryWidget::OnTravelClicked()
 			break;
 		}
 	}
+	if (!boat)
+	{
+		return;
+	}
 	
-	boat->HandleBoatMove(Port, false);
-	
+
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
-				GetWorld(),
-				AWorldGenerator::StaticClass())
-				);
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->RemoveOverlay();
+		FoundWorldGen->SetBoatPathFinding(boat, false);
 	}
+	
+	boat->HandleBoatMove(Port, false);
 }
 
 void UInventoryWidget::AddInventorySlot(FItem Item)
@@ -202,22 +207,25 @@ void UInventoryWidget::OnNotStormTravelClicked()
 			break;
 		}
 	}
-	
-	boat->HandleBoatMove(Port, true);
-	
+	if (!boat)
+	{
+		return;
+	}
+
 	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
-				GetWorld(),
-				AWorldGenerator::StaticClass())
-				);
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
 	if (FoundWorldGen)
 	{
-		FoundWorldGen->RemoveOverlay();
+		FoundWorldGen->SetBoatPathFinding(boat, false);
 	}
+	
+	boat->HandleBoatMove(Port, true);
 }
 
 void UInventoryWidget::Refresh()
 {
 	RefreshInventory();
 }
-
