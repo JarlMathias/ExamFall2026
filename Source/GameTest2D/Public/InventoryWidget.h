@@ -60,6 +60,7 @@ public:
 
 	void SetPortName(FString InName);
 	
+	UFUNCTION()
 	void OnNotStormTravelClicked();
 	
 };

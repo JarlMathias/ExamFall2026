@@ -69,6 +69,11 @@ void UGameTest2DGameInstance::SpawnBoat()
 			);
 	
 	Boats.Add(boat);
+	
+	if (boat)
+	{
+		boat->boatSpeed = GlobalBoatSpeed;
+	}
 }
 
 void UGameTest2DGameInstance::UpdateBoatSpeed()

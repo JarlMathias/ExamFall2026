@@ -7,6 +7,7 @@
 #include "GameFramework/Pawn.h"
 #include "vector"
 #include "C_PortBase.h"
+#include "MapTiles.h"
 #include "TimerManager.h"
 #include "Components/BoxComponent.h"
 #include "boat_blueprint.generated.h"
@@ -68,7 +69,7 @@ public:
 	// Root component
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	USceneComponent* RootComp;
-
+	
 	// Static mesh component
 	UPROPERTY(VisibleAnywhere, Category = "Components")
 	UStaticMeshComponent* MeshComp;
@@ -90,12 +91,15 @@ public:
 	void boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int xGoal, int yGoal);
 	
 	//Function to handle boat interactions with potential hazards
-	UFUNCTION()
-	void CheckTileBoatOn(int row, int col);
+	void CheckTileBoatOn();
 	
 	//Which function runs from the BoatMoveEvent event dispatcher
 	UFUNCTION()
 	void HandleBoatMove(AC_PortBase* port, bool bAvoidStorm);
+	
+	void SetBoatRotation();
+	
+	FRotator ToTurnRot = {0, 0, 0};
 	
 	// Needed for the move function
 	int CurrentDirectionIndex = 0;
@@ -120,4 +124,12 @@ public:
 	TObjectPtr<UBoatWidget> WidgetInstance = nullptr;
 	
 	static TWeakObjectPtr<UUserWidget> CurrentlyOpenWidget;
+	
+	//For PathVisuals
+	UPROPERTY()
+	TArray<AMapTiles*> PathVisualsForTravel;
+	
+	void boatPathVisuals();
+	
+	bool bIsStorm = false;
 };

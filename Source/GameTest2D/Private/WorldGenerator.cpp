@@ -39,35 +39,14 @@ void AWorldGenerator::BeginPlay()
 		false
 	);
 	
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AStormVisualization::StaticClass(), StormActorsArray);
+	
 }
 
 // Called every frame
 void AWorldGenerator::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
-}
-
-//Debug
-void AWorldGenerator::PrintGrid(
-		const std::vector<std::vector<int>>& Grid)
-{
-	for (int i = 0; i < Grid.size(); i++)
-	{
-		FString RowString;
-
-		for (int j = 0; j < Grid[i].size(); j++)
-		{
-			RowString += FString::FromInt(Grid[i][j]) + TEXT(" ");
-		}
-
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			200.0f,
-			FColor::Green,
-			RowString
-		);
-	}
 }
 
 void AWorldGenerator::EventFunction()
@@ -75,7 +54,6 @@ void AWorldGenerator::EventFunction()
 	
 	FString mapName = "maps/DefaultMap.csv";
 	FString notStormMapName = "maps/DefaultMap.csv";
-	
 	
 	if (bIsEventActive)
 	{
@@ -108,136 +86,105 @@ void AWorldGenerator::EventFunction()
 		false
 	);
 }
-// do not run this does not work, will crash, think it has something to do with the tarray of spawbed tiles
+
+void AWorldGenerator::ClearTiles(TArray<AMapTiles*>& Tiles)
+{
+	for (AMapTiles* Tile : Tiles)
+	{
+		if (Tile && Tile->MeshComponent)
+		{
+			Tile->MeshComponent->SetOverlayMaterial(nullptr);
+		}
+	}
+	Tiles.Reset();
+}
+
+UMaterialInterface* AWorldGenerator::GetOverlayFor(int prevX, int prevY, int x, int y, int nextX, int nextY) const
+{
+	UMaterialInterface* M = nullptr;
+
+	// Straight down/up
+	if ((prevX < x && x < nextX) || (prevX > x && x > nextX)) M = OverlayStraightUpDown;
+	// Straight to the side
+	if ((prevY < y && y < nextY) || (prevY > y && y > nextY)) M = OverlayStraightSide;
+	// Four corners
+	if ((prevY == y && prevX < x && nextX == x && nextY > y) || (prevY > y && prevX == x && nextX < x && nextY == y)) M = OverlayTopRightCorner;
+	if ((prevY > y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY > y)) M = OverlayTopLeftCorner;
+	if ((prevY < y && prevX == x && nextX < x && nextY == y) || (prevY == y && prevX < x && nextX == x && nextY < y)) M = OverlayBottomRightCorner;
+	if ((prevY < y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY < y)) M = OverlayBottomLeftCorner;
+
+	return M;
+}
+
+// and records the tiles it painted in OutTiles.
+void AWorldGenerator::DrawPath(const std::vector<std::pair<int, int>>& Path, int StartIndex, TArray<AMapTiles*>& OutTiles)
+{
+	for (int i = StartIndex + 1; i < (int)Path.size() - 1; i++)
+	{
+		const int x = Path[i].first;
+		const int y = Path[i].second;
+		const int idx = y + x * 50;
+		if (!SpawnedTiles.IsValidIndex(idx)) continue;
+
+		AMapTiles* Tile = SpawnedTiles[idx];
+		if (!Tile || !Tile->MeshComponent) continue;
+
+		UMaterialInterface* M = GetOverlayFor(Path[i - 1].first, Path[i - 1].second, x, y,Path[i + 1].first, Path[i + 1].second);
+		Tile->MeshComponent->SetOverlayMaterial(M);
+		OutTiles.Add(Tile);
+	}
+}
+
+// Preview shown while a port widget is open
 void AWorldGenerator::PathVisulization(int boatX, int boatY, int goalX, int goalY)
 {
-	GEngine->AddOnScreenDebugMessage(
-			-1,
-			2.0f,
-			FColor::Green,
-			"Path Visulization"
-		);
-	
-	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
-	int xBoat = FMath::Clamp(floor(boatX/100), 0, Grid.size());
-	int yBoat = FMath::Clamp(floor(boatY/100), 0, Grid[0].size());
-	int xGoal = FMath::Clamp(floor(goalX/100), 0, Grid.size());
-	int yGoal = FMath::Clamp(floor(goalY/100), 0, Grid[0].size());
-	
-	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
-	
-	for (int i = 0; i < path.size(); i++)
-	{
-		int x = path[i].first;
-		int y = path[i].second;
-		
-		/*
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			2.0f,
-			FColor::Green,
-			FString::Printf(TEXT("Path Visualization: X = %d, Y = %d"), x, y)
-		);
-		*/
-		AMapTiles* tile = SpawnedTiles[y+x*50];
-		
-		if (i<1 || i == path.size()-1)
-		{
-			continue;
-		}
-		else
-		{
-			int prevX = path[i-1].first;
-			int prevY = path[i-1].second;
-			int nextX = path[i+1].first;
-			int nextY = path[i+1].second;
-			
-			// Straight down/up
-			if ((prevX < x && x < nextX) || (prevX > x && x > nextX))
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayStraightUpDown);
-			}
-			// Straight to the side 
-			if ((prevY < y && y < nextY) || (prevY > y && y > nextY))
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayStraightSide);
-			}
-			// Four directions
-			if ((prevY == y && prevX < x && nextX == x && nextY > y) || (prevY > y && prevX == x && nextX < x && nextY == y)) // Top right
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayTopRightCorner);
-			}
-			if ((prevY > y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY > y))// Top left
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayTopLeftCorner);
-			}
-			if ((prevY < y && prevX == x && nextX < x && nextY == y) || (prevY == y && prevX < x && nextX == x && nextY < y))// Bottom right
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayBottomRightCorner);
-			}
-			if ((prevY < y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY < y))//Bottom Left corner
-			{
-				tile->MeshComponent->SetOverlayMaterial(OverlayBottomLeftCorner);
-			}
-		}
-	}
-	
+	ClearTiles(PathVisualsForNormalTravel);
+	ClearTiles(PathVisualsForStormTravel);
+
+	UGameTest2DGameInstance* Inst = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	const std::vector<std::vector<int>>& Grid = Inst->Map;
+
+	const int maxX = (int)Grid.size() - 1;
+	const int maxY = (int)Grid[0].size() - 1;
+	const int xBoat = FMath::Clamp((int)floor(boatX / 100), 0, maxX);
+	const int yBoat = FMath::Clamp((int)floor(boatY / 100), 0, maxY);
+	const int xGoal = FMath::Clamp((int)floor(goalX / 100), 0, maxX);
+	const int yGoal = FMath::Clamp((int)floor(goalY / 100), 0, maxY);
+
+	// Storm-avoiding path first, so the normal path is drawn on top where they overlap
 	if (bIsEventActive)
 	{
-		Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->NotStormMap;
-		
-		const std::vector<std::pair<int, int>> path2 = Maps().aStar(Grid, {xBoat,yBoat}, {xGoal,yGoal});
-	
-		for (int i = 0; i < path2.size(); i++)
-		{
-			int x = path2[i].first;
-			int y = path2[i].second;
-		
-			AMapTiles* tile = SpawnedTiles[y+x*50];
-		
-			if (i<1 || i == path.size()-1)
-			{
-				continue;
-			}
-			else
-			{
-				int prevX = path2[i-1].first;
-				int prevY = path2[i-1].second;
-				int nextX = path2[i+1].first;
-				int nextY = path2[i+1].second;
-			
-				// Straight down/up
-				if ((prevX < x && x < nextX) || (prevX > x && x > nextX))
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayStraightUpDown);
-				}
-				// Straight to the side 
-				if ((prevY < y && y < nextY) || (prevY > y && y > nextY))
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayStraightSide);
-				}
-				// Four directions
-				if ((prevY == y && prevX < x && nextX == x && nextY > y) || (prevY > y && prevX == x && nextX < x && nextY == y)) // Top right
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayTopRightCorner);
-				}
-				if ((prevY > y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY > y))// Top left
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayTopLeftCorner);
-				}
-				if ((prevY < y && prevX == x && nextX < x && nextY == y) || (prevY == y && prevX < x && nextX == x && nextY < y))// Bottom right
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayBottomRightCorner);
-				}
-				if ((prevY < y && prevX == x && nextX > x && nextY == y) || (prevY == y && prevX > x && nextX == x && nextY < y))//Bottom Left corner
-				{
-					tile->MeshComponent->SetOverlayMaterial(OverlayBottomLeftCorner);
-				}
-			}
-		}
+		const std::vector<std::pair<int, int>> path2 = Maps().aStar(Inst->NotStormMap, {xBoat, yBoat}, {xGoal, yGoal});
+		DrawPath(path2, 0, PathVisualsForStormTravel);
 	}
-	
+
+	const std::vector<std::pair<int, int>> path = Maps().aStar(Grid, {xBoat, yBoat}, {xGoal, yGoal});
+	DrawPath(path, 0, PathVisualsForNormalTravel);
 }
+
+void AWorldGenerator::SetBoatPathFinding(Aboat_blueprint* boat, bool bIsStorm)
+{
+	if (!boat) return;
+
+	// Remove this boat's previous path only
+	ClearTiles(boat->PathVisualsForTravel);
+
+	if (bIsStorm)
+	{
+		ClearTiles(PathVisualsForNormalTravel); // the path that was not chosen
+		boat->PathVisualsForTravel = PathVisualsForStormTravel;
+		PathVisualsForStormTravel.Reset();      // Reset, NOT ClearTiles: the overlays must stay
+	}
+	else
+	{
+		ClearTiles(PathVisualsForStormTravel);
+		boat->PathVisualsForTravel = PathVisualsForNormalTravel;
+		PathVisualsForNormalTravel.Reset();
+	}
+	boat->bIsStorm = bIsStorm;
+}
+
+
 
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 {	
@@ -267,58 +214,6 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			
 			// Set the Material for the spawned tile
 			
-			if (inGrid[i][j] == -1)
-			{
-				int TileOver = inGrid[i-1][j];
-				int TileUnder = inGrid[i+1][j];
-				int TileLeft = inGrid[i][j-1];
-				int TileRight = inGrid[i][j+1];
-				
-				//Center, no coastline
-				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-					
-				// Four corners
-				// Top Right
-				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Top Left
-				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Bottom Right
-				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Bottom left
-				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				
-				// The Four Sides
-				//Right side
-				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Bottom side
-				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Left side
-				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Top side
-				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				
-				//Ocean on Three sides
-				//Land to the left
-				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Land to the top
-				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Land to the right
-				if (TileOver > 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Land to the bottom
-				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				
-				//Ocean on opposite sides
-				//Ocean on Top and bottom
-				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				//Ocean on Right and Left
-				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
-				
-			}
-			if (inGrid[i][j] == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
-			if (inGrid[i][j] == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
-			if (inGrid[i][j] == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
-			if (inGrid[i][j] == 6) Tile->MeshComponent->SetMaterial(0, StormTile);
-			
 			if (Tile)
 			{
 				Tile->TileID = i+j*rows;
@@ -326,26 +221,30 @@ void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 			}
 		}
 	}
+	ChangeMap();
 }
 
 void AWorldGenerator::ChangeMap()
 {
-	GEngine->AddOnScreenDebugMessage(
-			-1,
-			2.0f,
-			FColor::Green,
-			"ChangeBack"
-		);
 	
 	std::vector<std::vector<int>> inGrid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
+	
+	for (AActor* actor : StormActorsArray)
+	{
+		AStormVisualization* StormActor = Cast<AStormVisualization>(actor);
+		if (!StormActor) continue;
+		StormActor->SetActorHiddenInGame(true);
+	}
 	
 	for (AMapTiles* Tile : SpawnedTiles)
 	{
 		if (!Tile)
 			continue;
 		
-		int row = Tile->TileID % inGrid.size();
-		int column = Tile->TileID / inGrid.size();
+		int id = Tile->TileID;
+		int row = id % inGrid.size();
+		int column = id / inGrid.size();
+		
 		
 		if (Tile)
 		{
@@ -360,58 +259,204 @@ void AWorldGenerator::ChangeMap()
 				
 				//Center, no coastline
 				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				//All coastline
+				if (TileOver > 0 && TileUnder > 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, AllCoastlineTile);
 					
 				// Four corners
 				// Top Right
-				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandCornerTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Top Left
-				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandCornerTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.75
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Bottom Right
-				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandCornerTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.25
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Bottom left
-				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandCornerTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.5
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				
 				// The Four Sides
 				//Right side
-				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder < 0 && TileLeft < 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandSideTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Bottom side
-				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandSideTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.25
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Left side
-				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandSideTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.50
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Top side
-				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder < 0 && TileLeft < 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandSideTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.75
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				
 				//Ocean on Three sides
 				//Land to the left
-				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandThreeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.25
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
+				
 				//Land to the top
-				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder > 0 && TileLeft > 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandThreeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.5
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Land to the right
-				if (TileOver > 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder > 0 && TileLeft > 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandThreeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.75
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Land to the bottom
-				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandThreeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				
 				//Ocean on opposite sides
 				//Ocean on Top and bottom
-				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver > 0 && TileUnder > 0 && TileLeft < 0 && TileRight < 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandOppositeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0.25
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				//Ocean on Right and Left
-				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)Tile->MeshComponent->SetMaterial(0, LandCenterTile);
+				if (TileOver < 0 && TileUnder < 0 && TileLeft > 0 && TileRight > 0)
+				{
+					DynamicMaterial = UMaterialInstanceDynamic::Create(LandOppositeSidesTile, this);
+					DynamicMaterial->SetScalarParameterValue(
+						FName("RotationAngle"),
+						0
+					);
+					Tile->MeshComponent->SetMaterial(0, DynamicMaterial);
+				}
 				
 			}
 			if (tileType == 1) Tile->MeshComponent->SetMaterial(0, TileOne);
 			if (tileType == 2) Tile->MeshComponent->SetMaterial(0, TileTwo);
 			if (tileType == 3) Tile->MeshComponent->SetMaterial(0, TileThree);
-			if (tileType == 6) Tile->MeshComponent->SetMaterial(0, StormTile);
+			if (tileType == 6)
+			{
+				int StormNumber = 0;
+				if (id == 1005)
+				{
+					StormNumber = 1;
+				}
+				if (id == 279)
+				{
+					StormNumber = 2;
+				}
+				if (id == 578)
+				{
+					StormNumber = 3;
+				}
+				
+				for (AActor* actor : StormActorsArray)
+				{
+					AStormVisualization* StormActor = Cast<AStormVisualization>(actor);
+					if (!StormActor) continue;
+					if (StormActor->StormType == StormNumber)
+					{
+						StormActor->SetActorHiddenInGame(false);
+					}
+				}
+			}
 		}
 	}
 }
 
-void AWorldGenerator::RemoveOverlay()
+void AWorldGenerator::RemoveOverlayOnMap()
+{
+	ClearTiles(PathVisualsForNormalTravel);
+	ClearTiles(PathVisualsForStormTravel);
+}
+
+void AWorldGenerator::ClearAllTiles()
 {
 	for (AMapTiles* Tile : SpawnedTiles)
 	{
-		if (!Tile)continue;
-		if (Tile)Tile->MeshComponent->SetOverlayMaterial(nullptr);
+		Tile->MeshComponent->SetOverlayMaterial(nullptr);
 	}
 }
+
 

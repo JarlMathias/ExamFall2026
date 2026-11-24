@@ -1,6 +1,5 @@
 #include "boat_blueprint.h"
 #include <vector>
-#include "WorldGenerator.h"
 #include "TimerManager.h"
 #include <limits>
 #include <Maps.h>
@@ -9,10 +8,13 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "GameTest2DGameInstance.h"
 #include "Inventory.h"
+#include "WorldGenerator.h"
 #include "Blueprint/UserWidget.h"
 #include "BoatWidget.h"
 
 TWeakObjectPtr<UUserWidget> Aboat_blueprint::CurrentlyOpenWidget;
+
+
 
 // Sets default values
 Aboat_blueprint::Aboat_blueprint()
@@ -44,13 +46,6 @@ Aboat_blueprint::Aboat_blueprint()
 
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
-	/*
-	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
-	if (GameInstance)
-	{
-		boatSpeed = GameInstance->GlobalBoatSpeed;
-	}
-	*/
 }
 
 // Called when the game starts or when spawned
@@ -59,6 +54,9 @@ void Aboat_blueprint::BeginPlay()
 	Super::BeginPlay();
 
 	BoxCollision->OnClicked.AddDynamic(this, &Aboat_blueprint::onBoxClicked);
+	
+	PathVisualsForTravel.Empty();
+	
 }
 
 // Called every frame
@@ -119,13 +117,6 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 		FoundBoat->MeshComp->SetOverlayMaterial(nullptr);
 	}
 
-	GEngine->AddOnScreenDebugMessage(
-		-1,
-		2.0f,
-		FColor::Green,
-		GetName()
-	);
-
 	currentBoat = true;
 	MeshComp->SetOverlayMaterial(OverlayMaterial);
 
@@ -136,16 +127,19 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	{
 		portPos = Port->GetActorLocation();
 	}
-	AWorldGenerator* FoundWorldGen = Cast<AWorldGenerator>(
+	
+	AWorldGenerator* WorldGen = Cast<AWorldGenerator>(
 		UGameplayStatics::GetActorOfClass(
 			GetWorld(),
-			AWorldGenerator::StaticClass()));
-	if (FoundWorldGen)
+			AWorldGenerator::StaticClass())
+	);
+	
+	if (WorldGen)
 	{
-		FoundWorldGen->RemoveOverlay();
+		WorldGen->RemoveOverlayOnMap();
 		if (Port)
 		{
-			FoundWorldGen->PathVisulization(currentPos.X, currentPos.Y, portPos.X, portPos.Y);
+			WorldGen->PathVisulization(currentPos.X, currentPos.Y, portPos.X, portPos.Y);
 		}
 	}
 }
@@ -180,10 +174,11 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 
 void Aboat_blueprint::boatMove()
 {
+
 	//Checks if the boat has run over any hazard
-	if (stormOnlyHitOnce > 0)
+	if (stormOnlyHitOnce < 1)
 	{
-		CheckTileBoatOn(inDirections[CurrentDirectionIndex - 1].first, inDirections[CurrentDirectionIndex - 1].second);
+		CheckTileBoatOn();
 	}
 	else
 	{
@@ -192,23 +187,36 @@ void Aboat_blueprint::boatMove()
 	
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
 	
-	int cost = Grid[inDirections[CurrentDirectionIndex].first][inDirections[CurrentDirectionIndex].second];
-	float boatSpeedCost = boatSpeed * cost;
-	
 	// checks if the boat has reached the end
 	if (CurrentDirectionIndex >= inDirections.size())
 	{
 		atDestination = true;
+		if (AWorldGenerator* WG = Cast<AWorldGenerator>(
+			UGameplayStatics::GetActorOfClass(GetWorld(), AWorldGenerator::StaticClass())))
+		{
+			WG->ClearTiles(PathVisualsForTravel);
+		}
 		return;
 	}
-
 	atDestination = false;
-
+	
+	AWorldGenerator* WorldGen = Cast<AWorldGenerator>(
+		UGameplayStatics::GetActorOfClass(
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
+	
+	SetBoatRotation();
+	boatPathVisuals();
+	
+	
 	// converts the directions gotten from the algorithm into a usable vector
 	int xMoveTo = inDirections[CurrentDirectionIndex].first * 100;
 	int yMoveTO = inDirections[CurrentDirectionIndex].second * 100;
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 10);
-
+	
+	int cost = Grid[inDirections[CurrentDirectionIndex].first][inDirections[CurrentDirectionIndex].second];
+	float boatSpeedCost = boatSpeed * cost;
 	// increases the index to show that the pawn has moved
 	CurrentDirectionIndex++;
 
@@ -223,7 +231,7 @@ void Aboat_blueprint::boatMove()
 	UKismetSystemLibrary::MoveComponentTo(
 		GetRootComponent(),
 		newLocation,
-		{0, 0, 0},
+		ToTurnRot,
 		false,
 		false,
 		boatSpeedCost,
@@ -233,18 +241,20 @@ void Aboat_blueprint::boatMove()
 	);
 }
 
-void Aboat_blueprint::CheckTileBoatOn(int row, int col)
+void Aboat_blueprint::CheckTileBoatOn()
 {
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
-
-	int TileType = Grid[row][col]; //Need to change the grid to the global map grid
+	
+	int curX = inDirections[CurrentDirectionIndex - 1].first;
+	int curY = inDirections[CurrentDirectionIndex - 1].second;
+	
+	int TileType = Grid[curX][curY]; //Need to change the grid to the global map grid
 
 	if (TileType == 6)
 	{
 		Inventory->HalfAllItems();
+		stormOnlyHitOnce = 4;
 	} 
-	
-	stormOnlyHitOnce = 4;
 }
 
 void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
@@ -257,12 +267,64 @@ void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
 	int32 goalX = boatPos.X;
 	int32 goalY = boatPos.Y;
 
-	if (bAvoidStorm) boatDirections(1, GameInstance->NotStormMap, goalX, goalY);
+	if (bAvoidStorm == true)
+	{
+		boatDirections(1, GameInstance->NotStormMap, goalX, goalY);
+	}
 	else boatDirections(1, GameInstance->Map, goalX, goalY);
+}
+
+void Aboat_blueprint::SetBoatRotation()
+{
+	if ( CurrentDirectionIndex < 1 || CurrentDirectionIndex == inDirections.size())
+	{
+		return;
+	}
+	else
+	{
+		
+		int curX = inDirections[CurrentDirectionIndex - 1].first;
+		int curY = inDirections[CurrentDirectionIndex - 1].second;
+		int nextX = inDirections[CurrentDirectionIndex].first;
+		int nextY = inDirections[CurrentDirectionIndex].second;
+			
+		FVector NextDirection(
+			nextX - curX,
+			nextY - curY,
+			0
+		);
+
+		FRotator TargetRotation = NextDirection.Rotation();
+
+		ToTurnRot = TargetRotation;
+	}
 }
 
 // Called to bind functionality to input
 void Aboat_blueprint::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+}
+
+void Aboat_blueprint::boatPathVisuals()
+{
+	
+	if ( CurrentDirectionIndex < 1 || CurrentDirectionIndex == inDirections.size())
+	{
+		return;
+	}
+	else
+	{
+		AWorldGenerator* WorldGen = Cast<AWorldGenerator>(
+			UGameplayStatics::GetActorOfClass(
+				GetWorld(),
+				AWorldGenerator::StaticClass())
+		);
+		
+		if (WorldGen)
+		{
+			WorldGen->ClearTiles(PathVisualsForTravel);
+			WorldGen->DrawPath(inDirections, CurrentDirectionIndex, PathVisualsForTravel);
+		}
+	}
 }
