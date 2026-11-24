@@ -3,7 +3,7 @@
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
 
-
+// Updates the displayed cost when the owning monument creates the prompt.
 void UMonument_Widget::SetPrice(int32 Price)
 {
 	if (PriceText)
@@ -17,6 +17,7 @@ void UMonument_Widget::NativeConstruct()
 {
 	Super::NativeConstruct();
 
+	// AddUniqueDynamic prevents duplicate bindings if the widget is reconstructed.
 	if (ConfirmPurchaseButton)
 	{
 		ConfirmPurchaseButton->OnClicked.AddUniqueDynamic(
@@ -32,10 +33,12 @@ void UMonument_Widget::NativeConstruct()
 
 void UMonument_Widget::HandleConfirmPurchaseClicked()
 {
+	// The actor validates funds and starts construction in response.
 	OnPurchaseConfirmed.Broadcast();
 }
 
 void UMonument_Widget::HandleCloseClicked()
 {
+	// Let the actor remove the prompt and restore game input.
 	OnCloseRequested.Broadcast();
 }

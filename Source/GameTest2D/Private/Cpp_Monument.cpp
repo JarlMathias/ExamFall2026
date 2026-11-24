@@ -42,6 +42,7 @@ ACpp_Monument::ACpp_Monument()
 void ACpp_Monument::BeginPlay()
 {
 	Super::BeginPlay();
+	// The box handles visibility-channel mouse traces; the mesh itself has no collision.
 	BoxCollision->OnClicked.AddDynamic(this, &ACpp_Monument::OnBoxClicked);
 	
 }
@@ -84,6 +85,7 @@ void ACpp_Monument::HandlePriceWidgetCloseRequested()
 
 void ACpp_Monument::ConfirmMonumentPurchase()
 {
+	// Ignore repeated confirmations after construction has started.
 	if (MonumentState != EMonumentState::UnBuilt) return;
 
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(UGameplayStatics::GetGameInstance(this));
@@ -110,8 +112,7 @@ void ACpp_Monument::ConfirmMonumentPurchase()
 	MonumentState = EMonumentState::Building;
 	SetActorTickEnabled(true);
 	
-	
-	//Win when build timer is done
+	// Construction completion triggers the win screen.
 	GetWorldTimerManager().SetTimer(
 		BuildTimerHandle,
 		this,
@@ -124,7 +125,7 @@ void ACpp_Monument::ShowMonumentPrice()
 {
 	if (MonumentPriceWidgetInstance)
 	{
-		return; // Already open
+		return; // Avoid creating a second copy of the prompt.
 	}
 
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
@@ -152,6 +153,7 @@ void ACpp_Monument::ShowMonumentPrice()
 
 void ACpp_Monument::FinishedBuilding()
 {
+	// Mark completion before opening the result screen so progress reports 100%.
 	MonumentState = EMonumentState::Built;
 	ShowEndScreen(true);
 	
@@ -161,6 +163,7 @@ void ACpp_Monument::FinishedBuilding()
 	
 float ACpp_Monument::GetBuildProgress() const
 {
+	// The timer's elapsed fraction drives both Blueprint progress displays and mesh growth.
 	switch (MonumentState)
 	{
 	case EMonumentState::Built:
@@ -195,6 +198,7 @@ void ACpp_Monument::ShowEndScreen(bool bWon)
 	WinLoseWidgetInstance->SetResult(bWon);
 	WinLoseWidgetInstance->AddToViewport(100);
 	
+	// Freeze gameplay and direct input to the result screen until the player restarts or quits.
 	UGameplayStatics::SetGamePaused(this, true);
 	FInputModeUIOnly InputMode;
 	InputMode.SetWidgetToFocus(WinLoseWidgetInstance->TakeWidget());
@@ -210,6 +214,7 @@ void ACpp_Monument::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	if (MonumentState == EMonumentState::Building)
 	{
+		// Grow the mesh vertically with build progress; keep a small visible minimum while building.
 		const float BuildProgress = FMath::Max(GetBuildProgress(), 0.5f);
 		MonumentMesh->SetRelativeScale3D(FVector(1.f, 1.f, BuildProgress));
 	}
