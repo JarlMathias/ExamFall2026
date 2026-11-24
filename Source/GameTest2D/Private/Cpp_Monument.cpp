@@ -9,6 +9,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
 #include "Serialization/BulkDataRegistry.h"
+#include "Monument_Widget.h"
 
 // Sets default values
 ACpp_Monument::ACpp_Monument()
@@ -48,7 +49,41 @@ void ACpp_Monument::BeginPlay()
 
 void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-	// Already building or finished, ignore further clicks
+	// Clicking the monument only opens the price prompt.
+	if (MonumentState == EMonumentState::UnBuilt)
+	{
+		ShowMonumentPrice();
+	}
+	else if (MonumentPriceWidgetInstance)
+	{
+		MonumentPriceWidgetInstance->RemoveFromParent();
+		MonumentPriceWidgetInstance = nullptr;
+	}
+}
+
+
+void ACpp_Monument::HandlePurchaseConfirmed()
+{
+	ConfirmMonumentPurchase();
+}
+
+void ACpp_Monument::HandlePriceWidgetCloseRequested()
+{
+	if (MonumentPriceWidgetInstance)
+	{
+		MonumentPriceWidgetInstance->RemoveFromParent();
+		MonumentPriceWidgetInstance = nullptr;
+	}
+
+	if (APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr)
+	{
+		PC->SetInputMode(FInputModeGameAndUI());
+		PC->bShowMouseCursor = true;
+	}
+}
+
+void ACpp_Monument::ConfirmMonumentPurchase()
+{
 	if (MonumentState != EMonumentState::UnBuilt) return;
 
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(UGameplayStatics::GetGameInstance(this));
@@ -61,6 +96,17 @@ void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey But
 	}
 	
 	GI->Gold -= MonumentPrice;
+	if (MonumentPriceWidgetInstance)
+	{
+		MonumentPriceWidgetInstance->RemoveFromParent();
+		MonumentPriceWidgetInstance = nullptr;
+	}
+	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		PC->SetInputMode(FInputModeGameAndUI());
+		PC->bShowMouseCursor = true;
+	}
+
 	MonumentState = EMonumentState::Building;
 	SetActorTickEnabled(true);
 	
@@ -72,6 +118,36 @@ void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey But
 		&ACpp_Monument::FinishedBuilding,
 		BuildTime,
 		false);
+}
+
+void ACpp_Monument::ShowMonumentPrice()
+{
+	if (MonumentPriceWidgetInstance)
+	{
+		return; // Already open
+	}
+
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	if (!PC || !MonumentPriceWidgetClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s: MonumentPriceWidgetClass is not set"), *GetName());
+		return;
+	}
+
+	MonumentPriceWidgetInstance = CreateWidget<UMonument_Widget>(PC, MonumentPriceWidgetClass);
+	if (MonumentPriceWidgetInstance)
+	{
+		MonumentPriceWidgetInstance->SetPrice(MonumentPrice);
+		MonumentPriceWidgetInstance->OnPurchaseConfirmed.AddUniqueDynamic(
+			this, &ACpp_Monument::HandlePurchaseConfirmed);
+		MonumentPriceWidgetInstance->OnCloseRequested.AddUniqueDynamic(
+			this, &ACpp_Monument::HandlePriceWidgetCloseRequested);
+		MonumentPriceWidgetInstance->AddToViewport();
+		PC->bShowMouseCursor = true;
+		FInputModeGameAndUI InputMode;
+		InputMode.SetWidgetToFocus(MonumentPriceWidgetInstance->TakeWidget());
+		PC->SetInputMode(InputMode);
+	}
 }
 
 void ACpp_Monument::FinishedBuilding()

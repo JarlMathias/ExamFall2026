@@ -17,6 +17,22 @@ USkillTree::~USkillTree()
 	AllNodes.Empty();
 }
 
+void USkillTree::Reset()
+{
+	for (FSkillTreeNode* Node : AllNodes)
+	{
+		delete Node;
+	}
+
+	AllNodes.Empty();
+	Root = nullptr;
+	
+	if (GI)
+	{
+		BuildTree(GI);
+	}
+}
+
 
 void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 {

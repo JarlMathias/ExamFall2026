@@ -16,6 +16,8 @@ public:
 	USkillTree();
 	~USkillTree();
 	
+	void Reset();
+	
 	void BuildTree(UGameTest2DGameInstance* GameInstance);
 	
 	FSkillTreeNode* GetRoot() const;

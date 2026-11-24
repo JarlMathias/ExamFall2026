@@ -42,6 +42,15 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
     	return *Multiplier;
 }
 
+void UGameTest2DGameInstance::ResetGameData()
+{
+	Gold = 100;
+	GlobalBoatSpeed = 1.0f;
+	GlobalBoatCapacity = 10;
+	SkillTree->Reset();
+	// reset every other variable here
+}
+
 void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName)
 {
 	Map = Maps().inCSV(mapName);
