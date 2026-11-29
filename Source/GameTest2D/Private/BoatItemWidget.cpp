@@ -1,5 +1,6 @@
 ﻿#include "BoatItemWidget.h"
 #include "boat_blueprint.h"
+#include "Cpp_ResourcePointChild.h"
 #include "C_PortBase.h"
 #include "GameTest2DGameInstance.h"
 #include "Inventory.h"
@@ -101,7 +102,7 @@ void UBoatItemWidget::OnSellButtonClicked()
 
 	if (!Boat->atDestination || !Boat->currentBoat) return;
 	if (Boat->CurrentPort != Boat->CurrentPortForPath) return;
-	if (Boat->CurrentPort->GetClass() != AC_PortBase::StaticClass()) return;
+	if (!Boat->CurrentPort->IsA(AC_PortBase::StaticClass()) || Boat->CurrentPort->IsA(ACpp_ResourcePointChild::StaticClass())) return;
 
 	GI->Gold += ItemPrice;
 	Boat->Inventory->RemoveItem(Item, 1);
