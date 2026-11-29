@@ -60,7 +60,7 @@ void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName
 
 void UGameTest2DGameInstance::GoldUpdate()
 {
-	if (Gold > 100*PiratesSpawned)
+	if (Gold > 99*PiratesSpawned)
 	{
 		APirateShip* Pirate = GetWorld()->SpawnActor<APirateShip>(
 			PirateShipClass, 

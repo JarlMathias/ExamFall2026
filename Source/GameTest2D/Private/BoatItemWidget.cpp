@@ -15,6 +15,18 @@ void UBoatItemWidget::NativeConstruct()
 	{
 		ItemPrice = static_cast<float>(Boat->GetSellValue(Item));
 		
+		if (!Boat->CurrentPortForPath)
+		{
+			GEngine->AddOnScreenDebugMessage(
+		-1,
+		2.0f,
+		FColor::Green,
+		"no port path"
+			);
+			
+			return;
+		}
+		
 		if (Item.ItemData->ItemID == "Driftwood")
 		{
 			ItemPrice = FMath::RoundToInt32(ItemPrice * Boat->CurrentPortForPath->DriftwoodSellMultiplier);

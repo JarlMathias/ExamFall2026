@@ -61,7 +61,7 @@ public:
 	UFUNCTION()
 	void changeMap(FString mapName, FString notStormMapName);
 	
-	UFUNCTION()
+	UFUNCTION(BlueprintCallable)
 	void GoldUpdate();
 	TSubclassOf<APirateShip> PirateShipClass;
 	int PiratesSpawned = 1;
