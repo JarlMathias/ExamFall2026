@@ -187,6 +187,12 @@ void AWorldGenerator::SetBoatPathFinding(Aboat_blueprint* boat, bool bIsStorm)
 void AWorldGenerator::GenerateMap(const std::vector<std::vector<int>>& inGrid)
 {	
 	
+	if (inGrid.empty())
+	{
+		UE_LOG(LogTemp, Error, TEXT("GenerateMap: Grid is empty!"));
+		return;
+	}
+	
 	int rows = inGrid.size();
 	int collums = inGrid[0].size();
 	
