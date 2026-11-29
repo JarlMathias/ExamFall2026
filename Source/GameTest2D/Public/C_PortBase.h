@@ -1,7 +1,6 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "IDetailTreeNode.h"
 #include "GameFramework/Actor.h"
 #include "InputCoreTypes.h"
 #include "Item.h"

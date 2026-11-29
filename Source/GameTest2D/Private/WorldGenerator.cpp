@@ -4,11 +4,9 @@
 #include "WorldGenerator.h"
 #include "boat_blueprint.h"
 #include "Maps.h"
-#include "ViewportInteractionTypes.h"
 #include "Engine/Engine.h"
 #include "Misc/Paths.h"
 #include "GameTest2DGameInstance.h"
-#include "Misc/AsyncTaskNotification.h"
 
 // Sets default values
 AWorldGenerator::AWorldGenerator()
