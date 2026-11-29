@@ -1,3 +1,5 @@
+/** @file Cpp_ResourcePointChild.cpp
+ * @brief Implementation of ACpp_ResourcePointChild. */
 
 #include "Cpp_ResourcePointChild.h"
 #include "Inventory.h"
@@ -8,18 +10,20 @@
 #include "Kismet/GameplayStatics.h"
 #include "ResourceWidget.h"
 
+/** @brief Default constructor; components come from AC_PortBase. */
 ACpp_ResourcePointChild::ACpp_ResourcePointChild()
 {
 
 
 }
 
+/** @brief Sets up the inventory and starts the looping timers. */
 void ACpp_ResourcePointChild::BeginPlay()
 {
 	// Super binds the port click from AC_PortBase
 	Super::BeginPlay();
 	
-	//only one item per inventory
+	// Only one item type (slot) in this inventory; the stored amount is limited by MaxStorage instead
 	Inventory->MaxSize = 1;
 	
 	
@@ -38,6 +42,7 @@ void ACpp_ResourcePointChild::BeginPlay()
 		true);
 }
 
+/** @brief Gathers resources into the point's storage. */
 void ACpp_ResourcePointChild::OnGatherFinished()
 {
 	
@@ -51,6 +56,7 @@ void ACpp_ResourcePointChild::OnGatherFinished()
 	Inventory->AddItem(ResourceItem, FMath::Min(GatherAmount, Space));
 }
 
+/** @brief Transfers stored resources to docked boats. */
 void ACpp_ResourcePointChild::OnCollectFinished()
 {
 	if (!ResourceItem.ItemData) return;
@@ -81,6 +87,7 @@ void ACpp_ResourcePointChild::OnCollectFinished()
 	}
 }
 
+/** @brief Opens the resource widget for this point. */
 void ACpp_ResourcePointChild::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
 	// Close the previously opened widget, if it is still valid.

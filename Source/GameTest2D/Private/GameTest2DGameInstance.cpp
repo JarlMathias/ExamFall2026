@@ -1,4 +1,6 @@
-﻿#include "GameTest2DGameInstance.h"
+﻿/** @file GameTest2DGameInstance.cpp
+ * @brief Implementation of UGameTest2DGameInstance. */
+#include "GameTest2DGameInstance.h"
 
 #include "BoatWidget.h"
 #include "InventoryWidget.h"
@@ -7,6 +9,7 @@
 #include "SkillTree.h"
 
 
+/** @brief Initializes maps, skill tree and starting gold. */
 void UGameTest2DGameInstance::Init()
 {
 	Super::Init();
@@ -21,6 +24,7 @@ void UGameTest2DGameInstance::Init()
 	Gold = 100;
 }
 
+/** @brief Multiplies an item's sell-price multiplier by (1 + Percentage/100). */
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
 {
 	// Create initial multiplier at 100% if it does not exist already
@@ -30,6 +34,7 @@ void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
     	Multiplier *= 1.0f + (Percentage / 100.0f);
 }
 
+/** @brief Returns the item's sell-price multiplier (1.0 if unmodified). */
 float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
 {
 	const float* Multiplier = SellPriceMultipliers.Find(ItemID);
@@ -43,6 +48,7 @@ float UGameTest2DGameInstance::GetSellPriceMultiplier(FName ItemID) const
     	return *Multiplier;
 }
 
+/** @brief Restores starting values of global game data. */
 void UGameTest2DGameInstance::ResetGameData()
 {
 	Gold = 100;
@@ -52,12 +58,14 @@ void UGameTest2DGameInstance::ResetGameData()
 	// reset every other variable here
 }
 
+/** @brief Reloads Map and NotStormMap from the given CSV files. */
 void UGameTest2DGameInstance::changeMap(FString mapName, FString notStormMapName)
 {
 	Map = Maps().inCSV(mapName);
 	NotStormMap = Maps().inCSV(notStormMapName);
 }
 
+/** @brief Spawns a pirate ship if the gold threshold is exceeded. */
 void UGameTest2DGameInstance::GoldUpdate()
 {
 	if (Gold > 1000*PiratesSpawned)
@@ -73,6 +81,7 @@ void UGameTest2DGameInstance::GoldUpdate()
 	}
 }
 
+/** @brief Spawns and registers a new boat. */
 void UGameTest2DGameInstance::SpawnBoat()
 {
 	Aboat_blueprint* boat = GetWorld()->SpawnActor<Aboat_blueprint>(
@@ -89,6 +98,7 @@ void UGameTest2DGameInstance::SpawnBoat()
 	}
 }
 
+/** @brief Pushes GlobalBoatSpeed to all boats in the world. */
 void UGameTest2DGameInstance::UpdateBoatSpeed()
 {
 		GEngine->AddOnScreenDebugMessage(
@@ -121,6 +131,7 @@ void UGameTest2DGameInstance::UpdateBoatSpeed()
 	}
 }
 
+/** @brief Pushes GlobalBoatCapacity to all boat inventories in the world. */
 void UGameTest2DGameInstance::UpdateBoatCapacity()
 {
 	GEngine->AddOnScreenDebugMessage(
@@ -153,6 +164,7 @@ void UGameTest2DGameInstance::UpdateBoatCapacity()
 	}	
 }
 
+/** @brief Refreshes any open boat or port widget. */
 void UGameTest2DGameInstance::RefreshWidgets()
 {
 	if (Aboat_blueprint::CurrentlyOpenWidget.IsValid())

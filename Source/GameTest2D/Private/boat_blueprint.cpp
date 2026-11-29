@@ -1,3 +1,6 @@
+/** @file boat_blueprint.cpp
+ * @brief Implementation of Aboat_blueprint: selection, A* pathfinding, tile-by-tile movement and hazards. */
+
 #include "boat_blueprint.h"
 #include <vector>
 #include "WorldGenerator.h"
@@ -14,19 +17,20 @@
 
 TWeakObjectPtr<UUserWidget> Aboat_blueprint::CurrentlyOpenWidget;
 
-// Sets default values
+/** @brief Creates and configures the boat's components. */
 Aboat_blueprint::Aboat_blueprint()
 {
 	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-	// Enable ticking
+	// Enable ticking (duplicates the line above)
 	PrimaryActorTick.bCanEverTick = true;
 
 	// Create root component
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 
+	// Box collision used as the click target
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollision"));
 	BoxCollision->SetupAttachment(RootComponent);
 
@@ -35,6 +39,7 @@ Aboat_blueprint::Aboat_blueprint()
 	MeshComp->SetupAttachment(RootComponent);
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
+	// Clickable through visibility traces, overlaps world-dynamic actors, ignores everything else
 	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	BoxCollision->SetCollisionObjectType(ECC_GameTraceChannel1);
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
@@ -46,7 +51,7 @@ Aboat_blueprint::Aboat_blueprint()
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 }
 
-// Called when the game starts or when spawned
+/** @brief Binds the click handler and resets path visuals. */
 void Aboat_blueprint::BeginPlay()
 {
 	Super::BeginPlay();
@@ -57,14 +62,16 @@ void Aboat_blueprint::BeginPlay()
 	
 }
 
-// Called every frame
+/** @brief Called every frame. */
 void Aboat_blueprint::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 }
 
+/** @brief Selects this boat, opens its widget and previews the path to the selected port. */
 void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
+	// Sort the inventory before it is shown
 	switch (SortType)
 	{
 	case EItemSortType::CostValue:
@@ -87,6 +94,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	}
 
 	CurrentlyOpenWidget.Reset();
+	// Create and show this boat's widget
 	UWorld* World = GetWorld();
 	APlayerController* PC = World->GetFirstPlayerController();
 	WidgetInstance = CreateWidget<UBoatWidget>(
@@ -100,6 +108,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 
 	CurrentlyOpenWidget = WidgetInstance;
 
+	// Deselect every boat, then select and highlight this one
 	TArray<AActor*> FoundActors;
 	UGameplayStatics::GetAllActorsOfClass(
 		GetWorld(),
@@ -118,6 +127,7 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	currentBoat = true;
 	MeshComp->SetOverlayMaterial(OverlayMaterial);
 
+	// Preview the path from this boat to its selected port
 	FVector currentPos = GetActorLocation();
 	FVector portPos = FVector(0, 0, 0);
 	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPortForPath);
@@ -142,11 +152,11 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	}
 }
 
-// Sets how long the path is and runs the move function
+/** @brief Runs A* from the boat's tile to the goal tile and starts moving along the result. */
 void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX,
                                      int inGoalY)
 {
-	// Gets the boats position, and make sure they are natural/whole numbers
+	// Convert the boat position and the goal from world units to tile indices, clamped to the grid
 	FVector actorLocation{GetActorLocation()};
 	int xStart = FMath::Clamp(floor(actorLocation.X / 100), 0, inGrid.size() - 1);
 	int yStart = FMath::Clamp(floor(actorLocation.Y / 100), 0, inGrid[0].size() - 1);
@@ -156,23 +166,25 @@ void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vecto
 
 	std::pair<int, int> starts = {xStart, yStart};
 	std::pair<int, int> goals = {xGoal, yGoal};
+	// Cannot pathfind from an impassable tile
 	if (inGrid[xStart][yStart] == -1)
 	{
 		return;
 	}
 	else
 	{
+		// Run A* with a map, a start and an end
 		inDirections = Maps().aStar(inGrid, starts, goals);
 
-		CurrentDirectionIndex = iteration; // set the increment to 0
+		CurrentDirectionIndex = iteration; // start index into the path (1 skips the start tile)
 		boatMove();
 	}
-	// run a* with a map, a start and an end
 }
 
+/** @brief Moves one tile along the path and re-schedules itself through a latent MoveComponentTo. */
 void Aboat_blueprint::boatMove()
 {
-	//Checks if the boat has run over any hazard
+	// Check if the boat has run over any hazard, unless still immune after a recent storm hit
 	if (stormOnlyHitOnce < 1)
 	{
 		CheckTileBoatOn();
@@ -184,7 +196,7 @@ void Aboat_blueprint::boatMove()
 	
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
 	
-	// checks if the boat has reached the end
+	// Check if the boat has reached the end of the path
 	if (CurrentDirectionIndex >= inDirections.size())
 	{
 		atDestination = true;
@@ -207,24 +219,25 @@ void Aboat_blueprint::boatMove()
 	boatPathVisuals();
 	
 	
-	// converts the directions gotten from the algorithm into a usable vector
+	// Convert the next path tile from the algorithm into a world location
 	int xMoveTo = inDirections[CurrentDirectionIndex].first * 100;
 	int yMoveTO = inDirections[CurrentDirectionIndex].second * 100;
 	FVector newLocation = FVector(xMoveTo, yMoveTO, 10);
 	
+	// Move duration scales with the tile cost
 	int cost = Grid[inDirections[CurrentDirectionIndex].first][inDirections[CurrentDirectionIndex].second];
 	float boatSpeedCost = boatSpeed * cost;
-	// increases the index to show that the pawn has moved
+	// Advance the index to show that the pawn has moved
 	CurrentDirectionIndex++;
 
-	// Set up to call the function again
+	// Latent action info so boatMove is called again when the move completes
 	FLatentActionInfo LatentInfo{};
 	LatentInfo.CallbackTarget = this;
 	LatentInfo.UUID = -1;
 	LatentInfo.Linkage = 0;
 	LatentInfo.ExecutionFunction = FName("boatMove");
 
-	//Move and recursively call this function
+	// Move and recursively call this function
 	UKismetSystemLibrary::MoveComponentTo(
 		GetRootComponent(),
 		newLocation,
@@ -234,10 +247,11 @@ void Aboat_blueprint::boatMove()
 		boatSpeedCost,
 		true,
 		EMoveComponentAction::Move,
-		LatentInfo // wait 1 second before running the function again
+		LatentInfo // runs boatMove again once the move (boatSpeedCost seconds) finishes
 	);
 }
 
+/** @brief Halves the cargo when the boat enters a storm tile (type 6). */
 void Aboat_blueprint::CheckTileBoatOn()
 {
 	std::vector<std::vector<int>> Grid = Cast<UGameTest2DGameInstance>(GetGameInstance())->Map;
@@ -245,8 +259,9 @@ void Aboat_blueprint::CheckTileBoatOn()
 	int curX = inDirections[CurrentDirectionIndex - 1].first;
 	int curY = inDirections[CurrentDirectionIndex - 1].second;
 	
-	int TileType = Grid[curX][curY]; //Need to change the grid to the global map grid
+	int TileType = Grid[curX][curY]; // Grid is the global map from the game instance
 
+	// Storm tile: halve all items and skip hazard checks for the next 4 moves
 	if (TileType == 6)
 	{
 		Inventory->HalfAllItems();
@@ -254,6 +269,7 @@ void Aboat_blueprint::CheckTileBoatOn()
 	} 
 }
 
+/** @brief Sends the boat to a port, optionally pathfinding on the storm-free map. */
 void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
 {
 	UGameTest2DGameInstance* GameInstance = Cast<UGameTest2DGameInstance>(GetGameInstance());
@@ -271,6 +287,7 @@ void Aboat_blueprint::HandleBoatMove(AC_PortBase* port, bool bAvoidStorm)
 	else boatDirections(1, GameInstance->Map, goalX, goalY);
 }
 
+/** @brief Points ToTurnRot from the current path tile towards the next one. */
 void Aboat_blueprint::SetBoatRotation()
 {
 	if ( CurrentDirectionIndex < 1 || CurrentDirectionIndex == inDirections.size())
@@ -297,12 +314,13 @@ void Aboat_blueprint::SetBoatRotation()
 	}
 }
 
-// Called to bind functionality to input
+/** @brief Called to bind functionality to input. */
 void Aboat_blueprint::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 }
 
+/** @brief Clears and redraws the remaining travel path. */
 void Aboat_blueprint::boatPathVisuals()
 {
 	

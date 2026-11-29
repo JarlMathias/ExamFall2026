@@ -1,10 +1,13 @@
-﻿#include "WinLoseWidget.h"
+﻿/** @file WinLoseWidget.cpp
+ * @brief Implementation of UWinLoseWidget. */
+#include "WinLoseWidget.h"
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 
+/** @brief Binds the restart and quit buttons. */
 void UWinLoseWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -27,6 +30,7 @@ void UWinLoseWidget::NativeConstruct()
 }
 
 
+/** @brief Shows the win or lose text. */
 void UWinLoseWidget::SetResult(bool bWon)
 {
 	if (ResultText)
@@ -36,6 +40,7 @@ void UWinLoseWidget::SetResult(bool bWon)
 	}
 }
 
+/** @brief Restarts the level by reopening it. */
 void UWinLoseWidget::OnRestartButtonClicked()
 {
 	// Reload the current map to start the level again.
@@ -45,6 +50,7 @@ void UWinLoseWidget::OnRestartButtonClicked()
 }
 
 
+/** @brief Exits the game. */
 void UWinLoseWidget::OnQuitButtonClicked()
 {
 	// Exit the application using the owning player controller.

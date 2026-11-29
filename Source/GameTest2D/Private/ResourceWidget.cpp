@@ -1,4 +1,6 @@
-﻿#include "ResourceWidget.h"
+﻿/** @file ResourceWidget.cpp
+ * @brief Implementation of UResourceWidget. */
+#include "ResourceWidget.h"
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "WorldGenerator.h"
@@ -6,6 +8,7 @@
 #include "Components/TextBlock.h"
 #include "Kismet/GameplayStatics.h"
 
+/** @brief Binds UI events, refreshes texts and previews the path from the selected boat. */
 void UResourceWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -38,6 +41,7 @@ void UResourceWidget::NativeConstruct()
 	
 	RefreshInventory();
 	
+	// Find the selected boat, and make every boat target this point for path previews
 	Aboat_blueprint* boat = nullptr;
 	TArray<AActor*> FoundActors;
 
@@ -61,6 +65,7 @@ void UResourceWidget::NativeConstruct()
 		}
 	}
 	
+	// Draw a path preview from the selected boat to this resource point
 	FVector portPos = ResourcePoint->GetTransform().GetLocation();
 	FVector boatPos = boat->GetActorLocation();
 	
@@ -76,6 +81,7 @@ void UResourceWidget::NativeConstruct()
 	}
 }
 
+/** @brief Unbinds events and clears the path overlay. */
 void UResourceWidget::NativeDestruct()
 {
 	Super::NativeDestruct();
@@ -97,6 +103,7 @@ void UResourceWidget::NativeDestruct()
 	}
 }
 
+/** @brief Shows the first stored item's name, description and amount. */
 void UResourceWidget::RefreshInventory()
 {
 	const TArray<FItem>& Items = ResourcePoint->Inventory->GetItems();
@@ -141,11 +148,13 @@ void UResourceWidget::RefreshInventory()
 	}
 }
 
+/** @brief Closes the widget. */
 void UResourceWidget::OnCloseClicked()
 {
 	RemoveFromParent();
 }
 
+/** @brief Sends the selected boat here on the regular map. */
 void UResourceWidget::OnTravelClicked()
 {
 	Aboat_blueprint* boat = nullptr;
@@ -185,6 +194,7 @@ void UResourceWidget::OnTravelClicked()
 	boat->HandleBoatMove(ResourcePoint, false);
 }
 
+/** @brief Sends the selected boat here avoiding storms. */
 void UResourceWidget::OnNotStormTravelClicked()
 {
 	Aboat_blueprint* boat = nullptr;
@@ -224,11 +234,13 @@ void UResourceWidget::OnNotStormTravelClicked()
 	boat->HandleBoatMove(ResourcePoint, true);
 }
 
+/** @brief Sets the displayed resource point. */
 void UResourceWidget::SetResourcePoint(AC_PortBase* InPort)
 {
 	ResourcePoint = InPort;
 }
 
+/** @brief Re-reads the resource point's inventory into the texts. */
 void UResourceWidget::Refresh()
 {
 	RefreshInventory();

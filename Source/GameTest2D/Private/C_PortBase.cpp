@@ -1,3 +1,6 @@
+/** @file C_PortBase.cpp
+ * @brief Implementation of AC_PortBase: component setup and opening the port widget on click. */
+
 #include "C_PortBase.h"
 
 #include "BoatWidget.h"
@@ -15,7 +18,7 @@
 // Static variables have to be defined once in a .cpp file, starts with no widget open
 TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
 
-// Sets default values
+/** @brief Creates and configures the port's components. */
 AC_PortBase::AC_PortBase()
 {
 	// Ports don't need to update every frame
@@ -24,7 +27,7 @@ AC_PortBase::AC_PortBase()
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 	
-	// Create the click box and make it the root, so everything else is attached to it
+	// Create the click box and attach it to the root component
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollision"));
 	BoxCollision->SetupAttachment(RootComponent);
 
@@ -34,18 +37,18 @@ AC_PortBase::AC_PortBase()
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 
-	// Create the mesh and attach it to the box, no collision so the box gets the clicks
+	// Create the mesh and attach it to the root, no collision so the box gets the clicks
 	PortMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PortMesh"));
 	PortMesh->SetupAttachment(RootComponent);
 	PortMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	Inventory = CreateDefaultSubobject<UInventory>(TEXT("Inventory"));
 	
-	// Change to what port inventory should be
+	// Maximum port inventory size; change to what the port inventory should be
 	Inventory->MaxSize = 100;
 }
 
-// Called when the game starts or when spawned
+/** @brief Binds the click handler. */
 void AC_PortBase::BeginPlay()
 {
 	Super::BeginPlay();
@@ -56,8 +59,10 @@ void AC_PortBase::BeginPlay()
 }
 
 
+/** @brief Sorts the inventory and opens this port's widget, replacing any open port widget. */
 void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
+	// Sort the inventory before it is shown
 	switch (SortType)
 	{
 	case EItemSortType::CostValue:
@@ -104,6 +109,7 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
 
     CurrentlyOpenWidget = WidgetInstance;
 	
+	// Refresh all open widgets so they show current data
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	GI->RefreshWidgets();
 }

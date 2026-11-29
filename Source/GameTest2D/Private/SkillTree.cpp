@@ -1,12 +1,16 @@
-﻿#include "SkillTree.h"
+﻿/** @file SkillTree.cpp
+ * @brief Implementation of USkillTree. */
+#include "SkillTree.h"
 #include "GameTest2DGameInstance.h"
 #include "Skills.h"
 
+/** @brief Initializes an empty tree. */
 USkillTree::USkillTree()
 {
 	Root = nullptr;
 }
 
+/** @brief Frees all nodes. */
 USkillTree::~USkillTree()
 {
 	for (FSkillTreeNode* Node : AllNodes)
@@ -17,6 +21,7 @@ USkillTree::~USkillTree()
 	AllNodes.Empty();
 }
 
+/** @brief Frees all nodes and rebuilds the tree. */
 void USkillTree::Reset()
 {
 	for (FSkillTreeNode* Node : AllNodes)
@@ -34,6 +39,7 @@ void USkillTree::Reset()
 }
 
 
+/** @brief Creates the default skills and links them into a tree. */
 void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 {
 	if (Root != nullptr)
@@ -90,11 +96,13 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 }
 
 
+/** @brief Returns the root node. */
 FSkillTreeNode* USkillTree::GetRoot() const
 {
 	return Root;
 }
 
+/** @brief Creates a node for the skill and attaches it to Parent (or as root). */
 FSkillTreeNode* USkillTree::AddSkill(
 	Skill InSkill,
 	FSkillTreeNode* Parent)
@@ -121,6 +129,7 @@ FSkillTreeNode* USkillTree::AddSkill(
 	return NewNode;
 }
 
+/** @brief Unlocks a node if allowed and affordable. */
 bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 {
 	if (!Node || Node->bUnlocked)
@@ -140,7 +149,7 @@ bool USkillTree::UnlockSkill(FSkillTreeNode* Node)
 	return true;
 }
 
-// Finds skillID with similar widget SkillId
+/** @brief Finds the node whose SkillID matches the widget's SkillID. */
 bool USkillTree::FindNodeByID(FName SkillID, bool& bUnlocked)
 {
 	for (FSkillTreeNode* Node : AllNodes)
@@ -155,7 +164,7 @@ bool USkillTree::FindNodeByID(FName SkillID, bool& bUnlocked)
 	return false;
 }
 
-// Used by widget when pressed
+/** @brief Unlocks a skill by ID; used by the widget when a button is pressed. */
 
 bool USkillTree::UnlockSkillByID(FName SkillID)
 {

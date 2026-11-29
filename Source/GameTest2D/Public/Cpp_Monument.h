@@ -1,5 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+/** @file Cpp_Monument.h
+ * @brief Clickable monument actor that the player buys and builds to win the game. */
 #pragma once
 
 #include "CoreMinimal.h"
@@ -12,87 +14,108 @@ class UStaticMeshComponent;
 class UWinLoseWidget;
 class UMonument_Widget;
 
+/** @brief Construction state of the monument. */
 UENUM(BlueprintType)
 enum class EMonumentState : uint8
 {
-	UnBuilt, // No purchase has been made yet.
-	Building, // Paid for; the build timer is running.
-	Built // Construction is complete.
+	UnBuilt,  ///< No purchase has been made yet.
+	Building, ///< Paid for; the build timer is running.
+	Built     ///< Construction is complete.
 };
 
+/** @brief Monument actor that can be purchased with gold and constructed over time.
+ * Clicking it opens a price prompt (UMonument_Widget). Once purchased, a build timer runs
+ * while the mesh grows vertically; when construction completes the win screen is shown. */
 UCLASS()
 class GAMETEST2D_API ACpp_Monument : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
-	// Sets default values for this actor's properties
+	/** @brief Creates the root, click box and mesh components. Note: bCanEverTick is false, so Tick() never runs. */
 	ACpp_Monument();
 
+	/** @brief Shows the win/lose screen, pauses the game and switches to UI-only input.
+	 * @param bWon True to show the win screen, false for the lose screen. */
 	UFUNCTION(BlueprintCallable, Category = "Monument")
 	void ShowEndScreen(bool bWon);
 
-	// Returns normalized construction progress from 0 (not started) to 1 (complete).
+	/** @brief Gets the normalized construction progress.
+	 * @return 0 when unbuilt, the elapsed build-timer fraction while building, 1 when built. */
 	UFUNCTION(BlueprintPure, Category = "Monument")
 	float GetBuildProgress() const;
 
 	
 protected:
-	// Called when the game starts or when spawned
+	/** @brief Binds the click box's OnClicked event. */
 	virtual void BeginPlay() override;
 
+	/** Root scene component that the click box and mesh are attached to. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	USceneComponent* RootComp;
 	
-	// Invisible box that receives the mouse clicks, this is the root component
+	/** Invisible box that receives mouse clicks (blocks only the Visibility channel). */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	UBoxComponent* BoxCollision;
 
-	// The visual of the port, has no collision so it doesn't block the clicks
+	/** Visual mesh of the monument; has no collision so it doesn't block clicks. Scaled vertically while building. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Port")
 	UStaticMeshComponent* MonumentMesh;
 	
+	/** Gold cost of building the monument. */
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Monument")
 	int32 MonumentPrice = 5000;
 	
+	/** Widget class used for the win/lose screen. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
 	TSubclassOf<UWinLoseWidget> WinLoseWidgetClass;
 	
+	/** Active win/lose screen instance, if shown. */
 	UPROPERTY(Transient)
 	TObjectPtr<UWinLoseWidget> WinLoseWidgetInstance = nullptr;
 	
 	
+	/** Time in seconds it takes to build the monument after purchase. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Monument", meta = (ClampMin = "0.1"))
 	float BuildTime = 60.0f;
 	
+	/** Current construction state. */
 	UPROPERTY(BlueprintReadOnly, Category = "Monument")
 	EMonumentState MonumentState = EMonumentState::UnBuilt;
 	
+	/** Timer that fires FinishedBuilding() after BuildTime seconds. */
 	FTimerHandle BuildTimerHandle;
-	// Called by the timer when construction finishes.
+	/** @brief Called by the build timer; marks the monument as built and shows the win screen. */
 	void FinishedBuilding();
-	// Creates the price prompt and connects its events to this actor.
+	/** @brief Creates the price prompt widget, binds its events to this actor and focuses it. */
 	void ShowMonumentPrice();
-	// Checks the game instance balance and begins construction if affordable.
+	/** @brief Deducts the price from the game instance's gold and starts construction if affordable. */
 	void ConfirmMonumentPurchase();
 	
+	/** @brief Opens the price prompt when unbuilt; otherwise closes any open prompt.
+	 * @param TouchedComponent The clicked component.
+	 * @param ButtonPressed The mouse button used. */
 	UFUNCTION()
 	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
 
+	/** @brief Handler for the prompt's OnPurchaseConfirmed event. */
 	UFUNCTION()
 	void HandlePurchaseConfirmed();
 
+	/** @brief Handler for the prompt's OnCloseRequested event; removes the prompt and restores input. */
 	UFUNCTION()
 	void HandlePriceWidgetCloseRequested();
 	
+	/** Widget class used for the price prompt. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Monument")
 	TSubclassOf<UMonument_Widget> MonumentPriceWidgetClass;
 	
+	/** Active price prompt instance, or null when closed. */
 	UPROPERTY(Transient)
 	TObjectPtr<UMonument_Widget> MonumentPriceWidgetInstance;
 	
 public:	
-	// Called every frame
+	/** @brief While building, scales the mesh height with build progress (minimum 0.5). */
 	virtual void Tick(float DeltaTime) override;
 
 };
