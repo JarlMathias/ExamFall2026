@@ -63,7 +63,10 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void GoldUpdate();
+	
+	UPROPERTY(EditAnywhere)
 	TSubclassOf<APirateShip> PirateShipClass;
+	
 	int PiratesSpawned = 1;
 	
 	UFUNCTION(BlueprintCallable)

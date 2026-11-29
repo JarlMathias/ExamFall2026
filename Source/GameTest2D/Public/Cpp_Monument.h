@@ -53,7 +53,7 @@ protected:
 	UStaticMeshComponent* MonumentMesh;
 	
 	UPROPERTY(EditAnywhere,BlueprintReadOnly, Category = "Monument")
-	int32 MonumentPrice = 1000;
+	int32 MonumentPrice = 5000;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
 	TSubclassOf<UWinLoseWidget> WinLoseWidgetClass;
@@ -63,7 +63,7 @@ protected:
 	
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Monument", meta = (ClampMin = "0.1"))
-	float BuildTime = 10.0f;
+	float BuildTime = 60.0f;
 	
 	UPROPERTY(BlueprintReadOnly, Category = "Monument")
 	EMonumentState MonumentState = EMonumentState::UnBuilt;
