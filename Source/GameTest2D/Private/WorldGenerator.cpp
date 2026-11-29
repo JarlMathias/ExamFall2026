@@ -58,7 +58,7 @@ void AWorldGenerator::EventFunction()
 		mapName = "maps/DefaultMap.csv"; 
 		notStormMapName = "maps/DefaultMap.csv";
 		bIsEventActive = false;
-		eventTime = FMath::RandRange(1, 2);
+		eventTime = FMath::RandRange(100, 200);
 	}
 	else
 	{
@@ -68,7 +68,7 @@ void AWorldGenerator::EventFunction()
 		if (random == 2) {mapName = "maps/StormTwoAble.csv"; notStormMapName = "maps/StormTwoNon.csv";}
 		if (random == 3) {mapName = "maps/StormThreeAble.csv"; notStormMapName = "maps/StormThreeNon.csv";}
 		bIsEventActive = true;
-		eventTime = 1000.0f;
+		eventTime = 100.0f;
 	}
 	
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
