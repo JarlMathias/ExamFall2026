@@ -55,7 +55,9 @@ public:
 	
 	UFUNCTION()
 	void HalfAllItems();
-	
+	UFUNCTION()
+	void AllItemsRemove();
+
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Inventory")
 	TArray<FItem> Items;

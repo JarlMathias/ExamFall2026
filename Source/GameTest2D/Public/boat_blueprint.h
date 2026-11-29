@@ -38,7 +38,7 @@ protected:
 
 public:	
 	// Current boat
-	UPROPERTY(EditAnywhere, Category = "Set in editor")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Set in editor")
 	bool currentBoat = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Boat")
@@ -71,7 +71,7 @@ public:
 	USceneComponent* RootComp;
 	
 	// Static mesh component
-	UPROPERTY(VisibleAnywhere, Category = "Components")
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Components")
 	UStaticMeshComponent* MeshComp;
 	
 	UPROPERTY(EditAnywhere, Category="Components")

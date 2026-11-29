@@ -9,6 +9,7 @@
 #include "GameMapsSettings.h"
 #include "WorldGenerator.h"
 #include "GameTest2DGameInstance.h"
+#include "Blueprint/UserWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -181,8 +182,7 @@ void APirateShip::PirateKill(
 	
 	if (Aboat_blueprint* Boat = Cast<Aboat_blueprint>(OtherActor))
 	{
-		
-		Boat->Destroy();
+		Boat->Inventory->AllItemsRemove();
 		
 		GetWorldTimerManager().SetTimer(
 			PirateDeath,

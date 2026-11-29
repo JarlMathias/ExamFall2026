@@ -144,6 +144,15 @@ void UInventory::HalfAllItems()
 	OnInventoryChanged.Broadcast();
 }
 
+void UInventory::AllItemsRemove()
+{
+	for (FItem& Item : Items)
+	{
+		RemoveItem(Item, Item.Amount);
+	}
+	
+	OnInventoryChanged.Broadcast();
+}
 void UInventory::ShowAllItems()
 {
 	for (const FItem& Item : Items)
