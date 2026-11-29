@@ -25,7 +25,7 @@ void UResourceWidget::NativeConstruct()
 	if (NotStormTravelButton)
 	{
 		NotStormTravelButton->OnClicked.AddDynamic(
-			this, &UResourceWidget::OnTravelClicked);
+			this, &UResourceWidget::OnNotStormTravelClicked);
 	}
 	
 	if (ResourcePoint && ResourcePoint->Inventory)
