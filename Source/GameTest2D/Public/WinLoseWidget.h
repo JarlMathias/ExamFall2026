@@ -9,6 +9,7 @@ class UButton;
 
 
 
+// Result screen that presents the outcome and offers restart or quit actions.
 UCLASS()
 class GAMETEST2D_API UWinLoseWidget : public UUserWidget
 {
@@ -20,6 +21,7 @@ public:
 	
 	
 protected:
+	// Binds the Blueprint buttons once the widget is constructed.
 	virtual void NativeConstruct() override;
 	
 	UPROPERTY(meta = (BindWidget))	

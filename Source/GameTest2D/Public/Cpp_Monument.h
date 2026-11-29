@@ -15,9 +15,9 @@ class UMonument_Widget;
 UENUM(BlueprintType)
 enum class EMonumentState : uint8
 {
-	UnBuilt,
-	Building,
-	Built
+	UnBuilt, // No purchase has been made yet.
+	Building, // Paid for; the build timer is running.
+	Built // Construction is complete.
 };
 
 UCLASS()
@@ -32,6 +32,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Monument")
 	void ShowEndScreen(bool bWon);
 
+	// Returns normalized construction progress from 0 (not started) to 1 (complete).
 	UFUNCTION(BlueprintPure, Category = "Monument")
 	float GetBuildProgress() const;
 
@@ -68,8 +69,11 @@ protected:
 	EMonumentState MonumentState = EMonumentState::UnBuilt;
 	
 	FTimerHandle BuildTimerHandle;
+	// Called by the timer when construction finishes.
 	void FinishedBuilding();
+	// Creates the price prompt and connects its events to this actor.
 	void ShowMonumentPrice();
+	// Checks the game instance balance and begins construction if affordable.
 	void ConfirmMonumentPurchase();
 	
 	UFUNCTION()
