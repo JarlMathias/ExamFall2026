@@ -46,7 +46,7 @@ protected:
 	TObjectPtr<Aboat_blueprint> CurrentBoat;
 	
 	UPROPERTY()
-	float ItemPrice;
+	int32 ItemPrice;
 	
 public:
 	void SetItem(FItem InItem);

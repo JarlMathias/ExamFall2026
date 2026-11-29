@@ -9,6 +9,7 @@
 #include "Components/TimelineComponent.h"
 #include "Cpp_ResourcePointChild.generated.h"
 
+class UResourceWidget;
 class USphereComponent;
 
 // A resource spot on the map. It is a port (clickable, has mesh and inventory from AC_PortBase)
@@ -48,8 +49,6 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting", meta = (ClampMin = "1"))
 	int32 BoatCollectAmount = 1;
 	
-
-	
 	UFUNCTION()
 	void OnGatherFinished();
 	
@@ -61,4 +60,12 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource collecting")
 	FTimerHandle GatherTimer;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Widget")
+	TSubclassOf<UResourceWidget> ResourceWidgetclass;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UResourceWidget> ResourceWidgetInstance = nullptr;
+	
+	virtual void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed) override;
 };

@@ -81,30 +81,9 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
 
 	CurrentlyOpenWidget.Reset();
 
-    // Check that this port has a widget class assigned.
-    if (!Widgetclass)
-    {
-        UE_LOG(LogTemp, Error,
-            TEXT("%s: Widgetclass is not set!"),
-            *GetName());
-        return;
-    }
-
     // Get the local player controller.
     UWorld* World = GetWorld();
-    if (!World)
-    {
-        UE_LOG(LogTemp, Error, TEXT("World is invalid."));
-        return;
-    }
-
     APlayerController* PC = World->GetFirstPlayerController();
-    if (!PC)
-    {
-        UE_LOG(LogTemp, Error,
-            TEXT("No PlayerController found."));
-        return;
-    }
 
     // Create the widget with the player controller as its owner.
     WidgetInstance = CreateWidget<UInventoryWidget>(

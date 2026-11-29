@@ -16,29 +16,42 @@ void UItemWidget::NativeConstruct()
 
 		if (Item.ItemData->ItemID == "Driftwood")
 		{
-			ItemPrice *= Port->DriftwoodSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Port->DriftwoodSellMultiplier);
 		}
 		else if (Item.ItemData->ItemID == "Tuna")
 		{
-			ItemPrice *= Port->TunaSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Port->TunaSellMultiplier);
 		}
 		else if (Item.ItemData->ItemID == "Pearl")
 		{
-			ItemPrice *= Port->PearlSellMultiplier;
+			ItemPrice = FMath::RoundToInt32(ItemPrice * Port->PearlSellMultiplier);
 		}
 		
 		TextPrice->SetText(
 			FText::Format(
-		NSLOCTEXT("Inventory", "ItemPrice", ": {0}$"),
+		NSLOCTEXT("Inventory", "ItemPrice", " {0}$"),
 				FText::AsNumber(ItemPrice)
 			)
 		);
+		
+		UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+		if (GI->Gold >= ItemPrice)
+		{
+			TextPrice->SetColorAndOpacity(FLinearColor::Green);
+		}
+		else
+		{
+			TextPrice->SetColorAndOpacity(FLinearColor::Red);
+		}
 	}
 	
 	if (TextName)
 	{
 		TextName->SetText(
-			FText(Item.ItemData->Name)	
+			FText::Format(
+				FText::FromString(TEXT("{0}:")),
+				Item.ItemData->Name
+			)
 		);
 	}
 	
@@ -96,6 +109,7 @@ void UItemWidget::OnBuyButtonClicked()
 		GI->Gold -= ItemPrice;
 		Port->Inventory->RemoveItem(Item, 1);
 		CurrentBoat->Inventory->AddItem(Item, 1);
+		GI->GoldUpdate();
 	}
 	
 }
