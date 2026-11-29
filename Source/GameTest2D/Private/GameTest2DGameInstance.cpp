@@ -3,6 +3,7 @@
 #include "BoatWidget.h"
 #include "InventoryWidget.h"
 #include "PirateShip.h"
+#include "ResourceWidget.h"
 #include "SkillTree.h"
 
 
@@ -168,13 +169,15 @@ void UGameTest2DGameInstance::RefreshWidgets()
 	
 	if (AC_PortBase::CurrentlyOpenWidget.IsValid())
 	{
-		UInventoryWidget* Widget = Cast<UInventoryWidget>(
-			AC_PortBase::CurrentlyOpenWidget.Get()
-		);
+		UUserWidget* Widget = AC_PortBase::CurrentlyOpenWidget.Get();
 
-		if (Widget)
+		if (UInventoryWidget* InventoryWidget = Cast<UInventoryWidget>(Widget))
 		{
-			Widget->Refresh();
+			InventoryWidget->Refresh();
+		}
+		else if (UResourceWidget* ResourceWidget = Cast<UResourceWidget>(Widget))
+		{
+			ResourceWidget->Refresh();
 		}
 	}
 }
