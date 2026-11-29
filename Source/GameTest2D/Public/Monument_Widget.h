@@ -38,14 +38,6 @@ protected:
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> CloseButton;
-	
-	virtual void NativeDestruct() override;
-	
-	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
-	virtual FReply NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
-	virtual FReply NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
-	virtual void NativeMouseCaptureLost(const FPointerEvent& InMouseEvent) override;
-
 
 private:
 	// Button handlers forward UI actions through the public delegates.
@@ -55,8 +47,4 @@ private:
 	UFUNCTION()
 	void HandleCloseClicked();
 	
-	bool bIsDragging = false;
-	
-	FVector2D DragStartMouse = FVector2D::ZeroVector;
-	FVector2D DragStartTranslation = FVector2D::ZeroVector;
 };

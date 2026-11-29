@@ -33,42 +33,7 @@ void UMonument_Widget::NativeConstruct()
 	}
 }
 
-void UMonument_Widget::NativeDestruct()
-{
-	Super::NativeDestruct();
-}
 
-FReply UMonument_Widget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
-{
-	
-	if (InMouseEvent.GetEffectingButton() == EKeys::LeftMouseButton)
-	{
-		bool bOnHandle = true;
-		if (bOnHandle)
-		{
-			bIsDragging = true;
-			DragStartMouse = InMouseEvent.GetScreenSpacePosition();
-			DragStartTranslation = GetRenderTransform().Translation;
-			
-			return FReply::Handled().CaptureMouse(GetCachedWidget().ToSharedRef());
-		}
-	}
-	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
-}
-
-FReply UMonument_Widget::NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
-{
-	return Super::NativeOnMouseButtonUp(InGeometry, InMouseEvent);
-}
-
-FReply UMonument_Widget::NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
-{
-	return Super::NativeOnMouseMove(InGeometry, InMouseEvent);
-}
-
-void UMonument_Widget::NativeMouseCaptureLost(const FPointerEvent& InMouseEvent)
-{
-}
 
 void UMonument_Widget::HandleConfirmPurchaseClicked()
 {
