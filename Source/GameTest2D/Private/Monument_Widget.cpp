@@ -1,5 +1,7 @@
 ﻿#include "Monument_Widget.h"
 #include "Blueprint/UserWidget.h"
+#include "Components/Widget.h"
+#include "Input/Reply.h"
 #include "Components/TextBlock.h"
 #include "Components/Button.h"
 
@@ -29,6 +31,43 @@ void UMonument_Widget::NativeConstruct()
 		CloseButton->OnClicked.AddUniqueDynamic(
 			this, &UMonument_Widget::HandleCloseClicked);
 	}
+}
+
+void UMonument_Widget::NativeDestruct()
+{
+	Super::NativeDestruct();
+}
+
+FReply UMonument_Widget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+	
+	if (InMouseEvent.GetEffectingButton() == EKeys::LeftMouseButton)
+	{
+		bool bOnHandle = true;
+		if (bOnHandle)
+		{
+			bIsDragging = true;
+			DragStartMouse = InMouseEvent.GetScreenSpacePosition();
+			DragStartTranslation = GetRenderTransform().Translation;
+			
+			return FReply::Handled().CaptureMouse(GetCachedWidget().ToSharedRef());
+		}
+	}
+	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+}
+
+FReply UMonument_Widget::NativeOnMouseButtonUp(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+	return Super::NativeOnMouseButtonUp(InGeometry, InMouseEvent);
+}
+
+FReply UMonument_Widget::NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+	return Super::NativeOnMouseMove(InGeometry, InMouseEvent);
+}
+
+void UMonument_Widget::NativeMouseCaptureLost(const FPointerEvent& InMouseEvent)
+{
 }
 
 void UMonument_Widget::HandleConfirmPurchaseClicked()
