@@ -29,7 +29,7 @@ void UInventoryWidget::NativeConstruct()
 	if (NotStormTravelButton)
 	{
 		NotStormTravelButton->OnClicked.AddDynamic(
-			this, &UInventoryWidget::OnTravelClicked);
+			this, &UInventoryWidget::OnNotStormTravelClicked);
 	}
 
 	if (WidgetTitle)
