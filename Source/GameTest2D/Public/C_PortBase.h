@@ -91,5 +91,5 @@ protected:
 	// Runs when BoxCollision is clicked, bound in BeginPlay
 	// Must be a UFUNCTION so AddDynamic can bind to it
 	UFUNCTION()
-	void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
+	virtual void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
 };
