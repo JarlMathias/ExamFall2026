@@ -216,3 +216,8 @@ void UInventoryWidget::OnNotStormTravelClicked()
 	}
 }
 
+void UInventoryWidget::Refresh()
+{
+	RefreshInventory();
+}
+
