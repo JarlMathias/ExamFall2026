@@ -95,6 +95,8 @@ void UGameTest2DGameInstance::SpawnBoat()
 	if (boat)
 	{
 		boat->boatSpeed = GlobalBoatSpeed;
+		boat->Inventory->MaxSize = GlobalBoatCapacity;
+		
 	}
 }
 

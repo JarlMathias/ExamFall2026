@@ -99,7 +99,7 @@ public:
 	void PirateDeathTimer();
 
 	/** Lifetime in seconds before the pirate is destroyed. */
-	float deathTime = 100.f;
+	float deathTime = 45.f;
 
 	/** Time multiplier per tile used in MoveComponentTo (smaller is faster). */
 	float pirateSpeed = 1.f;
