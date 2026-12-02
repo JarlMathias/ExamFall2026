@@ -1,15 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 #pragma once
-
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Cpp_PlayerHUDWidget.generated.h"
 
-/**
- * 
- */
-
+class USpinBox;
 class UTextBlock;
 
 UCLASS()
@@ -19,6 +13,8 @@ class GAMETEST2D_API UCpp_PlayerHUDWidget : public UUserWidget
 	
 	
 public:
+	virtual void NativeConstruct() override;
+	
 	UFUNCTION(BluePrintCallable)
 	void SetGold(int32 NewGold);
 	
@@ -29,8 +25,10 @@ public:
 	void SetBoatSpeed(float NewBoatSpeed);
 	
 	UFUNCTION(BluePrintCallable)
-	void SetBoatSpeedText(const FString& NewBoatSpeedText);
+	void SetCargoLimit(int32 NewCargoLimit);
 	
+	UFUNCTION(BlueprintCallable)
+	void SetTimer(int32 NewTimer);
 protected:
 	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
 	UTextBlock* GoldText;
@@ -41,6 +39,15 @@ protected:
 	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
 	UTextBlock* BoatSpeedText;
 	
+	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
+	UTextBlock* CargoLimitText;
 	
+	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
+	UTextBlock* TimerText;
 	
+	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
+	USpinBox* SpeedSpinBox;
+	
+	UFUNCTION()
+	void OnSpeedChanged(float NewValue);
 };

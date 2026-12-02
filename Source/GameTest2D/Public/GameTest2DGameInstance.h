@@ -47,7 +47,7 @@ struct FMiniAnnoSnapshot
 	UPROPERTY(BlueprintReadOnly) double FleetSize = 0.0;
 	UPROPERTY(BlueprintReadOnly) double BoatPrice = 0.0;
 	UPROPERTY(BlueprintReadOnly) double BoatSpeed = 0.0;
-	UPROPERTY(BlueprintReadOnly) double CargoLimit = 0.0;
+	UPROPERTY(BlueprintReadOnly) double CargoLimit = 0.0;	
 	UPROPERTY(BlueprintReadOnly) double PurchaseOrder = 0.0;    // 0 none, 1-4 boat, 5 speed, 6 capacity
 	UPROPERTY(BlueprintReadOnly) double FeaturedHarbour = 0.0;
 	UPROPERTY(BlueprintReadOnly) double StormHarbour = 0.0;
@@ -151,7 +151,8 @@ public:
 	AActor* Storm = nullptr;
 	
 	bool stormSpawned = false;
-
+	
+	void SetDT(double newSpeed);
 private:
 	TUniquePtr<mini_anno::SteppedSimulation> Sim;
 	mini_anno::StepSnapshot SimSnapshot;

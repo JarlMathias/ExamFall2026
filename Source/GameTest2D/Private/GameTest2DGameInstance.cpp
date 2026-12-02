@@ -100,7 +100,7 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 
 			if (NewBoat)
 			{
-				NewBoat->Initialize(0, 0, OutSnapshot.BoatSpeed, BoatMesh);
+				NewBoat->Initialize(0, 0, OutSnapshot.BoatSpeed, BoatMesh, dt);
 				AnnoBoats.Add(NewBoat);
 			}
 		}
@@ -118,13 +118,13 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 			switch (static_cast<int>(OutSnapshot.Boats[index].Resource))
 			{
 			case 1:
-				boat->Move(Resource1);
+				boat->Move(Resource1, dt);
 				break;
 			case 2:
-				boat->Move(Resource2);
+				boat->Move(Resource2, dt);
 				break;
 			case 3:
-				boat->Move(Resource3);
+				boat->Move(Resource3, dt);
 				break;
 			default:
 				break;
@@ -136,13 +136,13 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 			switch (static_cast<int>(OutSnapshot.Boats[index].Harbour))
 			{
 			case 1:
-				boat->Move(Harbour1);
+				boat->Move(Harbour1, dt);
 				break;
 			case 2:
-				boat->Move(Harbour2);
+				boat->Move(Harbour2, dt);
 				break;
 			case 3:
-				boat->Move(Harbour3);
+				boat->Move(Harbour3, dt);
 				break;
 			default:
 				break;
@@ -214,6 +214,11 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 bool UGameTest2DGameInstance::IsSimFinished() const
 {
 	return Sim && Sim->finished();
+}
+
+void UGameTest2DGameInstance::SetDT(double newSpeed)
+{
+	dt = 1.0 / newSpeed;
 }
 
 void UGameTest2DGameInstance::PrintSimSnapshot() const

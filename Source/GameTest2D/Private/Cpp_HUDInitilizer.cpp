@@ -29,6 +29,8 @@ void ACpp_HUDInitilizer::Tick(float DeltaTime)
 	PlayerHUD->SetGold(static_cast<int32>(Snapshot.Gold));
 	PlayerHUD->SetBoatCount(static_cast<int32>(Snapshot.FleetSize));
 	PlayerHUD->SetBoatSpeed(static_cast<float>(Snapshot.BoatSpeed));
+	PlayerHUD->SetTimer(static_cast<int32>(Snapshot.Time));
+	PlayerHUD->SetCargoLimit(static_cast<int32>(Snapshot.CargoLimit));
 }
 
 void ACpp_HUDInitilizer::BeginPlay()
@@ -62,6 +64,8 @@ void ACpp_HUDInitilizer::BeginPlay()
 			PlayerHUD->SetGold(static_cast<int32>(GameInstance->LastSnapshot.Gold));
 			PlayerHUD->SetBoatCount(static_cast<int32>(GameInstance->LastSnapshot.FleetSize));
 			PlayerHUD->SetBoatSpeed(static_cast<float>(GameInstance->LastSnapshot.BoatSpeed));
+			PlayerHUD->SetTimer(static_cast<int32>(GameInstance->LastSnapshot.Time));
+			PlayerHUD->SetCargoLimit(static_cast<int32>(GameInstance->LastSnapshot.CargoLimit));
 		}
 	}
 }

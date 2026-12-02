@@ -1,10 +1,20 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "Cpp_PlayerHUDWidget.h"
+
+#include "GameTest2DGameInstance.h"
 #include "Components/TextBlock.h"
+#include "Components/SpinBox.h"
 
-
+void UCpp_PlayerHUDWidget::NativeConstruct()
+{
+	Super::NativeConstruct();
+	
+	if (SpeedSpinBox)
+	{
+		SpeedSpinBox->OnValueChanged.AddDynamic(
+			this, &UCpp_PlayerHUDWidget::OnSpeedChanged
+		);
+	}
+}
 
 void UCpp_PlayerHUDWidget::SetGold(int32 NewGold)
 {
@@ -13,8 +23,6 @@ void UCpp_PlayerHUDWidget::SetGold(int32 NewGold)
 		GoldText->SetText(FText::FromString(FString::Printf(TEXT("Gold: %d"), NewGold)));
 	}
 }
-
-
 
 void UCpp_PlayerHUDWidget::SetBoatCount(int32 NewBoatCount)
 {
@@ -32,10 +40,31 @@ void UCpp_PlayerHUDWidget::SetBoatSpeed(float NewBoatSpeed)
 	}
 }
 
-void UCpp_PlayerHUDWidget::SetBoatSpeedText(const FString& NewBoatSpeedText)
+void UCpp_PlayerHUDWidget::SetCargoLimit(int32 NewCargoLimit)
 {
-	if (BoatSpeedText)
+	if (CargoLimitText)
 	{
-		BoatSpeedText->SetText(FText::FromString(NewBoatSpeedText));
+		CargoLimitText->SetText(FText::FromString(FString::Printf(TEXT("Cargo Limit: %d"), NewCargoLimit)));
 	}
+}
+
+void UCpp_PlayerHUDWidget::SetTimer(int32 NewTimer)
+{
+	if (TimerText)
+	{
+		int32 Minutes = NewTimer / 60;
+		int32 Seconds = NewTimer % 60;
+
+		TimerText->SetText(FText::FromString(
+			FString::Printf(TEXT("Timer: %02d:%02d"), Minutes, Seconds)
+		));
+	}
+}
+
+void UCpp_PlayerHUDWidget::OnSpeedChanged(float NewValue)
+{
+	UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>();
+	if (!GameInstance){return;}
+	
+	GameInstance->SetDT(static_cast<double>(NewValue));
 }
