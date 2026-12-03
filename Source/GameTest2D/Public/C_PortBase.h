@@ -73,6 +73,9 @@ public:
 		return Item.ItemData ? Item.ItemData->CostValue : 0;
 	}
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Port")
+	int PortID;
+	
 protected:
 	/** @brief Binds OnBoxClicked to the click box. */
 	virtual void BeginPlay() override;
@@ -110,4 +113,7 @@ protected:
 	 * @param ButtonPressed The mouse button used. */
 	UFUNCTION()
 	virtual void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
+	
+	UFUNCTION(BlueprintCallable)
+	virtual void OnHotKeyClicked();
 };

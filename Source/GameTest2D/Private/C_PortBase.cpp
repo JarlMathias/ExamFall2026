@@ -113,3 +113,57 @@ void AC_PortBase::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey Butto
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	GI->RefreshWidgets();
 }
+
+void AC_PortBase::OnHotKeyClicked()
+{
+	// Sort the inventory before it is shown
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
+	
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
+	{
+		CurrentlyOpenWidget->RemoveFromParent();
+	}
+
+	CurrentlyOpenWidget.Reset();
+
+	// Get the local player controller.
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+
+	// Create the widget with the player controller as its owner.
+	WidgetInstance = CreateWidget<UInventoryWidget>(
+		PC,
+		Widgetclass
+	);
+
+	if (!IsValid(WidgetInstance))
+	{
+		UE_LOG(LogTemp, Error,
+			TEXT("Failed to create inventory widget."));
+		return;
+	}
+
+	WidgetInstance->SetPort(this);
+	WidgetInstance->SetPortName(PortName);
+	WidgetInstance->AddToViewport();
+
+	CurrentlyOpenWidget = WidgetInstance;
+	
+	// Refresh all open widgets so they show current data
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	GI->RefreshWidgets();
+}

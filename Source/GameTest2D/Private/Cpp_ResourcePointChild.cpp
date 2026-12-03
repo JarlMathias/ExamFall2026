@@ -123,3 +123,39 @@ void ACpp_ResourcePointChild::OnBoxClicked(UPrimitiveComponent* TouchedComponent
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
 	GI->RefreshWidgets();
 }
+
+void ACpp_ResourcePointChild::OnHotKeyClicked()
+{
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
+	{
+		CurrentlyOpenWidget->RemoveFromParent();
+	}
+
+	CurrentlyOpenWidget.Reset();
+
+	// Get the local player controller.
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+
+	// Create the widget with the player controller as its owner.
+	ResourceWidgetInstance = CreateWidget<UResourceWidget>(
+		PC,
+		ResourceWidgetclass
+	);
+
+	if (!IsValid(ResourceWidgetInstance))
+	{
+		UE_LOG(LogTemp, Error,
+			TEXT("Failed to create inventory widget."));
+		return;
+	}
+
+	ResourceWidgetInstance->SetResourcePoint(this);
+	ResourceWidgetInstance->AddToViewport();
+
+	CurrentlyOpenWidget = ResourceWidgetInstance;
+	
+	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
+	GI->RefreshWidgets();
+}

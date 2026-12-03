@@ -28,6 +28,8 @@ public:
 	/** @brief Loads the default map, creates and builds the skill tree, and sets starting gold. */
 	virtual void Init() override;
 	
+	virtual void OnStart() override;
+	
 	/** Global amount of gold owned by the player. */
 	UPROPERTY(BlueprintReadWrite)
 	int32 Gold;
@@ -110,6 +112,9 @@ public:
 	/** Gold cost of buying a new boat. */
 	UPROPERTY(BlueprintReadWrite)
 	float CostPerBoat = 200;
+	
+	UPROPERTY(BlueprintReadWrite)
+	TArray<AC_PortBase*> Ports;
 	
 	/** @brief Refreshes the currently open boat widget and port (inventory/resource) widget, if any. */
 	void RefreshWidgets();

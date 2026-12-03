@@ -1,12 +1,13 @@
 ﻿/** @file GameTest2DGameInstance.cpp
  * @brief Implementation of UGameTest2DGameInstance. */
 #include "GameTest2DGameInstance.h"
-
 #include "BoatWidget.h"
 #include "InventoryWidget.h"
 #include "PirateShip.h"
 #include "ResourceWidget.h"
 #include "SkillTree.h"
+#include "C_PortBase.h"
+#include "EngineUtils.h"
 
 
 /** @brief Initializes maps, skill tree and starting gold. */
@@ -22,6 +23,27 @@ void UGameTest2DGameInstance::Init()
 	SkillTree->BuildTree(this);
 	
 	Gold = 10000;
+}
+
+void UGameTest2DGameInstance::OnStart()
+{
+	Super::OnStart();
+
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	Ports.Empty();
+
+	for (TActorIterator<AC_PortBase> It(World); It; ++It)
+	{
+		Ports.Add(*It);
+	}
+
+	Ports.Sort([](const AC_PortBase& A, const AC_PortBase& B)
+	{
+		return A.GetClass() == AC_PortBase::StaticClass()
+			&& B.GetClass() != AC_PortBase::StaticClass();
+	});
 }
 
 /** @brief Multiplies an item's sell-price multiplier by (1 + Percentage/100). */

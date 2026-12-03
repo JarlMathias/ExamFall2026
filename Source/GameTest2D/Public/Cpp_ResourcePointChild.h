@@ -88,4 +88,6 @@ protected:
 	 * @param TouchedComponent The clicked component.
 	 * @param ButtonPressed The mouse button used. */
 	virtual void OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed) override;
+	
+	virtual void OnHotKeyClicked() override;
 };
