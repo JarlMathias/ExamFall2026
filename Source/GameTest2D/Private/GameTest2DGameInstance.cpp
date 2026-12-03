@@ -21,7 +21,7 @@ void UGameTest2DGameInstance::Init()
 
 	SkillTree->BuildTree(this);
 	
-	Gold = 100;
+	Gold = 10000;
 }
 
 /** @brief Multiplies an item's sell-price multiplier by (1 + Percentage/100). */
@@ -86,17 +86,24 @@ void UGameTest2DGameInstance::SpawnBoat()
 {
 	Aboat_blueprint* boat = GetWorld()->SpawnActor<Aboat_blueprint>(
 			BoatClass, 
-			FVector(0, 0, 0), 
+			FVector(300, 300, 0), 
 			FRotator(0, 0, 0)
 			);
 	
-	Boats.Add(boat);
+	Boats.Add(boat);// Updates the array of boats
 	
 	if (boat)
 	{
-		boat->boatSpeed = GlobalBoatSpeed;
-		boat->Inventory->MaxSize = GlobalBoatCapacity;
-		
+		//Sets the spawned boat's settings
+		boat->boatID = Boats.Num();//Assigns the boat the correct ID
+		boat->boatSpeed = GlobalBoatSpeed;//Make sure the boat has the correct speed
+		boat->Inventory->MaxSize = GlobalBoatCapacity;// Make sure the boat has the correct capacity
+		boat->onHotKeyClicked();//auto assigns the boat you purchased to be selected
+		// sets the right materials for the correct boat
+		if (boat->boatID == 1){boat->boatMaterial = BoatMaterial1;}
+		else if (boat->boatID == 2){boat->boatMaterial = BoatMaterial2;}
+		else if (boat->boatID == 3){boat->boatMaterial = BoatMaterial3;}
+		else if (boat->boatID == 4){boat->boatMaterial = BoatMaterial4;}
 	}
 }
 

@@ -113,5 +113,15 @@ public:
 	
 	/** @brief Refreshes the currently open boat widget and port (inventory/resource) widget, if any. */
 	void RefreshWidgets();
+	
+	//Materials to Distigiush the boats from eachother
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* BoatMaterial1;
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* BoatMaterial2;
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* BoatMaterial3;
+	UPROPERTY(EditAnywhere)
+	UMaterialInterface* BoatMaterial4;
 };
 

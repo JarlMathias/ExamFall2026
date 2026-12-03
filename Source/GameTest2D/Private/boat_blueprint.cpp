@@ -152,6 +152,89 @@ void Aboat_blueprint::onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey B
 	}
 }
 
+void Aboat_blueprint::onHotKeyClicked()
+{
+	// Sort the inventory before it is shown
+	switch (SortType)
+	{
+	case EItemSortType::CostValue:
+		Inventory->Sort(SortByCostValue);
+		break;
+
+	case EItemSortType::BaseSellValue:
+		Inventory->Sort(SortByBaseSellValue);
+		break;
+
+	case EItemSortType::Amount:
+		Inventory->Sort(SortByAmount);
+		break;
+	}
+
+	// Close the previously opened widget, if it is still valid.
+	if (CurrentlyOpenWidget.IsValid())
+	{
+		CurrentlyOpenWidget->RemoveFromParent();
+	}
+
+	CurrentlyOpenWidget.Reset();
+	// Create and show this boat's widget
+	UWorld* World = GetWorld();
+	APlayerController* PC = World->GetFirstPlayerController();
+	WidgetInstance = CreateWidget<UBoatWidget>(
+		PC,
+		Widgetclass
+	);
+
+	WidgetInstance->SetBoatName(boatName);
+	WidgetInstance->SetBoat(this);
+	WidgetInstance->AddToViewport();
+
+	CurrentlyOpenWidget = WidgetInstance;
+
+	// Deselect every boat, then select and highlight this one
+	TArray<AActor*> FoundActors;
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),
+		Aboat_blueprint::StaticClass(),
+		FoundActors
+	);
+
+	for (AActor* Actor : FoundActors)
+	{
+		Aboat_blueprint* FoundBoat = Cast<Aboat_blueprint>(Actor);
+
+		FoundBoat->currentBoat = false;
+		FoundBoat->MeshComp->SetOverlayMaterial(nullptr);
+	}
+
+	currentBoat = true;
+	MeshComp->SetOverlayMaterial(OverlayMaterial);
+
+	// Preview the path from this boat to its selected port
+	FVector currentPos = GetActorLocation();
+	FVector portPos = FVector(0, 0, 0);
+	AC_PortBase* Port = Cast<AC_PortBase>(CurrentPortForPath);
+	if (Port)
+	{
+		portPos = Port->GetActorLocation();
+	}
+	
+	AWorldGenerator* WorldGen = Cast<AWorldGenerator>(
+		UGameplayStatics::GetActorOfClass(
+			GetWorld(),
+			AWorldGenerator::StaticClass())
+	);
+	
+	if (WorldGen)
+	{
+		WorldGen->RemoveOverlayOnMap();
+		if (Port)
+		{
+			WorldGen->PathVisulization(currentPos.X, currentPos.Y, portPos.X, portPos.Y);
+		}
+	}
+}
+
 /** @brief Runs A* from the boat's tile to the goal tile and starts moving along the result. */
 void Aboat_blueprint::boatDirections(int iteration, const std::vector<std::vector<int>>& inGrid, int inGoalX,
                                      int inGoalY)

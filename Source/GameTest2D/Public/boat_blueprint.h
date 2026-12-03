@@ -108,8 +108,13 @@ public:
 	 * @param TouchedComponent The component that was clicked.
 	 * @param ButtonPressed The mouse button used. */
 	UFUNCTION()
-	void onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);
-
+	void onBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed);	
+	
+	
+	//Same function as onBoxClicked but to be called by a button input set in blueprint
+	UFUNCTION(BlueprintCallable)
+	void onHotKeyClicked();
+	
 	/** Path returned by A*: ordered (x, y) tile coordinates on the map, consumed by boatMove. */
 	std::vector<std::pair<int, int>> inDirections;
 
@@ -177,4 +182,11 @@ public:
 
 	/** Whether the storm-route option was chosen for the last travel order (set by AWorldGenerator::SetBoatPathFinding). */
 	bool bIsStorm = false;
+	
+	// ID to identify the boat for the hotkeys, and the different material for each boat
+	UPROPERTY(BlueprintReadOnly)
+	int boatID;
+	
+	UPROPERTY(BlueprintReadOnly)
+	UMaterialInterface* boatMaterial;
 };
