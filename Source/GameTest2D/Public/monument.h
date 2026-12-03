@@ -7,6 +7,8 @@
 #include "Components/BoxComponent.h"
 #include "monument.generated.h"
 
+class UWinScreenWidget;
+
 UCLASS()
 class GAMETEST2D_API Amonument : public AActor
 {
@@ -42,5 +44,15 @@ public:
 	
 	UFUNCTION()
 	void startBuildingMonument(int finished);
+
+	// The WBP (child of UWinScreenWidget) shown when the monument is completed
+	UPROPERTY(EditAnywhere, Category = "WinScreen")
+	TSubclassOf<UWinScreenWidget> WinScreenClass;
+
+private:
+	UPROPERTY(Transient)
+	TObjectPtr<UWinScreenWidget> WinScreen;
+
+	void ShowWinScreen();
 
 };

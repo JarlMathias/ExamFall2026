@@ -11,6 +11,7 @@
 #include "GameTest2DGameInstance.generated.h"
 
 class USkillTree;
+class UWinScreenWidget;
 
 UENUM(BlueprintType)
 enum class EMiniAnnoBoatPhase : uint8
@@ -112,9 +113,15 @@ public:
 	TObjectPtr<UStaticMesh> BoatMesh;
 
 	// ---- Mini Anno simulation ----
+	UPROPERTY()
+	int32 Scenario = 2;
+
+	UPROPERTY()
+	int32 Seed = 1;
+	
 	/** Creates a fresh simulation at t = 0. Optional: RunSimStep creates one (scenario 2, seed 1) if none exists. */
 	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
-	void ResetSim(int32 Scenario = 2, int32 Seed = 1);
+	void ResetSim();
 
 	/** Runs ONE simulation step (one simulated second). False once the run has finished (t = 900). */
 	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
@@ -125,6 +132,18 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "MiniAnno")
 	bool IsSimFinished() const;
+
+	/** When true, Tick does not advance the simulation (e.g. while the win screen is up). */
+	UPROPERTY(BlueprintReadWrite, Category = "MiniAnno")
+	bool bSimPaused = true;
+
+	/** Resets the simulation and all Unreal-side state, then reloads the current level. */
+	UFUNCTION(BlueprintCallable, Category = "MiniAnno")
+	void RestartGame();
+
+	/** WBP (child of UWinScreenWidget) shown when the time runs out (game lost). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "MiniAnno")
+	TSubclassOf<UWinScreenWidget> LoseScreenClass;
 
 	/** Output of the most recent step, readable from any Blueprint via the game instance. */
 	UPROPERTY(BlueprintReadOnly, Category = "MiniAnno")
@@ -157,6 +176,11 @@ private:
 	TUniquePtr<mini_anno::SteppedSimulation> Sim;
 	mini_anno::StepSnapshot SimSnapshot;
 	void PrintSimSnapshot() const;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UWinScreenWidget> LoseScreen;
+
+	void ShowLoseScreen();
 	
 	//Clock stuff
 	double dt = 1.0 / 15;

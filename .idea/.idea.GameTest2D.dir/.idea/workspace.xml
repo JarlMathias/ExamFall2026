@@ -12,21 +12,16 @@
   <component name="ChangeListManager">
     <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GameTest2D.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEditor.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEditor.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/Boat/Ship_base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Boat/Ship_base.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_simulation.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_simulation.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Camera/BP_MapCameraPawn.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Camera/BP_MapCameraPawn.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/Port/BP_AnnoPort.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/Port/BP_AnnoPort.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Input/IMC_Map.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Input/IMC_Map.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/L_MiniAnnoMap.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/L_MiniAnnoMap.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Widgets/WBP_UserHUD.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/WBP_UserHUD.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/AnnoBoat.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/AnnoBoat.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_HUDInitilizer.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_PlayerHUDWidget.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/Cpp_PlayerHUDWidget.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/GameTest2DGameInstance.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/AnnoBoat.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/AnnoBoat.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Private/monument.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Private/monument.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/Cpp_PlayerHUDWidget.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/Cpp_PlayerHUDWidget.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/GameTest2DGameInstance.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/GameTest2D/Public/monument.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/GameTest2D/Public/monument.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -288,6 +283,8 @@
       <workItem from="1794405619501" duration="3363000" />
       <workItem from="1796212845850" duration="2214000" />
       <workItem from="1796215175208" duration="6682000" />
+      <workItem from="1796293360366" duration="4120000" />
+      <workItem from="1796300706867" duration="3603000" />
     </task>
     <servers />
   </component>

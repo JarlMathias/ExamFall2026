@@ -1,8 +1,8 @@
 #include "Cpp_PlayerHUDWidget.h"
-
 #include "GameTest2DGameInstance.h"
 #include "Components/TextBlock.h"
 #include "Components/SpinBox.h"
+#include "Components/Button.h"
 
 void UCpp_PlayerHUDWidget::NativeConstruct()
 {
@@ -12,6 +12,25 @@ void UCpp_PlayerHUDWidget::NativeConstruct()
 	{
 		SpeedSpinBox->OnValueChanged.AddDynamic(
 			this, &UCpp_PlayerHUDWidget::OnSpeedChanged
+		);
+	}
+	
+	if (SeedSpinBox)
+	{
+		UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>();
+		if (GameInstance)
+		{
+			SeedSpinBox->SetValue(GameInstance->Seed);
+		}
+		SeedSpinBox->OnValueChanged.AddDynamic(
+			this, &UCpp_PlayerHUDWidget::OnSeedChanged
+		);
+	}
+	
+	if (StartSimButton)
+	{
+		StartSimButton->OnClicked.AddDynamic(
+			this, &UCpp_PlayerHUDWidget::OnStartSimClicked
 		);
 	}
 }
@@ -67,4 +86,20 @@ void UCpp_PlayerHUDWidget::OnSpeedChanged(float NewValue)
 	if (!GameInstance){return;}
 	
 	GameInstance->SetDT(static_cast<double>(NewValue));
+}
+
+void UCpp_PlayerHUDWidget::OnSeedChanged(float NewValue)
+{
+	UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>();
+	if (!GameInstance){return;}
+	
+	GameInstance->Seed = static_cast<int32>(NewValue);
+}
+
+void UCpp_PlayerHUDWidget::OnStartSimClicked()
+{
+	UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>();
+	if (!GameInstance){return;}
+	
+	GameInstance->bSimPaused = false;
 }

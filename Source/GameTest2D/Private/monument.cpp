@@ -3,6 +3,9 @@
 
 #include "monument.h"
 #include "Components/BoxComponent.h"
+#include "WinScreenWidget.h"
+#include "GameTest2DGameInstance.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 Amonument::Amonument()
@@ -31,16 +34,15 @@ Amonument::Amonument()
 void Amonument::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	// Bind once here (it used to be in Tick, which re-added the delegate every frame)
+	BoxCollision->OnClicked.AddUniqueDynamic(this, &Amonument::OnBoxClicked);
 }
 
 // Called every frame
 void Amonument::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	
-	BoxCollision->OnClicked.AddDynamic(this, &Amonument::OnBoxClicked);
-
 }
 
 void Amonument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
@@ -58,6 +60,48 @@ void Amonument::startBuildingMonument(int finished)
 	if (finished == 1)
 	{
 		Mesh->SetMaterial(0, CompledMaterial);
+		ShowWinScreen();
 	}
+}
+
+void Amonument::ShowWinScreen()
+{
+	// startBuildingMonument(1) is called every sim step after completion, so only show it once
+	if (WinScreen)
+	{
+		return;
+	}
+
+	if (!WinScreenClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("monument: WinScreenClass is not assigned."));
+		return;
+	}
+
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(this, 0);
+	if (!PlayerController)
+	{
+		return;
+	}
+
+	WinScreen = CreateWidget<UWinScreenWidget>(PlayerController, WinScreenClass);
+	if (!WinScreen)
+	{
+		return;
+	}
+
+	WinScreen->AddToViewport(100);
+
+	// Stop the simulation so nothing keeps happening behind the win screen
+	if (UGameTest2DGameInstance* GameInstance = GetGameInstance<UGameTest2DGameInstance>())
+	{
+		GameInstance->bSimPaused = true;
+	}
+
+	// Let the mouse click the buttons
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(WinScreen->TakeWidget());
+	PlayerController->SetInputMode(InputMode);
+	PlayerController->bShowMouseCursor = true;
 }
 

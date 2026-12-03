@@ -4,6 +4,7 @@
 #include "monument.h"
 #include "SkillTree.h"
 #include "Engine/Engine.h"
+#include "WinScreenWidget.h"
 
 void UGameTest2DGameInstance::Init()
 {
@@ -55,7 +56,7 @@ namespace
 	}
 }
 
-void UGameTest2DGameInstance::ResetSim(int32 Scenario, int32 Seed)
+void UGameTest2DGameInstance::ResetSim()
 {
 	Sim = MakeUnique<mini_anno::SteppedSimulation>(
 		mini_anno::ModelParameters::forScenario(Scenario, Seed),
@@ -78,6 +79,12 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 	SimSnapshot = Sim->step();
 	LastSnapshot = ToBlueprint(SimSnapshot);
 	OutSnapshot = LastSnapshot;
+
+	// Game Result is -1 once the time limit is reached without a finished monument
+	if (SimSnapshot.gameResult < 0.0)
+	{
+		ShowLoseScreen();
+	}
 	if (bSimDebugPrint)
 	{
 		PrintSimSnapshot();
@@ -158,8 +165,10 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 		GetWorld(),
 		Amonument::StaticClass()
 	);
-		Amonument* monument = Cast<Amonument>(FoundMonument);
-		monument->startBuildingMonument(0);
+		if (Amonument* monument = Cast<Amonument>(FoundMonument))
+		{
+			monument->startBuildingMonument(0);
+		}
 	}
 	
 	if (SimSnapshot.monumentCompleted>0)
@@ -209,6 +218,73 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 	
 	
 	return true;
+}
+
+void UGameTest2DGameInstance::RestartGame()
+{
+	// Fresh simulation (gold, fleet, time, monument... all back to start)
+	ResetSim();
+
+	// The level reload destroys the actors, so just drop our references to them
+	AnnoBoats.Empty();
+	Storm = nullptr;
+	stormSpawned = false;
+
+	accumulated_time = 0.0;
+	currentTime = Clock::now();
+	bSimPaused = false;
+	LoseScreen = nullptr;
+
+	// The win/lose screen switched to UI-only input. Input mode lives on the viewport and
+	// survives OpenLevel, so without this the new level ignores game input (camera zoom/pan etc.)
+	if (APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0))
+	{
+		FInputModeGameAndUI InputMode;
+		InputMode.SetHideCursorDuringCapture(false);
+		PlayerController->SetInputMode(InputMode);
+	}
+
+	// Reload the current level so the monument, HUD, boats etc. start clean
+	const FString LevelName = UGameplayStatics::GetCurrentLevelName(this, true);
+	UGameplayStatics::OpenLevel(this, FName(*LevelName));
+}
+
+void UGameTest2DGameInstance::ShowLoseScreen()
+{
+	// Only show it once
+	if (LoseScreen)
+	{
+		return;
+	}
+
+	if (!LoseScreenClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("GameInstance: LoseScreenClass is not assigned."));
+		return;
+	}
+
+	APlayerController* PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	if (!PlayerController)
+	{
+		return;
+	}
+
+	LoseScreen = CreateWidget<UWinScreenWidget>(PlayerController, LoseScreenClass);
+	if (!LoseScreen)
+	{
+		return;
+	}
+
+	LoseScreen->AddToViewport(100);
+
+	// Stop the simulation behind the lose screen
+	bSimPaused = true;
+
+	// Let the mouse click the buttons
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(LoseScreen->TakeWidget());
+	PlayerController->SetInputMode(InputMode);
+	PlayerController->bShowMouseCursor = true;
 }
 
 bool UGameTest2DGameInstance::IsSimFinished() const
@@ -266,8 +342,6 @@ void UGameTest2DGameInstance::PrintSimSnapshot() const
 	}
 }
 
-
-
 void UGameTest2DGameInstance::Tick(float DeltaTime)
 {
 	auto newTime = Clock::now();
@@ -280,6 +354,11 @@ void UGameTest2DGameInstance::Tick(float DeltaTime)
 
 	currentTime = newTime;
 
+	if (bSimPaused)
+	{
+		return;
+	}
+
 	accumulated_time += frameTime;
 
 	while (accumulated_time >= dt)
@@ -288,9 +367,6 @@ void UGameTest2DGameInstance::Tick(float DeltaTime)
 		accumulated_time -= dt;
 	}
 }
-	
-	
-
 
 //For tick
 TStatId UGameTest2DGameInstance::GetStatId() const

@@ -3,6 +3,7 @@
 #include "Blueprint/UserWidget.h"
 #include "Cpp_PlayerHUDWidget.generated.h"
 
+class UButton;
 class USpinBox;
 class UTextBlock;
 
@@ -48,6 +49,18 @@ protected:
 	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
 	USpinBox* SpeedSpinBox;
 	
+	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
+	USpinBox* SeedSpinBox;
+	
+	UPROPERTY(meta = (BindWidget),VisibleAnywhere, BlueprintReadOnly, Category = "HUD")
+	UButton* StartSimButton;
+	
 	UFUNCTION()
 	void OnSpeedChanged(float NewValue);
+	
+	UFUNCTION()
+	void OnSeedChanged(float NewValue);
+	
+	UFUNCTION()
+	void OnStartSimClicked();
 };
