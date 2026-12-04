@@ -1,6 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
+/** @file Cpp_Monument.cpp
+ * @brief Implementation of ACpp_Monument. */
 #include "Cpp_Monument.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -11,7 +13,7 @@
 #include "Serialization/BulkDataRegistry.h"
 #include "Monument_Widget.h"
 
-// Sets default values
+/** @brief Sets up components and collision for click detection. */
 ACpp_Monument::ACpp_Monument()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
@@ -21,7 +23,7 @@ ACpp_Monument::ACpp_Monument()
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("RootComponent"));
 	RootComponent = RootComp;
 	
-	// Create the click box and make it the root, so everything else is attached to it
+	// Create the click box and attach it to the root
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollision"));
 	BoxCollision->SetupAttachment(RootComponent);
 
@@ -31,25 +33,27 @@ ACpp_Monument::ACpp_Monument()
 	BoxCollision->SetCollisionResponseToAllChannels(ECR_Ignore);
 	BoxCollision->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 
-	// Create the mesh and attach it to the box, no collision so the box gets the clicks
+	// Create the mesh and attach it to the root, no collision so the box gets the clicks
 	MonumentMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PortMesh"));
 	MonumentMesh->SetupAttachment(RootComponent);
 	MonumentMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 
-// Called when the game starts or when spawned
+/** @brief Binds the click handler. */
 void ACpp_Monument::BeginPlay()
 {
 	Super::BeginPlay();
+	// The box handles visibility-channel mouse traces; the mesh itself has no collision.
 	BoxCollision->OnClicked.AddDynamic(this, &ACpp_Monument::OnBoxClicked);
 	
 }
 
 
+/** @brief Opens the price prompt if unbuilt, otherwise closes it. */
 void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey ButtonPressed)
 {
-	// Clicking the monument only opens the price prompt.
+	// Clicking the monument only opens the price prompt while it is unbuilt.
 	if (MonumentState == EMonumentState::UnBuilt)
 	{
 		ShowMonumentPrice();
@@ -62,11 +66,13 @@ void ACpp_Monument::OnBoxClicked(UPrimitiveComponent* TouchedComponent, FKey But
 }
 
 
+/** @brief Forwards the prompt's confirm event to ConfirmMonumentPurchase(). */
 void ACpp_Monument::HandlePurchaseConfirmed()
 {
 	ConfirmMonumentPurchase();
 }
 
+/** @brief Closes the price prompt and restores game-and-UI input. */
 void ACpp_Monument::HandlePriceWidgetCloseRequested()
 {
 	if (MonumentPriceWidgetInstance)
@@ -82,8 +88,10 @@ void ACpp_Monument::HandlePriceWidgetCloseRequested()
 	}
 }
 
+/** @brief Pays for the monument and starts the build timer. */
 void ACpp_Monument::ConfirmMonumentPurchase()
 {
+	// Ignore repeated confirmations after construction has started.
 	if (MonumentState != EMonumentState::UnBuilt) return;
 
 	UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(UGameplayStatics::GetGameInstance(this));
@@ -110,8 +118,7 @@ void ACpp_Monument::ConfirmMonumentPurchase()
 	MonumentState = EMonumentState::Building;
 	SetActorTickEnabled(true);
 	
-	
-	//Win when build timer is done
+	// Construction completion triggers the win screen.
 	GetWorldTimerManager().SetTimer(
 		BuildTimerHandle,
 		this,
@@ -120,11 +127,12 @@ void ACpp_Monument::ConfirmMonumentPurchase()
 		false);
 }
 
+/** @brief Creates and displays the price prompt. */
 void ACpp_Monument::ShowMonumentPrice()
 {
 	if (MonumentPriceWidgetInstance)
 	{
-		return; // Already open
+		return; // Avoid creating a second copy of the prompt.
 	}
 
 	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
@@ -150,8 +158,10 @@ void ACpp_Monument::ShowMonumentPrice()
 	}
 }
 
+/** @brief Completes construction and shows the win screen. */
 void ACpp_Monument::FinishedBuilding()
 {
+	// Mark completion before opening the result screen so progress reports 100%.
 	MonumentState = EMonumentState::Built;
 	ShowEndScreen(true);
 	
@@ -159,8 +169,10 @@ void ACpp_Monument::FinishedBuilding()
 	MonumentMesh->SetRelativeScale3D(FVector::OneVector);
 }
 	
+/** @brief Returns build progress in the range [0, 1]. */
 float ACpp_Monument::GetBuildProgress() const
 {
+	// The timer's elapsed fraction drives both Blueprint progress displays and mesh growth.
 	switch (MonumentState)
 	{
 	case EMonumentState::Built:
@@ -178,6 +190,7 @@ float ACpp_Monument::GetBuildProgress() const
 	
 
 
+/** @brief Displays the win/lose screen and pauses the game. */
 void ACpp_Monument::ShowEndScreen(bool bWon)
 {
 	if (!WinLoseWidgetClass)
@@ -195,6 +208,7 @@ void ACpp_Monument::ShowEndScreen(bool bWon)
 	WinLoseWidgetInstance->SetResult(bWon);
 	WinLoseWidgetInstance->AddToViewport(100);
 	
+	// Freeze gameplay and direct input to the result screen until the player restarts or quits.
 	UGameplayStatics::SetGamePaused(this, true);
 	FInputModeUIOnly InputMode;
 	InputMode.SetWidgetToFocus(WinLoseWidgetInstance->TakeWidget());
@@ -204,12 +218,13 @@ void ACpp_Monument::ShowEndScreen(bool bWon)
 
 
 
-// Called every frame
+/** @brief Grows the mesh while building. */
 void ACpp_Monument::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	if (MonumentState == EMonumentState::Building)
 	{
+		// Grow the mesh vertically with build progress; never below half height while building.
 		const float BuildProgress = FMath::Max(GetBuildProgress(), 0.5f);
 		MonumentMesh->SetRelativeScale3D(FVector(1.f, 1.f, BuildProgress));
 	}

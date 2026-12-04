@@ -1,4 +1,6 @@
-﻿#include "BoatWidget.h"
+﻿/** @file BoatWidget.cpp
+ * @brief Implementation of UBoatWidget (boat inventory list). */
+#include "BoatWidget.h"
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
@@ -9,6 +11,7 @@
 #include "WorldGenerator.h"
 #include "Kismet/GameplayStatics.h"
 
+/** @brief Binds the close button, sets the title and fills the list from the boat inventory. */
 void UBoatWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -33,6 +36,7 @@ void UBoatWidget::NativeConstruct()
 	}
 }
 
+/** @brief Unbinds from the boat inventory and clears the path overlay. */
 void UBoatWidget::NativeDestruct()
 {
 	Super::NativeDestruct();
@@ -54,6 +58,7 @@ void UBoatWidget::NativeDestruct()
 	}
 }
 
+/** @brief Rebuilds the item list from the boat inventory. */
 void UBoatWidget::RefreshInventory()
 {
 	if (!Boat || !Boat->Inventory || !InventoryContainer)
@@ -69,11 +74,13 @@ void UBoatWidget::RefreshInventory()
 	}
 }
 
+/** @brief Closes the widget. */
 void UBoatWidget::OnCloseClicked()
 {
 	RemoveFromParent();
 }
 
+/** @brief Creates a sell slot widget for Item and adds it to the list. */
 void UBoatWidget::AddInventorySlot(FItem Item)
 {
 	UBoatItemWidget* ItemSlot = CreateWidget<UBoatItemWidget>(GetOwningPlayer(), BoatItemWidgetClass);
@@ -86,16 +93,19 @@ void UBoatWidget::AddInventorySlot(FItem Item)
 	}
 }
 
+/** @brief Sets the displayed boat. */
 void UBoatWidget::SetBoat(Aboat_blueprint* InBoat)
 {
 	Boat = InBoat;
 }
 
+/** @brief Sets the title text. */
 void UBoatWidget::SetBoatName(FString InBoatName)
 {
 	BoatName = InBoatName;
 }
 
+/** @brief Rebuilds the item list (public wrapper for RefreshInventory). */
 void UBoatWidget::Refresh()
 {
 	RefreshInventory();

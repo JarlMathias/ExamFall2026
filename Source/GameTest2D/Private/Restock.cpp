@@ -1,4 +1,6 @@
-﻿
+﻿/** @file Restock.cpp
+ * @brief Implementation of ARestock: periodic port restocking and sell multiplier randomization. */
+
 #include "Restock.h"
 
 #include "C_PortBase.h"
@@ -7,6 +9,7 @@
 #include "Item.h"
 #include "Kismet/GameplayStatics.h"
 
+/** @brief Collects all ports, saves their original inventories and starts the restock timer. */
 void ARestock::BeginPlay()
 {
     Super::BeginPlay();
@@ -36,6 +39,7 @@ void ARestock::BeginPlay()
         OriginalInventories.Add(Items);
     }
 
+    // Restock every RestockInterval seconds (looping)
     GetWorldTimerManager().SetTimer(
         InventoryTimerHandle,
         this,
@@ -46,6 +50,7 @@ void ARestock::BeginPlay()
 }
 
 
+/** @brief Restocks depleted port items and re-rolls each port's sell multipliers. */
 void ARestock::UpdateInventories()
 {
     for (int32 i = 0; i < Ports.Num(); i++)
@@ -69,7 +74,7 @@ void ARestock::UpdateInventories()
 
         TArray<FItem> CurrentItems = Port->Inventory->GetItems();
 
-        // Loop through ORIGINAL inventory instead
+        // Loop through the ORIGINAL inventory, so items that were sold out completely are also restocked
         for (const FItem& OItem : OriginalInventories[i])
         {
             int32 CurrentAmount = 0;
@@ -91,6 +96,7 @@ void ARestock::UpdateInventories()
             // Only restock if amount has decreased
             if (CurrentAmount < OItem.Amount)
             {
+                // Roll a new amount within +/-4 of the original (never below 0)
                 int32 MinAmount = FMath::Max(
                     0,
                     OItem.Amount - 4
@@ -105,7 +111,7 @@ void ARestock::UpdateInventories()
 
                 if (NewAmount > CurrentAmount)
                 {
-                    // AddItem creates the item if it doesn't exist
+                    // Add the difference; AddItem creates the item if it doesn't exist
                     FItem ItemToAdd = OItem;
 
                     Port->Inventory->AddItem(
@@ -116,10 +122,12 @@ void ARestock::UpdateInventories()
             }
         }
         
-        Port->DriftwoodSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
+        // Re-roll sell multipliers between 1.0 and 2.0, rounded to one decimal
+        Port->DriftwoodSellMultiplier =FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
         Port->TunaSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
         Port->PearlSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
         
+        // Update open widgets with the new stock and prices
         UGameTest2DGameInstance* GI = Cast<UGameTest2DGameInstance>(GetGameInstance());
         GI->RefreshWidgets();
     }

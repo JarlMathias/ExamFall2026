@@ -1,4 +1,6 @@
-﻿#include "InventoryWidget.h"
+﻿/** @file InventoryWidget.cpp
+ * @brief Implementation of UInventoryWidget (port inventory, buying and travel buttons). */
+#include "InventoryWidget.h"
 #include "boat_blueprint.h"
 #include "Inventory.h"
 #include "Item.h"
@@ -10,6 +12,7 @@
 #include "Components/TextBlock.h"
 #include "Kismet/GameplayStatics.h"
 
+/** @brief Binds buttons, fills the item list and shows the path from the current boat to the port. */
 void UInventoryWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -29,7 +32,7 @@ void UInventoryWidget::NativeConstruct()
 	if (NotStormTravelButton)
 	{
 		NotStormTravelButton->OnClicked.AddDynamic(
-			this, &UInventoryWidget::OnTravelClicked);
+			this, &UInventoryWidget::OnNotStormTravelClicked);
 	}
 
 	if (WidgetTitle)
@@ -45,6 +48,7 @@ void UInventoryWidget::NativeConstruct()
 		RefreshInventory();
 	}
 	
+	// Find the player's current boat, and tell every boat which port is selected for pathing/selling
 	Aboat_blueprint* boat = nullptr;
 	TArray<AActor*> FoundActors;
 
@@ -68,6 +72,8 @@ void UInventoryWidget::NativeConstruct()
 		}
 	}
 	
+	// NOTE: Port and boat are dereferenced without null checks; this crashes if no port was set
+	// or no boat has currentBoat == true
 	FVector portPos = Port->GetTransform().GetLocation();
 	FVector boatPos = boat->GetActorLocation();
 	
@@ -78,11 +84,13 @@ void UInventoryWidget::NativeConstruct()
 	);
 	if (FoundWorldGen && boat)
 	{
+		// Clear any old path and draw the path from the boat to this port
 		FoundWorldGen->RemoveOverlayOnMap();
 		FoundWorldGen->PathVisulization(boatPos.X, boatPos.Y, portPos.X, portPos.Y);
 	}
 }
 
+/** @brief Unbinds from the port inventory and clears the path overlay. */
 void UInventoryWidget::NativeDestruct()
 {
 	if (Port && Port->Inventory)
@@ -104,6 +112,7 @@ void UInventoryWidget::NativeDestruct()
 	Super::NativeDestruct();
 }
 
+/** @brief Rebuilds the item list from the port inventory. */
 void UInventoryWidget::RefreshInventory()
 {
 	if (!Port || !Port->Inventory || !InventoryContainer)
@@ -119,11 +128,13 @@ void UInventoryWidget::RefreshInventory()
 	}
 }
 
+/** @brief Closes the widget. */
 void UInventoryWidget::OnCloseClicked()
 {
 	RemoveFromParent();
 }
 
+/** @brief Sends the current boat to the port without avoiding storms. */
 void UInventoryWidget::OnTravelClicked()
 {
 	Aboat_blueprint* boat = nullptr;
@@ -161,9 +172,11 @@ void UInventoryWidget::OnTravelClicked()
 		FoundWorldGen->SetBoatPathFinding(boat, false);
 	}
 	
+	// false = do not avoid storms
 	boat->HandleBoatMove(Port, false);
 }
 
+/** @brief Creates an item slot widget for Item and adds it to the list. */
 void UInventoryWidget::AddInventorySlot(FItem Item)
 {
 	UItemWidget* ItemSlot = CreateWidget<UItemWidget>(GetOwningPlayer(), ItemWidgetClass);
@@ -176,16 +189,19 @@ void UInventoryWidget::AddInventorySlot(FItem Item)
 	}
 }
 
+/** @brief Sets the displayed port. */
 void UInventoryWidget::SetPort(AC_PortBase* InPort)
 {
 	Port = InPort;
 }
 
+/** @brief Sets the title text. */
 void UInventoryWidget::SetPortName(FString InName)
 {
 	PortName = InName;
 }
 
+/** @brief Sends the current boat to the port along a storm-avoiding path. */
 void UInventoryWidget::OnNotStormTravelClicked()
 {
 	Aboat_blueprint* boat = nullptr;
@@ -222,9 +238,11 @@ void UInventoryWidget::OnNotStormTravelClicked()
 		FoundWorldGen->SetBoatPathFinding(boat, false);
 	}
 	
+	// true = avoid storms
 	boat->HandleBoatMove(Port, true);
 }
 
+/** @brief Rebuilds the item list (public wrapper for RefreshInventory). */
 void UInventoryWidget::Refresh()
 {
 	RefreshInventory();

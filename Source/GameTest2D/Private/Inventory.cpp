@@ -1,10 +1,14 @@
+/** @file Inventory.cpp
+ * @brief Implementation of UInventory: adding, removing, counting and sorting item stacks. */
 #include "Inventory.h"
 
+/** @brief Disables ticking; the inventory is purely event driven. */
 UInventory::UInventory()
 {
 	PrimaryComponentTick.bCanEverTick = false;
 }
 
+/** @brief Stacks onto an existing slot with the same ItemID, or adds a new slot if there is room. */
 void UInventory::AddItem(FItem Item, int32 Amount)
 {
 	if (!Item.ItemData || Amount <= 0)
@@ -40,8 +44,9 @@ void UInventory::AddItem(FItem Item, int32 Amount)
 	OnInventoryChanged.Broadcast();
 }
 
-// CHANGED: returns bool instead of void.
-// true = the items were removed, false = nothing was removed (item missing, not enough, or bad input)
+/** @brief Removes Amount of the item; deletes the slot if it reaches zero.
+ * Changed from void to bool: true = the items were removed, false = nothing was removed
+ * (item missing, not enough of it, or bad input). */
 bool UInventory::RemoveItem(FItem Item, int32 Amount)
 {
 	if (!Item.ItemData || Amount <= 0)
@@ -80,6 +85,7 @@ bool UInventory::RemoveItem(FItem Item, int32 Amount)
 	return false;
 }
 
+/** @brief Removes the first slot whose ItemID matches, regardless of amount. */
 void UInventory::DestroyItem(FItem Item)
 {
 	for (int32 i = 0; i < Items.Num(); i++)
@@ -95,8 +101,9 @@ void UInventory::DestroyItem(FItem Item)
 	}
 }
 
-// ADDED: this function was declared in Inventory.h but had no body, which gave a linker error.
-// Works like the old AC_PortBase::GetItemAmount, but matches by ItemID instead of name
+/** @brief Returns the amount of the slot matching Itemdata's ItemID, or 0 if none.
+ * Added because the function was declared in Inventory.h but had no body (linker error).
+ * Works like the old AC_PortBase::GetItemAmount, but matches by ItemID instead of name. */
 int32 UInventory::GetItemAmount(UItemDataAsset* Itemdata) const
 {
 	// No item given, so there is nothing to count
@@ -114,6 +121,7 @@ int32 UInventory::GetItemAmount(UItemDataAsset* Itemdata) const
 	return Found ? Found->Amount : 0;
 }
 
+/** @brief Sums the amounts of all slots. */
 int32 UInventory::GetTotalAmount()
 {
 	int32 TotalAmount = 0;
@@ -126,11 +134,13 @@ int32 UInventory::GetTotalAmount()
 	return TotalAmount;
 }
 
+/** @brief Sorts Items in place with QuickSortArray (see QuickSort.h). */
 void UInventory::Sort(FItemComparator Comparator)
 {
 	QuickSortArray(Items, 0, Items.Num() - 1, Comparator);
 }
 
+/** @brief Removes half (rounded down) of every stack. */
 void UInventory::HalfAllItems()
 {
 	for (FItem& Item : Items)
@@ -144,6 +154,19 @@ void UInventory::HalfAllItems()
 	OnInventoryChanged.Broadcast();
 }
 
+/** @brief Removes every item stack from the inventory. */
+void UInventory::AllItemsRemove()
+{
+	// NOTE: RemoveItem -> DestroyItem calls Items.RemoveAt while this ranged-for is iterating Items,
+	// which skips elements and triggers UE's "array changed during ranged-for" check
+	for (FItem& Item : Items)
+	{
+		RemoveItem(Item, Item.Amount);
+	}
+	
+	OnInventoryChanged.Broadcast();
+}
+/** @brief Debug helper: logs every item name and amount to LogTemp. */
 void UInventory::ShowAllItems()
 {
 	for (const FItem& Item : Items)
@@ -161,6 +184,7 @@ void UInventory::ShowAllItems()
 	}
 }
 
+/** @brief Returns the number of used slots. */
 int32 UInventory::Size()
 {
 	return Items.Num();

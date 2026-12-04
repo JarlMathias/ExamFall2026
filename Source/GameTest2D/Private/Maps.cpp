@@ -1,5 +1,8 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+/** @file Maps.cpp
+ * @brief Implementation of Maps: CSV loading and A* pathfinding. */
+
 
 #include "Maps.h"
 #include <stdexcept>
@@ -21,6 +24,7 @@ Maps::~Maps()
 {
 }
 
+/** @brief Parses the CSV into an int grid, mapping 0 to -1 (impassable). */
 std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
 {
     std::vector<std::vector<int>> data;
@@ -28,7 +32,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
     FString FilePath = FPaths::ProjectContentDir() / inputFile;
     FString CSVContent;
     
-    // Safety
+    // Bail out with an empty grid if the file cannot be read
     if (!FFileHelper::LoadFileToString(CSVContent, *FilePath))
     {
         UE_LOG(LogTemp, Error, TEXT("Failed to load CSV: %s"), *FilePath);
@@ -38,7 +42,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
     FCsvParser CsvParser(CSVContent);
     const FCsvParser::FRows& Rows = CsvParser.GetRows();
     
-    // Reserve space for performance if row count is large
+    // Reserve space up front to avoid reallocations
     data.reserve(Rows.Num());
     
     for (const auto Row : Rows)
@@ -50,6 +54,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
         {
             // Convert string pointer directly to integer
             int Value = FCString::Atoi(Cell);
+            // 0 (or unparsable text) means impassable
             if (Value == 0) Value = -1;
             IntRow.push_back(Value);
         }
@@ -60,7 +65,7 @@ std::vector<std::vector<int>> Maps::inCSV(FString inputFile)
 }
 
 
-// Astar
+/** @brief A* search over a weighted grid; see header for details. */
 std::vector<std::pair<int, int>> Maps::aStar(
     const std::vector<std::vector<int>>& grid, 
     std::pair<int, int> start,

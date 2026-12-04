@@ -1,9 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+/** @file StormVisualization.cpp
+ * @brief Implementation of AStormVisualization. */
+
 
 #include "StormVisualization.h"
 
-// Sets default values
+/** @brief Creates the root scene component and attaches the storm mesh to it. */
 AStormVisualization::AStormVisualization()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
@@ -17,14 +20,14 @@ AStormVisualization::AStormVisualization()
 
 }
 
-// Called when the game starts or when spawned
+/** @brief Called when the game starts or when spawned. */
 void AStormVisualization::BeginPlay()
 {
 	Super::BeginPlay();
 	
 }
 
-// Called every frame
+/** @brief Per-frame update (no custom logic). */
 void AStormVisualization::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);

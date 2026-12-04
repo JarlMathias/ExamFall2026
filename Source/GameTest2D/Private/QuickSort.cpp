@@ -1,6 +1,9 @@
 ﻿#include "QuickSort.h"
 
-// Sort array around a pivot (higher or lower)
+/** @file QuickSort.cpp
+ * @brief Implementation of quicksort and item comparators. */
+
+/** @brief Partitions the range around the last element as pivot and returns the pivot's final index. */
 int32 PartitionArray(TArray<FItem>& Array, int32 Low, int32 High, FItemComparator Comparator)
 {
 	// Sets pivot as the last element
@@ -8,7 +11,7 @@ int32 PartitionArray(TArray<FItem>& Array, int32 Low, int32 High, FItemComparato
 
 	int32 i = Low - 1;
 	
-	// Goes through every element and swaps their positions based on whether they are lower/higher than pivot
+	// Move every element that the comparator orders before the pivot to the front of the range
 	for (int32 j = Low; j < High; j++)
 	{
 		if (Comparator(Array[j], PivotItem))
@@ -24,13 +27,13 @@ int32 PartitionArray(TArray<FItem>& Array, int32 Low, int32 High, FItemComparato
 	return i + 1;
 }
 
-// Main function, recursively calls itself until entire array is sorted
+/** @brief Main sort function; recursively sorts each side of the pivot until the whole range is sorted. */
 void QuickSortArray(TArray<FItem>& Array, int32 Low, int32 High, FItemComparator Comparator)
 {
-	// Base Case - Checks that array has more than 1 element
+	// Base case: stop when the range has fewer than 2 elements
 	if (Low < High)
 	{
-		// Sorts array around index and returns index-position
+		// Partition the range and get the pivot's final index
 		const int32 PivotIndex =
 			PartitionArray(Array, Low, High, Comparator);
 
@@ -40,19 +43,19 @@ void QuickSortArray(TArray<FItem>& Array, int32 Low, int32 High, FItemComparator
 	}
 }
 
-// Sort by CostValue (ascending)
+/** @brief Ascending by ItemData->CostValue. */
 bool SortByCostValue(const FItem& A, const FItem& B)
 {
 	return A.ItemData->CostValue < B.ItemData->CostValue;
 }
 
-// Sort by BaseSellValue (ascending)
+/** @brief Ascending by ItemData->BaseSellValue. */
 bool SortByBaseSellValue(const FItem& A, const FItem& B)
 {
 	return A.ItemData->BaseSellValue < B.ItemData->BaseSellValue;
 }
 
-// Sort by Amount (ascending)
+/** @brief Ascending by Amount. */
 bool SortByAmount(const FItem& A, const FItem& B)
 {
 	return A.Amount < B.Amount;
