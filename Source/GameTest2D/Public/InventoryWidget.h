@@ -73,10 +73,6 @@ protected:
 	UFUNCTION()
 	void OnCloseClicked();
 	
-	/** @brief Moves the current boat to Port without avoiding storms (HandleBoatMove(Port, false)). */
-	UFUNCTION()
-	void OnTravelClicked();
-	
 	/** @brief Creates a UItemWidget for an item and adds it to InventoryContainer.
 	 * @param Item The item (and amount) to display.
 	 */
@@ -93,8 +89,12 @@ public:
 	 */
 	void SetPortName(FString InName);
 	
+	/** @brief Moves the current boat to Port without avoiding storms (HandleBoatMove(Port, false)). */
+	UFUNCTION(BlueprintCallable)
+	void OnTravelClicked();
+	
 	/** @brief Moves the current boat to Port along a storm-avoiding path (HandleBoatMove(Port, true)). */
-	UFUNCTION()
+	UFUNCTION(BlueprintCallable)
 	void OnNotStormTravelClicked();
 	
 	/** @brief Public wrapper for RefreshInventory(); rebuilds the item list. */

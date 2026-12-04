@@ -31,7 +31,7 @@ public:
 
 	/** Seconds between restocks. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Restock")
-	float RestockInterval = 50.0f;
+	float RestockInterval = 210.0f;
 
 	/** Handle for the repeating restock timer. */
 	FTimerHandle InventoryTimerHandle;

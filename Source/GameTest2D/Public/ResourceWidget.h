@@ -59,14 +59,6 @@ protected:
 	UFUNCTION()
 	void OnCloseClicked();
 	
-	/** @brief Commits the normal path preview and moves the selected boat to the resource point. */
-	UFUNCTION()
-	void OnTravelClicked();
-	
-	/** @brief Moves the selected boat to the resource point along a storm-avoiding route. */
-	UFUNCTION()
-	void OnNotStormTravelClicked();
-	
 public:
 	/** @brief Sets the resource point this widget displays.
 	 * @param InPort The resource point to display. */
@@ -74,4 +66,12 @@ public:
 	
 	/** @brief Refreshes the displayed resource information. */
 	void Refresh();
+	
+	/** @brief Commits the normal path preview and moves the selected boat to the resource point. */
+	UFUNCTION(BlueprintCallable)
+	void OnTravelClicked();
+	
+	/** @brief Moves the selected boat to the resource point along a storm-avoiding route. */
+	UFUNCTION(BlueprintCallable)
+	void OnNotStormTravelClicked();
 };

@@ -44,6 +44,9 @@ public:
 	/** The port widget that is open right now (shared by all ports, so only one can be open at a time).
 	 * Static, so ACPP_ClickAbleMapArea can also close it when the map is clicked. */
 	static TWeakObjectPtr<UUserWidget> CurrentlyOpenWidget;
+	
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	static UUserWidget* GetCurrentlyOpenWidget();
 
 	/** Display name of the port, shown in its widget. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)

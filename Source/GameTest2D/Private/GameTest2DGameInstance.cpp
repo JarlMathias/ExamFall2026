@@ -21,8 +21,6 @@ void UGameTest2DGameInstance::Init()
 	SkillTree = NewObject<USkillTree>(this);
 
 	SkillTree->BuildTree(this);
-	
-	Gold = 10000;
 }
 
 void UGameTest2DGameInstance::OnStart()
@@ -223,4 +221,9 @@ void UGameTest2DGameInstance::RefreshWidgets()
 			ResourceWidget->Refresh();
 		}
 	}
+}
+
+UUserWidget* UGameTest2DGameInstance::GetCurrentlyOpenWidget()
+{
+	return AC_PortBase::GetCurrentlyOpenWidget();
 }

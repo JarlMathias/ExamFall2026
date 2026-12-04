@@ -18,6 +18,11 @@
 // Static variables have to be defined once in a .cpp file, starts with no widget open
 TWeakObjectPtr<UUserWidget> AC_PortBase::CurrentlyOpenWidget;
 
+UUserWidget* AC_PortBase::GetCurrentlyOpenWidget()
+{
+	return CurrentlyOpenWidget.Get();
+}
+
 /** @brief Creates and configures the port's components. */
 AC_PortBase::AC_PortBase()
 {
