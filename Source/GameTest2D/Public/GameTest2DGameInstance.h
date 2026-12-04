@@ -54,6 +54,7 @@ struct FMiniAnnoSnapshot
 	UPROPERTY(BlueprintReadOnly) double StormHarbour = 0.0;
 	UPROPERTY(BlueprintReadOnly) double PirateAttack = 0.0;
 	UPROPERTY(BlueprintReadOnly) double MonumentCompleted = 0.0;
+	UPROPERTY(BlueprintReadOnly) double eventHarbour = 0.0;
 	UPROPERTY(BlueprintReadOnly) TArray<FMiniAnnoBoat> Boats;   // 4 slots
 };
 
@@ -168,6 +169,8 @@ public:
 	
 	UPROPERTY()
 	AActor* Storm = nullptr;
+	
+	bool pirateActive = false;
 	
 	bool stormSpawned = false;
 	

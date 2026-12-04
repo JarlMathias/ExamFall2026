@@ -36,6 +36,7 @@ StepSnapshot makeSnapshot(long stepIndex, bool finished, const ModelStocks& stoc
     snap.stormHarbour = variables.stormHarbour;
     snap.stormOnset = variables.stormOnset;
     snap.pirateAttack = variables.pirateAttack;
+    snap.eventHarbour = variables.eventHarbour;
 
     for (int b = 0; b < kNumberOfBoats; ++b) {
         BoatSnapshot& out = snap.boats[b];

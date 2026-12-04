@@ -3,6 +3,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "monument.h"
 #include "SkillTree.h"
+#include "boat_blueprint.h"
 #include "Engine/Engine.h"
 #include "WinScreenWidget.h"
 #include "Engine/GameEngine.h"
@@ -38,6 +39,7 @@ namespace
 		Out.StormHarbour = S.stormHarbour;
 		Out.PirateAttack = S.pirateAttack;
 		Out.MonumentCompleted = S.monumentCompleted;
+		Out.eventHarbour = S.eventHarbour;
 		for (const mini_anno::BoatSnapshot& B : S.boats)
 		{
 			FMiniAnnoBoat Boat;
@@ -213,6 +215,57 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 			}
 
 			stormSpawned = false;
+		}
+		
+		if (SimSnapshot.pirateAttack == 1)
+		{
+			GEngine->AddOnScreenDebugMessage(
+				-1,
+				10.f,
+				FColor::Yellow,
+				"PirateRun"
+			);
+			
+			TArray<AActor*> Boats;
+
+			UGameplayStatics::GetAllActorsOfClass(
+				GetWorld(),
+				Aboat_blueprint::StaticClass(),
+				Boats
+			);
+			for (AActor* Actor : Boats)
+			{
+				Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
+				if (Boat)
+				{
+					if (Boat->boatID == SimSnapshot.eventHarbour)
+					{
+						Boat->MeshComp->SetHiddenInGame(false);
+						pirateActive = true;
+					}
+				}
+			}
+		}
+		if (SimSnapshot.pirateAttack == 0 && pirateActive)
+		{
+			TArray<AActor*> Boats;
+
+			UGameplayStatics::GetAllActorsOfClass(
+				GetWorld(),
+				Aboat_blueprint::StaticClass(),
+				Boats
+			);
+			
+			for (AActor* Actor : Boats)
+			{
+				Aboat_blueprint* Boat = Cast<Aboat_blueprint>(Actor);
+				
+				if (Boat)
+				{
+					Boat->MeshComp->SetHiddenInGame(true);
+				}
+			}
+			pirateActive = false;
 		}
 	}
 	

@@ -82,6 +82,9 @@ public:
 	UPROPERTY(EditAnywhere)
 	float boatSpeed = 1.f;
 	
+	UPROPERTY(EditAnywhere)
+	int boatID;
+	
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 };

@@ -76,6 +76,7 @@ struct StepSnapshot {
     double stormHarbour = 0.0;    ///< harbour with an active storm, 0 none
     double stormOnset = 0.0;      ///< 1 in the second a storm starts
     double pirateAttack = 0.0;    ///< 1 in the second of a successful attack
+    double eventHarbour = 0.0;
 
     std::array<BoatSnapshot, kNumberOfBoats> boats{};
 };
