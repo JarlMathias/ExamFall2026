@@ -49,7 +49,7 @@ protected:
 	int32 GatherAmount = 1;
 	
 	/** Maximum amount of the resource the point can store. */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Resource Spots", meta = (ClampMin = "1"))
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Resource Spots", meta = (ClampMin = "1"))
 	int32 MaxStorage = 10;
 	
 	/** Seconds between each transfer of resources from the point to docked boats. */

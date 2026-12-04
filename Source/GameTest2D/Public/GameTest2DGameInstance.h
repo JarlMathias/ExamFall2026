@@ -69,7 +69,7 @@ public:
 	
 	
 	/** Speed applied to all boats; modified by skills. */
-	float GlobalBoatSpeed = 1.0f;
+	float GlobalBoatSpeed = 0.80f;
 	
 	/** Inventory capacity applied to all boats; modified by skills. */
 	int32 GlobalBoatCapacity = 10;

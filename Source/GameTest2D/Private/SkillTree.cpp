@@ -57,14 +57,14 @@ void USkillTree::BuildTree(UGameTest2DGameInstance* GameInstance)
 	Skill Movement1(GI);
 	Movement1.SkillID = "Speed I";
 	Movement1.Type = "Speed";
-	Movement1.SpeedIncreaseValue = 0.3f;
+	Movement1.SpeedIncreaseValue = 0.15f;
 	//Update it manually in WBP if you change the value-- need to be fixed later
 	Movement1.Cost = 160;
 
 	Skill Movement2(GI);
 	Movement2.SkillID = "Speed II";
 	Movement2.Type = "Speed";
-	Movement2.SpeedIncreaseValue = 0.3f;
+	Movement2.SpeedIncreaseValue = 0.15f;
 	//Update it manually in WBP if you change the value-- need to be fixed later
 	Movement2.Cost = 780;
 

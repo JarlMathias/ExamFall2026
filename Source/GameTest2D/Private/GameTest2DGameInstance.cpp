@@ -106,7 +106,7 @@ void UGameTest2DGameInstance::SpawnBoat()
 {
 	Aboat_blueprint* boat = GetWorld()->SpawnActor<Aboat_blueprint>(
 			BoatClass, 
-			FVector(300, 300, 0), 
+			FVector(1500, 1700, 0), 
 			FRotator(0, 0, 0)
 			);
 	

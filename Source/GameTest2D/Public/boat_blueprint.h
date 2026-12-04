@@ -152,7 +152,7 @@ public:
 
 	/** Time multiplier per tile used in MoveComponentTo ("SMALLER IS FASTER"). May be used by the skill tree. */
 	UPROPERTY(EditAnywhere)
-	float boatSpeed = 1.f;
+	float boatSpeed = 1.0f;
 
 	/** @brief Called to bind functionality to input.
 	 * @param PlayerInputComponent The input component to bind to. */

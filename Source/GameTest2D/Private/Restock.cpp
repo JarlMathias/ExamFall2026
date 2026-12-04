@@ -123,8 +123,8 @@ void ARestock::UpdateInventories()
         }
         
         // Re-roll sell multipliers between 0.5 and 2.0, rounded to one decimal
-        Port->DriftwoodSellMultiplier =FMath::RoundToFloat(FMath::RandRange(0.5f, 2.0f) * 10.0f) / 10.0f;
-        Port->TunaSellMultiplier = FMath::RoundToFloat(FMath::RandRange(0.5f, 2.0f) * 10.0f) / 10.0f;
+        Port->DriftwoodSellMultiplier =FMath::RoundToFloat(FMath::RandRange(1.0f, 2.0f) * 10.0f) / 10.0f;
+        Port->TunaSellMultiplier = FMath::RoundToFloat(FMath::RandRange(1.0f, 1.5f) * 10.0f) / 10.0f;
         Port->PearlSellMultiplier = FMath::RoundToFloat(FMath::RandRange(0.5f, 2.0f) * 10.0f) / 10.0f;
         
         // Update open widgets with the new stock and prices
