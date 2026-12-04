@@ -37,6 +37,8 @@ namespace purchase_code {
 inline constexpr double kNothing = 0.0;
 inline constexpr double kSpeedUpgrade = 5.0;
 inline constexpr double kCapacityUpgrade = 6.0;
+inline constexpr double kSpeedUpgrade2 = 7.0;
+inline constexpr double kCapacityUpgrade2 = 8.0;
 }  // namespace purchase_code
 
 /// STELLA "Run Specs": Euler integration from 0 to 900 seconds with DT = 1 s.
@@ -69,6 +71,7 @@ struct ModelParameters {
     // ---- EVENT CALENDAR sector ----------------------------------------------
     double storm1Start = 180.0;           ///< seconds, storm at harbour 1
     double storm2Start = 415.0;           ///< seconds, storm at harbour 2
+    double storm3Start = 700.0;           ///< seconds, storm at harbour 3
     double stormDuration = 30.0;          ///< seconds
     double pirate1Time = 360.0;           ///< seconds, pirate attack at harbour 3
     double pirate2Time = 615.0;           ///< seconds, pirate attack at harbour 1

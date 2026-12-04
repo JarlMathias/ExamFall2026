@@ -21,6 +21,7 @@ namespace mini_anno {
 
 class MiniAnnoModel {
 public:
+    
     /// @throws std::invalid_argument if the settings are inconsistent
     MiniAnnoModel(const ModelParameters& parameters, const SimulationSettings& settings);
 
@@ -43,6 +44,7 @@ public:
     /// shipped model, because its flows are designed to land exactly on 0.
     [[nodiscard]] int nonNegativeStockAdjustments() const { return nonNegativeStockAdjustments_; }
 
+    
 private:
     ModelParameters parameters_;
     SimulationSettings settings_;
@@ -51,6 +53,7 @@ private:
 
     /// stock(t + DT) = stock(t) + DT * netFlow, held at zero if negative.
     double integrateNonNegativeStock(double stock, double netFlow);
+    
 };
 
 }  // namespace mini_anno

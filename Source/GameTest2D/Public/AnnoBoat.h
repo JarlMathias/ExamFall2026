@@ -11,7 +11,6 @@ class GAMETEST2D_API AnnoBoat : public AActor
 protected:
 	double x;
 	double y;
-	double speed;
 
 	// Visual interpolation between simulation steps
 	FVector StartLocation = FVector::ZeroVector;   // where the mesh was when the last step happened
@@ -23,6 +22,8 @@ protected:
 	FRotator TargetRotation = FRotator::ZeroRotator; // direction the boat should face
 
 public:
+	double speed;
+	
 	AnnoBoat();
 
 	void Initialize(double startX, double startY, double boatSpeed, UStaticMesh* mesh, double simStepDuration = 1.0 / 15.0);
@@ -54,5 +55,5 @@ public:
 	
 	// stepDuration = current seconds between simulation steps (GameInstance dt), so the
 	// glide always lasts exactly one step, even when the player changes game speed.
-	void Move(const FLocation& destination, double stepDuration);
+	void Move(const FLocation& destination, double stepDuration, double boatSpeed);
 };

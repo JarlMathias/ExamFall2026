@@ -171,7 +171,11 @@ public:
 	
 	bool stormSpawned = false;
 	
+	//Clock stuff
 	void SetDT(double newSpeed);
+	
+	double accumulated_time = 0.0;
+	double dt = 1.0 / 15;
 private:
 	TUniquePtr<mini_anno::SteppedSimulation> Sim;
 	mini_anno::StepSnapshot SimSnapshot;
@@ -182,9 +186,6 @@ private:
 
 	void ShowLoseScreen();
 	
-	//Clock stuff
-	double dt = 1.0 / 15;
-	double accumulated_time = 0.0;
 
 	using Clock = std::chrono::steady_clock;
 	Clock::time_point currentTime = Clock::now();

@@ -40,6 +40,9 @@ struct ModelStocks {
     Conveyor monumentInConstruction;                      ///< conveyor, transit = Build Duration
     double monumentCompleted = 0.0;                       ///< 1 once the monument is finished
     std::array<BoatStocks, kNumberOfBoats> boats{};       ///< "Boat 1..4" sectors
+    int numberOfPirates = 1;
+    double lastStorm = 0.0;
+    
 };
 
 // -----------------------------------------------------------------------------
@@ -75,6 +78,7 @@ struct ModelVariables {
 
     // ---- RANDOM PLAYER ------------------------------------------------------
     double randomNumberPirates = 0.0;      ///< "Random Number Pirates"
+    double randomNumberEvent = 0.0;
     double randomGeneratorUpdate = 0.0;    ///< flow, 1/s
 
     // ---- DECISION PLAN ------------------------------------------------------
@@ -94,8 +98,11 @@ struct ModelVariables {
     double purchaseSpending = 0.0;         ///< flow, Gold/s
     double monumentPayment = 0.0;          ///< flow, Gold/s
     double speedResearch = 0.0;            ///< flow, 1/s
+    double speedResearch2 = 0.0;            ///< flow, 1/s
     double capacityResearch = 0.0;         ///< flow, 1/s
+    double capacityResearch2 = 0.0;         ///< flow, 1/s
     double clockRate = 0.0;                ///< flow, s/s
+    double lastStormVar = 0.0;
 
     // ---- MONUMENT -----------------------------------------------------------
     std::array<double, kNumberOfHarbours> recordSaleAtHarbour{};  ///< flows, 1/s

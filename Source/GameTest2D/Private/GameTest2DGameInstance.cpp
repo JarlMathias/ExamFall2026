@@ -5,6 +5,7 @@
 #include "SkillTree.h"
 #include "Engine/Engine.h"
 #include "WinScreenWidget.h"
+#include "Engine/GameEngine.h"
 
 void UGameTest2DGameInstance::Init()
 {
@@ -125,13 +126,13 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 			switch (static_cast<int>(OutSnapshot.Boats[index].Resource))
 			{
 			case 1:
-				boat->Move(Resource1, dt);
+				boat->Move(Resource1, dt, OutSnapshot.BoatSpeed);
 				break;
 			case 2:
-				boat->Move(Resource2, dt);
+				boat->Move(Resource2, dt, OutSnapshot.BoatSpeed);
 				break;
 			case 3:
-				boat->Move(Resource3, dt);
+				boat->Move(Resource3, dt, OutSnapshot.BoatSpeed);
 				break;
 			default:
 				break;
@@ -143,13 +144,13 @@ bool UGameTest2DGameInstance::RunSimStep(FMiniAnnoSnapshot& OutSnapshot)
 			switch (static_cast<int>(OutSnapshot.Boats[index].Harbour))
 			{
 			case 1:
-				boat->Move(Harbour1, dt);
+				boat->Move(Harbour1, dt, OutSnapshot.BoatSpeed);
 				break;
 			case 2:
-				boat->Move(Harbour2, dt);
+				boat->Move(Harbour2, dt, OutSnapshot.BoatSpeed);
 				break;
 			case 3:
-				boat->Move(Harbour3, dt);
+				boat->Move(Harbour3, dt, OutSnapshot.BoatSpeed);
 				break;
 			default:
 				break;
@@ -340,6 +341,7 @@ void UGameTest2DGameInstance::PrintSimSnapshot() const
 				i + 1, Phase(B.phase), B.resource, B.harbour,
 				B.legProgress * 100.0, B.distanceAlongLeg, B.legDistance, B.cargo, B.health));
 	}
+	
 }
 
 void UGameTest2DGameInstance::Tick(float DeltaTime)

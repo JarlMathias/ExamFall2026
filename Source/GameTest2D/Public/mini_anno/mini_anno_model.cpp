@@ -11,6 +11,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <random>
 #include <initializer_list>
 #include <stdexcept>
 
@@ -258,48 +260,57 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
         // Boat N Harbour Choice = 1 + (INT(9 * Random_Number_Boat_N / 2147483647) MOD 3)
         boat.harbourChoice =
             1.0 + stellaMod(stellaInt(9.0 * boat.randomNumber / kParkMillerModulus), 3.0);
+        
+        v.randomNumberPirates = nextRandomNumber(previousNumber);
+        v.randomNumberEvent   = nextRandomNumber(v.randomNumberPirates);   // new
+
+        // the generator state must now advance to the LAST number
+        v.randomGeneratorUpdate = (v.randomNumberEvent - s.randomGeneratorState) / dt;
     }
     v.randomNumberPirates = nextRandomNumber(previousNumber);
 
     // Random Generator Update = (Random_Number_Pirates - Random_Generator_State) / DT
     v.randomGeneratorUpdate = (v.randomNumberPirates - s.randomGeneratorState) / dt;
 
-    // ---- EVENT CALENDAR ----------------------------------------------------
-    // Storm Harbour = IF Game_Active = 0 THEN 0
-    //   ELSE IF TIME >= Storm_1_Start AND TIME < Storm_1_Start + Storm_Duration THEN 1
-    //   ELSE IF TIME >= Storm_2_Start AND TIME < Storm_2_Start + Storm_Duration THEN 2 ELSE 0
-    if (v.gameActive == 0.0) {
-        v.stormHarbour = 0.0;
-    } else if (time >= p.storm1Start && time < p.storm1Start + p.stormDuration) {
-        v.stormHarbour = 1.0;
-    } else if (time >= p.storm2Start && time < p.storm2Start + p.stormDuration) {
-        v.stormHarbour = 2.0;
-    } else {
-        v.stormHarbour = 0.0;
-    }
-
-    // Event Harbour = IF TIME = Storm_1_Start OR TIME = Pirate_2_Time THEN 1
-    //   ELSE IF TIME = Storm_2_Start THEN 2 ELSE IF TIME = Pirate_1_Time THEN 3 ELSE 0
-    if (time == p.storm1Start || time == p.pirate2Time) {
-        v.eventHarbour = 1.0;
-    } else if (time == p.storm2Start) {
-        v.eventHarbour = 2.0;
-    } else if (time == p.pirate1Time) {
-        v.eventHarbour = 3.0;
+    
+    
+    // Pirate Attack = IF Game_Active = 1 AND (TIME = Pirate_1_Time OR TIME = Pirate_2_Time)
+    //   AND Random_Number_Pirates / 2147483647 < Pirate_Success_Chance THEN 1 ELSE 0 
+    v.pirateAttack =
+            asNumber(gameIsActive && (s.gold >= s.numberOfPirates*1000) &&
+                     v.randomNumberPirates / kParkMillerModulus < p.pirateSuccessChance);
+    //Adds one to the number of pirates if there is a pirate attack
+    
+    // Storm Onset = IF Game_Active = 1 AND (TIME = Storm_1_Start OR TIME = Storm_2_Start)
+    //               THEN 1 ELSE 0
+    
+    // Event Harbour = chooses a random harbour where the event is taking place
+    const bool stormStarts =
+    time == p.storm1Start || time == p.storm2Start || time == p.storm3Start;
+    if (stormStarts || v.pirateAttack == 1.0) {
+        v.eventHarbour = 1.0 + stellaInt(3.0 * v.randomNumberEvent / kParkMillerModulus);
     } else {
         v.eventHarbour = 0.0;
     }
-
-    // Storm Onset = IF Game_Active = 1 AND (TIME = Storm_1_Start OR TIME = Storm_2_Start)
-    //               THEN 1 ELSE 0
-    v.stormOnset = asNumber(gameIsActive && (time == p.storm1Start || time == p.storm2Start));
-
-    // Pirate Attack = IF Game_Active = 1 AND (TIME = Pirate_1_Time OR TIME = Pirate_2_Time)
-    //   AND Random_Number_Pirates / 2147483647 < Pirate_Success_Chance THEN 1 ELSE 0
-    v.pirateAttack =
-        asNumber(gameIsActive && (time == p.pirate1Time || time == p.pirate2Time) &&
-                 v.randomNumberPirates / kParkMillerModulus < p.pirateSuccessChance);
-
+    v.stormOnset = asNumber(gameIsActive && stormStarts);
+    
+    // ---- EVENT CALENDAR ----------------------------------------------------
+        // Storm Harbour = IF Game_Active = 0 THEN 0
+        //   ELSE IF TIME >= Storm_1_Start AND TIME < Storm_1_Start + Storm_Duration THEN 1
+        //   ELSE IF TIME >= Storm_2_Start AND TIME < Storm_2_Start + Storm_Duration THEN 2 ELSE 0
+        if (v.gameActive == 0.0) {
+            v.stormHarbour = 0.0;
+        } else if ((time >= p.storm1Start && time < p.storm1Start + p.stormDuration) || 
+            (time >= p.storm2Start && time < p.storm2Start + p.stormDuration) ||
+            (time >= p.storm3Start && time < p.storm3Start + p.stormDuration)) {
+                if (v.eventHarbour == 1.0) v.lastStormVar = 1;
+                if (v.eventHarbour == 2.0) v.lastStormVar = 2;
+                if (v.eventHarbour == 3.0) v.lastStormVar = 3;
+            v.stormHarbour = s.lastStorm;
+        } else {
+            v.lastStormVar = -1*s.lastStorm;
+            v.stormHarbour = 0.0;
+        }
     // ---- MARKETS -------------------------------------------------------------
     // Featured Harbour = 1 + (INT(TIME / Market_Period) MOD 3)
     v.featuredHarbour = 1.0 + stellaMod(stellaInt(time / p.marketPeriod), 3.0);
@@ -323,7 +334,7 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
     // Boat Price = Base_Boat_Cost + Boat_Cost_Step * Fleet_Size
     v.boatPrice = p.baseBoatCost + p.boatCostStep * v.fleetSize;
     // Boat Speed = Base_Boat_Speed * (1 + 0.25 * Speed_Level)
-    v.boatSpeed = p.baseBoatSpeed * (1.0 + kSpeedUpgradeBonus * s.speedLevel);
+    v.boatSpeed = p.baseBoatSpeed * (10.0 / (10-(3*s.speedLevel)));
     // Cargo Limit = Base_Carrying_Capacity + 5 * Capacity_Level
     v.cargoLimit = p.baseCarryingCapacity + kCapacityUpgradeBonus * s.capacityLevel;
 
@@ -344,6 +355,10 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
         v.purchaseRequest = purchase_code::kSpeedUpgrade;
     } else if (s.capacityLevel < p.capacityTarget) {
         v.purchaseRequest = purchase_code::kCapacityUpgrade;
+    } else if (s.speedLevel < (p.speedTarget)*2) {
+      v.purchaseRequest = purchase_code::kSpeedUpgrade2;  
+    } else if (s.capacityLevel < (p.capacityTarget)*2) {
+        v.purchaseRequest = purchase_code::kCapacityUpgrade2;
     } else {
         v.purchaseRequest = purchase_code::kNothing;
     }
@@ -377,7 +392,14 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
     } else if (v.purchaseRequest == purchase_code::kCapacityUpgrade && s.capacityLevel == 0.0 &&
                s.gold >= p.capacityPrice) {
         v.purchaseOrder = purchase_code::kCapacityUpgrade;
-    } else {
+    } else if (v.purchaseRequest == purchase_code::kSpeedUpgrade2 && s.speedLevel == 1.0 &&
+                s.gold >= p.speedPrice*2) {
+        v.purchaseOrder = purchase_code::kSpeedUpgrade2; 
+    } else if (v.purchaseRequest == purchase_code::kCapacityUpgrade2 && s.capacityLevel == 1.0 &&
+                s.gold >= p.capacityPrice*2) {
+        v.purchaseOrder = purchase_code::kCapacityUpgrade2;
+    }
+    else {
         v.purchaseOrder = purchase_code::kNothing;
     }
 
@@ -398,7 +420,7 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
             if (v.stormOnset == 1.0) {
                 boat.event = p.stormCargoLoss;
             } else if (v.pirateAttack == 1.0) {
-                boat.event = -1.0;
+                boat.event = 1.0;
             } else {
                 boat.event = 0.0;
             }
@@ -558,15 +580,23 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
         v.purchaseSpending = uniflow(v.boatPrice / dt);
     } else if (v.purchaseOrder == purchase_code::kSpeedUpgrade) {
         v.purchaseSpending = uniflow(p.speedPrice / dt);
-    } else {
+    } else if (v.purchaseOrder == purchase_code::kCapacityUpgrade) {
         v.purchaseSpending = uniflow(p.capacityPrice / dt);
+    } else if (v.purchaseOrder == purchase_code::kSpeedUpgrade2) {
+        v.purchaseSpending = uniflow(p.speedPrice*2 / dt);
+    } else {
+        v.purchaseSpending = uniflow(p.capacityPrice*2 / dt);
     }
+    
 
     // Speed Research = IF Purchase_Order = 5 THEN 1 / DT ELSE 0
     v.speedResearch = uniflow(v.purchaseOrder == purchase_code::kSpeedUpgrade ? 1.0 / dt : 0.0);
+    v.speedResearch2 = uniflow(v.purchaseOrder == purchase_code::kSpeedUpgrade2 ? 1.0 / dt : 0.0);
     // Capacity Research = IF Purchase_Order = 6 THEN 1 / DT ELSE 0
     v.capacityResearch =
         uniflow(v.purchaseOrder == purchase_code::kCapacityUpgrade ? 1.0 / dt : 0.0);
+    v.capacityResearch2 =
+        uniflow(v.purchaseOrder == purchase_code::kCapacityUpgrade2 ? 1.0 / dt : 0.0);
 
     // ---- MONUMENT: harbour sale records -----------------------------------------------------
     // Record Sale at Harbour K = IF Game_Active = 1 AND Sold_at_Harbour_K = 0 AND
@@ -635,8 +665,8 @@ void MiniAnnoModel::integrate(const ModelVariables& v) {
     s.gold = integrateNonNegativeStock(
         s.gold, netFlow({v.tradeIncome}, {v.purchaseSpending, v.monumentPayment}));
 
-    s.speedLevel = integrateNonNegativeStock(s.speedLevel, netFlow({v.speedResearch}, {}));
-    s.capacityLevel = integrateNonNegativeStock(s.capacityLevel, netFlow({v.capacityResearch}, {}));
+    s.speedLevel = integrateNonNegativeStock(s.speedLevel, netFlow({v.speedResearch, v.speedResearch2}, {}));
+    s.capacityLevel = integrateNonNegativeStock(s.capacityLevel, netFlow({v.capacityResearch, v.capacityResearch2}, {}));
     s.elapsedTime = integrateNonNegativeStock(s.elapsedTime, netFlow({v.clockRate}, {}));
 
     for (int harbourIndex = 0; harbourIndex < kNumberOfHarbours; ++harbourIndex) {
@@ -658,6 +688,9 @@ void MiniAnnoModel::integrate(const ModelVariables& v) {
         boat.journey = integrateNonNegativeStock(boat.journey, netFlow({flows.journeyChange}, {}));
         boat.harbour = integrateNonNegativeStock(boat.harbour, netFlow({flows.harbourChange}, {}));
     }
+    
+    s.numberOfPirates = integrateNonNegativeStock(s.numberOfPirates, netFlow({v.pirateAttack}, {}));
+    s.lastStorm = integrateNonNegativeStock(s.numberOfPirates, netFlow({v.lastStormVar}, {}));
 }
 
 }  // namespace mini_anno

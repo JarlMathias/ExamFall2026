@@ -15,7 +15,7 @@ AnnoBoat::AnnoBoat()
 	// Create mesh component
 	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
 	MeshComp->SetupAttachment(RootComponent);
-
+	
 	return;
 }
 
@@ -38,8 +38,9 @@ void AnnoBoat::Initialize(double startX, double startY, double boatSpeed, UStati
 	InterpAlpha = 1.0f;
 }
 
-void AnnoBoat::Move(const FLocation& destination, double stepDuration)
+void AnnoBoat::Move(const FLocation& destination, double stepDuration, double boatSpeed)
 {
+	speed = boatSpeed;
 	StepDuration = FMath::Max(static_cast<float>(stepDuration), KINDA_SMALL_NUMBER);
 
 	double dx = destination.x - x;
@@ -71,7 +72,7 @@ void AnnoBoat::Move(const FLocation& destination, double stepDuration)
 void AnnoBoat::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
+	
 	// Smoothly turn towards the travel direction (takes the shortest way around)
 	const FRotator currentRotation = GetActorRotation();
 	if (!currentRotation.Equals(TargetRotation, 0.1f))
