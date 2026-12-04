@@ -31,8 +31,8 @@ public:
 	virtual void OnStart() override;
 	
 	/** Global amount of gold owned by the player. */
-	UPROPERTY(BlueprintReadWrite)
-	int32 Gold;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Economy")
+	int32 Gold = 100;
 	
 	/** Skill tree instance owned by the game instance; created in Init(). */
 	UPROPERTY(BlueprintReadOnly, Category = "SkillTree")
@@ -128,5 +128,8 @@ public:
 	UMaterialInterface* BoatMaterial3;
 	UPROPERTY(EditAnywhere)
 	UMaterialInterface* BoatMaterial4;
+	
+	UFUNCTION(BlueprintPure, Category = "UI")
+	static UUserWidget* GetCurrentlyOpenWidget();
 };
 
