@@ -10,7 +10,10 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="" />
+    <list default="true" id="74f6f20f-9482-4a93-8ca1-864debe94285" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_GameInstance.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/L_Map.umap" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -289,7 +292,7 @@
       <workItem from="1796313138108" duration="383000" />
       <workItem from="1796314192000" duration="652000" />
       <workItem from="1796315046657" duration="17172000" />
-      <workItem from="1796407381046" duration="799000" />
+      <workItem from="1796407381046" duration="1389000" />
     </task>
     <servers />
   </component>
