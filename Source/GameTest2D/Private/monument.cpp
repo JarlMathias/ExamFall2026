@@ -54,12 +54,12 @@ void Amonument::startBuildingMonument(int finished)
 {
 	if (finished == 0)
 	{
-		Mesh->SetMaterial(0, BuildingMaterial);
+		Mesh->SetHiddenInGame(true);
 	}
 	
 	if (finished == 1)
 	{
-		Mesh->SetMaterial(0, CompledMaterial);
+		Mesh->SetHiddenInGame(false);
 		ShowWinScreen();
 	}
 }
