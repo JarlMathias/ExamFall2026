@@ -2,6 +2,8 @@
  * @brief Implementation of UInventory: adding, removing, counting and sorting item stacks. */
 #include "Inventory.h"
 
+#include "IDetailTreeNode.h"
+
 /** @brief Disables ticking; the inventory is purely event driven. */
 UInventory::UInventory()
 {
@@ -159,9 +161,9 @@ void UInventory::AllItemsRemove()
 {
 	// NOTE: RemoveItem -> DestroyItem calls Items.RemoveAt while this ranged-for is iterating Items,
 	// which skips elements and triggers UE's "array changed during ranged-for" check
-	for (FItem& Item : Items)
+	for (int i = Items.Num() - 1; i >= 0; i--)
 	{
-		RemoveItem(Item, Item.Amount);
+		RemoveItem(Items[i], Items[i].Amount);
 	}
 	
 	OnInventoryChanged.Broadcast();

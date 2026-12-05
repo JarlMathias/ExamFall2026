@@ -118,4 +118,6 @@ public:
 	/** @brief While building, scales the mesh height with build progress (minimum 0.5). */
 	virtual void Tick(float DeltaTime) override;
 
+	UPROPERTY(BlueprintReadOnly)
+	bool MonumentBuilt = false;
 };

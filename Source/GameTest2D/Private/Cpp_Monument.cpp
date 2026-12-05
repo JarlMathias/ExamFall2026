@@ -214,6 +214,8 @@ void ACpp_Monument::ShowEndScreen(bool bWon)
 	InputMode.SetWidgetToFocus(WinLoseWidgetInstance->TakeWidget());
 	PC->SetInputMode(InputMode);
 	PC->bShowMouseCursor = true;
+	
+	MonumentBuilt = true;
 }
 
 

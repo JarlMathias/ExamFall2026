@@ -38,6 +38,8 @@ void ARestock::BeginPlay()
 
         OriginalInventories.Add(Items);
     }
+    
+    UpdateInventories();
 
     // Restock every RestockInterval seconds (looping)
     GetWorldTimerManager().SetTimer(
