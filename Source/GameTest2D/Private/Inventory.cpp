@@ -2,8 +2,6 @@
  * @brief Implementation of UInventory: adding, removing, counting and sorting item stacks. */
 #include "Inventory.h"
 
-#include "IDetailTreeNode.h"
-
 /** @brief Disables ticking; the inventory is purely event driven. */
 UInventory::UInventory()
 {

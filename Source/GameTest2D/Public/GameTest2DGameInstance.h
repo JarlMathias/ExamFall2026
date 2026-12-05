@@ -28,8 +28,6 @@ public:
 	/** @brief Loads the default map, creates and builds the skill tree, and sets starting gold. */
 	virtual void Init() override;
 	
-	virtual void OnStart() override;
-	
 	/** Global amount of gold owned by the player. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Economy")
 	int32 Gold = 100;
@@ -63,10 +61,6 @@ public:
 	std::vector<std::vector<int>> Map;
 	/** Map grid for the same level without storms. */
 	std::vector<std::vector<int>> NotStormMap;
-	
-
-	
-	
 	
 	/** Speed applied to all boats; modified by skills. */
 	float GlobalBoatSpeed = 0.80f;
@@ -131,5 +125,8 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category = "UI")
 	static UUserWidget* GetCurrentlyOpenWidget();
+	
+	UFUNCTION(BlueprintCallable)
+	void GetLocations();
 };
 

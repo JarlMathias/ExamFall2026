@@ -23,27 +23,6 @@ void UGameTest2DGameInstance::Init()
 	SkillTree->BuildTree(this);
 }
 
-void UGameTest2DGameInstance::OnStart()
-{
-	Super::OnStart();
-
-	UWorld* World = GetWorld();
-	if (!World) return;
-
-	Ports.Empty();
-
-	for (TActorIterator<AC_PortBase> It(World); It; ++It)
-	{
-		Ports.Add(*It);
-	}
-
-	Ports.Sort([](const AC_PortBase& A, const AC_PortBase& B)
-	{
-		return A.GetClass() == AC_PortBase::StaticClass()
-			&& B.GetClass() != AC_PortBase::StaticClass();
-	});
-}
-
 /** @brief Multiplies an item's sell-price multiplier by (1 + Percentage/100). */
 void UGameTest2DGameInstance::IncreaseSellPrice(FName ItemID, float Percentage)
 {
@@ -226,4 +205,23 @@ void UGameTest2DGameInstance::RefreshWidgets()
 UUserWidget* UGameTest2DGameInstance::GetCurrentlyOpenWidget()
 {
 	return AC_PortBase::GetCurrentlyOpenWidget();
+}
+
+void UGameTest2DGameInstance::GetLocations()
+{
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	Ports.Empty();
+
+	for (TActorIterator<AC_PortBase> It(World); It; ++It)
+	{
+		Ports.Add(*It);
+	}
+
+	Ports.Sort([](const AC_PortBase& A, const AC_PortBase& B)
+	{
+		return A.GetClass() == AC_PortBase::StaticClass()
+			&& B.GetClass() != AC_PortBase::StaticClass();
+	});
 }
