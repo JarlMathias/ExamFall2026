@@ -333,8 +333,8 @@ ModelVariables MiniAnnoModel::evaluate(double time) const {
 
     // Boat Price = Base_Boat_Cost + Boat_Cost_Step * Fleet_Size
     v.boatPrice = p.baseBoatCost + p.boatCostStep * v.fleetSize;
-    // Boat Speed = Base_Boat_Speed * (1 + 0.25 * Speed_Level)
-    v.boatSpeed = p.baseBoatSpeed * (10.0 / (10-(3*s.speedLevel)));
+    //Settin the boat speed
+    v.boatSpeed = p.baseBoatSpeed + (p.baseBoatSpeed * (1 + ((-28*(pow(2, s.speedLevel))+108*s.speedLevel)/65)/p.baseBoatSpeed));
     // Cargo Limit = Base_Carrying_Capacity + 5 * Capacity_Level
     v.cargoLimit = p.baseCarryingCapacity + kCapacityUpgradeBonus * s.capacityLevel;
 
